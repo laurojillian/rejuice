@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<title>.rejuice · Version History</title>
+<style>
+:root{color-scheme:dark;--bg:#0b121d;--panel:#111d2b;--line:#25364a;--fg:#eaf1fa;--dim:#a1b4c9;--mint:#66e3c4;--gold:#ffbf78;--red:#ff9e95;--blue:#99caff}
+*{box-sizing:border-box;min-width:0}body{margin:0 auto;padding:0 3vw 32px;max-width:1760px;background:var(--bg);color:var(--fg);font:14px/1.48 "Segoe UI",sans-serif;overflow-wrap:anywhere}
+header,nav,.row,.flow,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{padding:21px 0 16px;justify-content:space-between}header strong{letter-spacing:4px;color:var(--mint);font-size:17px}
+h1,h2,h3,p{margin:0}h1{font-size:21px;font-weight:600;letter-spacing:-.4px}h2{font-size:30px;letter-spacing:-.9px;line-height:1.2}
+h3{font-size:16px;margin:0 0 10px}.slash{margin:0 8px;color:#577189}small,.dim{font-size:13px;color:var(--dim)}
+button,input,select{font:inherit;color:inherit;background:#182638;border:1px solid #2b4056;border-radius:6px;padding:8px 12px;text-align:left;overflow-wrap:anywhere;max-width:100%}button,select,summary{cursor:pointer}button:hover,summary:hover{color:white;background:#20354b}
+button.active{background:#153736;color:var(--mint);border-color:#357065}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+nav{border-bottom:1px solid var(--line);margin:0 0 18px;gap:4px}nav button{background:transparent;color:var(--dim);border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 13px}nav button.active{background:transparent;border-color:var(--mint)}nav b{font-size:12px;margin-left:8px;font-variant-numeric:tabular-nums}
+[hidden]{display:none}main{display:grid;grid-template-columns:clamp(290px,24vw,380px) 1fr;gap:22px}
+aside{position:sticky;top:12px;max-height:calc(100vh - 26px);align-self:start;display:flex;flex-direction:column;gap:10px}
+input{width:100%;padding:11px 12px;background:#101b29}select{flex:1}
+.bar{justify-content:space-between}#list{overflow:auto;scrollbar-color:#34506a transparent;scrollbar-width:thin}#list button{display:block;width:100%;padding:10px 12px;border:0;border-radius:4px;background:transparent;border-left:3px solid transparent}
+#list button:hover{background:#182839}#list button.active{border-left-color:var(--mint);background:#143132}
+#list b,#list small{display:block}#list small{margin-top:3px;font-size:12px}
+#detail{display:flex;flex-direction:column;gap:14px}
+section,.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.hero{background:linear-gradient(112deg,#15283b,#111e2c);border-top:2px solid #35746e}
+.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;color:var(--mint);margin-bottom:5px}
+.row+.row,.row+p,p+.row,.flow,.space,section>details,.card>details,.rules{margin-top:10px}
+.mint{color:var(--mint)}.gold{color:var(--gold)}.red{color:var(--red)}.blue{color:var(--blue)}
+.pill,.link,.mini{font-size:13px;line-height:1.4;padding:5px 9px;border-radius:5px}
+.pill{background:#1d3043;display:inline-block}.pill.mint{background:#153935}.pill.gold{background:#392e24}.pill.red{background:#402933}
+.link{color:var(--blue);background:#15263a;border-color:#294360}
+.flow{gap:7px}.flow b{color:#688aa7}.flow strong{color:var(--mint)}
+.card{background:#0d1926;padding:14px 16px;margin-top:10px;border-radius:7px}
+.card.accent{border-left:3px solid var(--mint)}.card.warn{border-left:3px solid var(--gold)}
+summary{color:var(--blue);padding:5px 0;font-size:13px}
+code,.proof{font:12px/1.6 Consolas,monospace;color:#bccfe0}code{display:block;padding:7px 0}
+.proof{display:grid;grid-template-columns:60px 1fr;border-top:1px solid #213344;padding:5px 0}
+.proof b{color:var(--mint)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin:12px 0}
+.stat{background:#0b1724;padding:12px;border:1px solid var(--line);border-radius:6px}.stat b{font-size:21px;display:block;font-variant-numeric:tabular-nums}
+footer{padding:20px 0;color:var(--dim);font-size:13px}#error{padding:20px}#detail:empty{display:none}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:12px}aside{position:static;max-height:360px}#list{max-height:183px}header{padding:12px 0}nav{gap:0}nav button{padding:7px}nav b{margin-left:4px}section,.card{padding:12px}h2{font-size:24px}.slash{margin:0}h1{font-size:17px}.bar{gap:6px}.proof{grid-template-columns:48px 1fr}}
+
+.strip{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0 15px}
+.strip label{display:flex;gap:8px;align-items:center;flex:1;min-width:215px;font-weight:600}
+.strip select{font-weight:400}.stats{margin:0 0 9px}.stat{background:#121e2c}.stat b{font-size:20px}
+nav b{margin-left:5px}nav button{padding:10px 12px}
+#filters select{padding:7px;min-width:118px}
+.version{display:grid;grid-template-columns:minmax(155px,26%) minmax(100px,1fr) minmax(85px,15%);gap:12px;align-items:center;margin-top:8px}
+.version .label{font-size:13px;font-weight:600}.track{background:#203145;border-radius:4px;overflow:hidden;height:12px;position:relative}
+.track i{position:absolute;height:100%;border-radius:3px;background:#67ddc2}.reading{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.rail{display:flex;overflow:auto;gap:12px;padding:12px 0 3px}.stop{min-width:155px;flex:1;padding:12px;background:#0e1926;border-top:2px solid #476481;border-radius:5px}
+.stop small,.stop b{display:block}.stop b{margin:4px 0}.stop.mint{border-color:var(--mint)}.stop.gold{border-color:var(--gold)}
+h2{font-size:26px}.card{padding:14px}.mode{font-size:12px;color:var(--dim)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.pair strong{font-size:16px}
+#list{min-height:110px}.empty{padding:25px;border:1px dashed var(--line);border-radius:8px;color:var(--dim)}
+@media(max-width:850px){.stat b{font-size:17px}.stats{grid-template-columns:1fr 1fr;gap:6px}.version{grid-template-columns:1fr .8fr .55fr;gap:8px}.cols{grid-template-columns:1fr}.strip{padding-top:0}.strip select{max-width:84vw}}
+</style></head>
+<body><header><div class="row"><strong><!--REJUICE-MARK-->.rejuice</strong><span class="slash">/</span><h1>Version History</h1><span class="dim">0.9.2</span></div><div class="row"><span class="mint">● Local snapshot</span><button class="mini" id="download" disabled>Export selection ↓</button></div></header>
+<div id="error" role="status">Opening the offline timeline…</div>
+<div hidden id="app">
+<div class="stats" id="stats"></div>
+<div class="strip"><label>A <select id="a" aria-label="Earlier version"></select></label><button id="swap" title="Swap endpoints">⇄</button><label>B <select id="b" aria-label="Later version"></select></label><span id="pairCount" class="dim"></span></div>
+<nav id="tabs" aria-label="History views"></nav>
+<main><aside>
+<input type="search" id="search" aria-label="Search" placeholder="Search any version, UID, set or path…">
+<div class="row" id="filters"></div><div class="bar"><span id="count" class="dim"></span><div class="row"><button id="prev" class="mini" aria-label="Previous page">‹</button><button id="next" class="mini" aria-label="Next page">›</button></div></div>
+<div id="list"></div></aside><article id="detail"></article></main>
+<footer>First and last seen refer to indexed definitions in your chosen order. Gaps can reflect different export coverage. Review flags and PTS entries do not prove release status. No live data is queried.</footer>
+</div>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+function el(p,tag,t='',c=''){const e=document.createElement(tag);e.className=c;e.textContent=t;p.append(e);return e}
+const box=(p,c='')=>el(p,'div','',c),note=(p,t,c='dim')=>el(p,'p',t,c),pill=(p,t,c='')=>el(p,'span',t,'pill '+c)
+function btn(p,t,fn,c=''){const b=el(p,'button',t,c);b.onclick=fn;return b}
+function fold(p,label,fn){
+ const d=el(p,'details');el(d,'summary',label)
+ d.ontoggle=()=>{if(d.open&&d.childElementCount===1)fn(box(d))}
+}
+function section(name){const p=el($('detail'),'section');el(p,'h3',name);return p}
+const fmt=x=>x.toLocaleString('en-US'),mib=x=>(x/1048576).toFixed(1)+' MiB'
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[_./-]/g,' ')
+function opts(e,values,fn){e.replaceChildren();values.forEach((v,i)=>el(e,'option',v).value=i);e.onchange=fn}
+const views=['Changes','All','Watchlist','File watches','Review','Returns','Shared text','Moved files']
+let data,V,E,R,byId,items=[],view='Changes',cat='All categories',filter='Any status',a=0,b=1,page=0,current=null
+const pageSize=60
+const label=i=>V[i].label,body=id=>E[id]?.[3],title=r=>E[r.ids[b]||r.ids[a]||r.last][0]
+function prepare(row){
+ const [id,k,ids,watch,flag,share]=row
+ const found=ids.filter(Boolean),last=found.at(-1),firstIndex=ids.indexOf(found[0]),end=ids.lastIndexOf(last)
+ let prior=0,returned=false,reverted=false,changes=0
+ const seen=new Set()
+ for(const entry of ids){
+  if(entry&&seen.size&&!prior)returned=true
+  if(prior&&entry&&body(entry)!==body(prior)){changes++;if(seen.has(body(entry)))reverted=true}
+  if(entry)seen.add(body(entry))
+  prior=entry
+ }
+ const valueReturn=data.details[id]?.values.some(v=>{
+  const past=new Set();let previous
+  for(const entry of ids){
+   const value=v[4][body(entry)]?.[0]
+   if(value!==undefined){
+    if(previous!==undefined&&value!==previous&&past.has(value))return true
+    past.add(value)
+   }
+   previous=value
+  }
+  return false
+ })
+ const pts=ids.some((v,i)=>v&&V[i].stage==='PTS')&&!ids.some((v,i)=>v&&['Live','Hotfix'].includes(V[i].stage))
+ return {id,k,ids,last,firstIndex,end,watch,flag,share,pts,returned,reverted,valueReturn,changes,
+  text:norm([k,...Array.from(new Set(found)).flatMap(i=>[E[i][0],E[i][2],...(E[i][4]||[])])].join(' '))}
+}
+function status(r){
+ const x=r.ids[a],y=r.ids[b]
+ if(!x&&!y)return 'Neither'
+ if(!x)return 'B only'
+ if(!y)return 'A only'
+ if(body(x)!==body(y))return 'Changed'
+ return x===y?'Unchanged':'Moved'
+}
+function refresh(){
+ a=+$('a').value;b=+$('b').value
+ const nav=$('tabs');nav.replaceChildren()
+ const groups=Object.fromEntries(views.map(v=>[v,[]]))
+ for(const r of R){
+  r.status=status(r)
+  groups.All.push(r)
+  if(['Changed','Moved','A only','B only'].includes(r.status))groups.Changes.push(r)
+  if(r.watch)groups.Watchlist.push(r)
+  if(r.pts||r.flag)groups.Review.push(r)
+  if(r.returned||r.reverted||r.valueReturn)groups.Returns.push(r)
+  if(r.share)groups['Shared text'].push(r)
+ }
+ groups['File watches']=data.files.map(([file,samples],i)=>({id:-i-1,file,samples,text:norm(file)}))
+ groups['Moved files']=data.moved.map(([x,y,src,dst,sha,bytes],i)=>({id:-i-1,src,dst,x,y,sha,bytes,text:norm(src+' '+dst+' '+sha)}))
+ $('pairCount').textContent=fmt(groups.Changes.length)+' differences'
+ for(const v of views){
+  const n=btn(nav,v,()=>{view=v;cat='All categories';filter='Any status';page=0;current=null;$('search').value='';refresh()},view===v?'active':'')
+  el(n,'b',fmt(groups[v].length))
+ }
+ items=groups[view]
+ const p=$('filters');p.replaceChildren()
+ if(view==='File watches')note(p,'Exact paths across versions. Add an Exact file watch in Versions & storage.')
+ else if(view!=='Moved files'){
+  const cats=['All categories',...new Set(items.map(r=>E[r.ids[b]||r.ids[a]||r.last][1]).sort())]
+  const states=['Any status','Changed','A only','B only','Moved','Unchanged','Neither']
+  if(!cats.includes(cat))cat=cats[0]
+  for(const [name,vals,val,fn] of [['Category',cats,cat,t=>cat=t],['Status',states,filter,t=>filter=t]]){
+   const s=el(p,'select');s.setAttribute('aria-label',name)
+   opts(s,vals,()=>{fn(vals[+s.value]);page=0;find()});s.value=vals.indexOf(val)
+  }
+ }else note(p,'All original A → B runs · unique path pairs with identical SHA-256.')
+ if(view==='Review')note(p,'Name markers, later season tokens or PTS entries without a Live / Hotfix match. Verify before publishing.','gold')
+ if(view==='Watchlist')note(p,'Rules match across version history. Status uses the selected endpoints.')
+ page=0;find(true)
+}
+let results=[]
+function find(keep=false){
+ const words=norm($('search').value).split(/\s+/).filter(Boolean)
+ results=items.filter(r=>(r.src||r.file||((cat==='All categories'||E[r.ids[b]||r.ids[a]||r.last][1]===cat)&&(filter==='Any status'||filter===r.status)))&&words.every(w=>r.text.includes(w)))
+ if(words.length&&!['Moved files','File watches'].includes(view))results.sort((u,v)=>Number(norm(title(v)).startsWith(words.join(' ')))-Number(norm(title(u)).startsWith(words.join(' '))))
+ if(keep&&current&&results.includes(current))page=Math.floor(results.indexOf(current)/pageSize)
+ else current=results[page*pageSize]
+ list();detail()
+}
+function list(){
+ const start=page*pageSize,p=$('list')
+ p.replaceChildren();p.scrollTop=0
+ $('prev').disabled=!page;$('next').disabled=start+pageSize>=results.length
+ $('count').textContent=results.length?fmt(start+1)+'–'+fmt(Math.min(start+pageSize,results.length))+' of '+fmt(results.length):'No matches'
+ for(const r of results.slice(start,start+pageSize)){
+  const e=btn(p,'',()=>{
+   current=r
+   for(const node of p.children)node.classList.toggle('active',node===e)
+   detail();if(matchMedia('(max-width:850px)').matches)$('detail').scrollIntoView();else window.scrollTo(0,0)
+  },r===current?'active':'')
+  el(e,'b',r.file|| (r.src?r.dst.split('/').pop():title(r)))
+  el(e,'small',r.file?fileStatus(r):r.src?fmt(r.bytes)+' bytes':E[r.ids[b]||r.ids[a]||r.last][1]+'  /  '+r.status+(r.watch?'  ★':''))
+ }
+ const active=p.querySelector('.active');if(active)p.scrollTop=active.offsetTop-p.offsetTop-50
+}
+function jump(r){
+ view='All';current=r;cat='All categories';filter='Any status';$('search').value=title(r);refresh();window.scrollTo(0,0)
+}
+function fileStatus(r){
+ const x=r.samples[a],y=r.samples[b]
+ return !x||!y?'Unknown':!x[0]&&!y[0]?'Neither':!x[0]?'B only':!y[0]?'A only':x[0]===y[0]?'Unchanged':'Changed'
+}
+function detail(){
+ const pane=$('detail');pane.replaceChildren()
+ const r=current;$('download').disabled=!r
+ if(!r){note(pane,view==='Watchlist'?'Add a rule in Version Manager or save an item in Analysis. Then refresh the report.':'No entries in this selection. Try another view or clear the search.','empty');return}
+ if(r.file){
+  const p=section('File history · '+fileStatus(r))
+  el(p,'code',r.file)
+  r.samples.forEach((s,i)=>{
+   const card=box(p,'card')
+   el(card,'b',label(i))
+   if(!s)note(card,'Unknown · unreadable or index packed before this watch was added.','gold')
+   else if(!s[0])note(card,'Not indexed')
+   else{note(card,fmt(s[1])+' bytes');el(card,'code','SHA-256 · '+s[0])}
+  })
+  return
+ }
+ if(r.src){
+  const p=section('Identical file content')
+  for(const [i,t] of [[r.x,r.src],[r.y,r.dst]]){el(p,'b',V.find(x=>x.id===i)?.label);el(p,'code',t)}
+  note(p,fmt(r.bytes)+' bytes · SHA-256');el(p,'code',r.sha)
+  note(p,'This digest occurred once among A-only and once among B-only paths in this scan. This can indicate a rename or reuse.','gold')
+  return
+ }
+ const hero=el(pane,'section','','hero'),id=r.ids[b]||r.ids[a]||r.last,e=E[id],d=data.details[r.id]
+ el(hero,'div',e[1]+'    /    '+r.status,'eyebrow');el(hero,'h2',title(r))
+ const line=box(hero,'row space')
+ if(e[4])for(const name of e[4])pill(line,name,'mint')
+ pill(line,'First seen · '+label(r.firstIndex),'blue');pill(line,'Last seen · '+label(r.end),'blue')
+ pill(line,r.changes+' content change'+(r.changes===1?'':'s'))
+ if(r.watch)pill(line,'★ Watched','gold')
+ if(r.reverted)pill(line,'Earlier content restored','mint')
+ if(r.valueReturn)pill(line,'Prior value restored','mint')
+ if(r.returned)pill(line,'Returned after gap','mint')
+ if(r.pts)pill(line,'PTS without Live match · check availability','gold')
+ if(r.flag)pill(line,'Review marker · '+[...new Set(r.ids.map(i=>data.flags[i]).filter(Boolean))].join(', '),'gold')
+ const rail=box(hero,'rail');const seen=new Set()
+ r.ids.forEach((entry,i)=>{
+  const prior=r.ids[i-1]
+  let state=!entry?'Not indexed':i===r.firstIndex?'First seen':!prior?'Returned':prior===entry?'Unchanged':body(prior)===body(entry)?'Moved':seen.has(body(entry))?'Reverted':'Changed'
+  if(entry)seen.add(body(entry))
+  const z=box(rail,'stop '+(!entry?'':state==='Changed'?'gold':'mint'))
+  el(z,'small',(i===a?'A · ':'')+(i===b?'B · ':'')+V[i].stage+'  /  '+(V[i].season||'—'))
+  el(z,'b',label(i));el(z,'small',state)
+ })
+ fold(hero,'Source history · '+(r.k||'Path identity'),p=>{
+  r.ids.forEach((entry,i)=>{if(entry){
+   el(p,'b',label(i)+' · '+E[entry][0]);el(p,'code',E[entry][2])
+   if(d)el(p,'code',d.hashes[body(entry)])
+  }})
+ })
+ if(r.share)fold(hero,'Identical definition text under another identity',p=>{
+  const others=new Set(r.ids.flatMap(i=>data.copies[body(i)]||[]))
+  for(const id of others)if(id!==r.id)btn(p,title(byId.get(id)),()=>jump(byId.get(id)),'link')
+ })
+ if(d?.values.length)charts(r,d)
+ if(d&&r.ids[a]&&r.ids[b]&&body(r.ids[a])!==body(r.ids[b]))diff(r,d)
+ if(!d)note(hero,'No alternate definition text in this history. Presence and path are tracked independently.','dim space')
+}
+function charts(r,d){
+ const p=section('Value history'),bar=box(p,'bar'),wrap=box(p)
+ const modes=['All modes','Base','PvP'],m=el(bar,'select')
+ m.setAttribute('aria-label','Mode')
+ const changed=el(bar,'label','');const ck=el(changed,'input')
+ ck.type='checkbox';ck.style.width='auto';changed.append(' Changes only')
+ const val=(v,i)=>v[4][body(r.ids[i])]?.[0]
+ const differs=v=>new Set(r.ids.filter(Boolean).map(id=>v[4][body(id)]?.[0])).size>1
+ ck.checked=d.values.some(differs)
+ function display(){
+  wrap.replaceChildren()
+  const rows=d.values.filter(v=>(!+m.value||modes[+m.value]===v[2])&&(!ck.checked||differs(v)))
+  if(!rows.length)note(wrap,'No matching field. Clear Changes only to include stable values.','dim space')
+  let limit=6
+  function render(start){
+   for(const v of rows.slice(start,limit)){
+    const card=box(wrap,'card')
+    const values=r.ids.map((_,i)=>val(v,i))
+    const fmtVal=x=>x===undefined?'—':x+v[1]
+    const head=box(card,'bar')
+    el(head,'b',v[0]);pill(head,v[2],'blue')
+    const pair=box(card,'pair space')
+    el(pair,'strong','A   '+fmtVal(values[a]));el(pair,'span','→','dim');el(pair,'strong','B   '+fmtVal(values[b]))
+    if(values[a]!==undefined&&values[b]!==undefined){
+     const delta=Number((Number(values[b])-Number(values[a])).toPrecision(10))
+     pill(pair,(delta>0?'+':'')+delta+(v[1]==='%'?' pp':v[1]),delta===0?'':'mint')
+    }
+    const nums=values.filter(x=>x!==undefined).map(Number)
+    const lo=Math.min(0,...nums),hi=Math.max(0,...nums),span=hi-lo||1
+    let largest=0,restored=false,prev,seen=new Set(),peak={}
+    values.forEach((x,i)=>{
+     const row=box(card,'version');el(row,'span',label(i),'label')
+     const track=box(row,'track')
+     if(x!==undefined){
+      const fill=el(track,'i')
+      fill.style.left=100*(Math.min(0,+x)-lo)/span+'%'
+      fill.style.width=100*Math.abs(+x)/span+'%'
+      if(i===a)fill.style.background='#82b8f5'
+      if(prev!==undefined){
+       const diff=+x-Number(prev)
+       if(Math.abs(diff)>Math.abs(largest))largest=diff
+       if(diff&&v[5]){
+        const direction=(diff>0)===(v[5]==='Buff')?'Buff':'Nerf'
+        if(!peak[direction]||Math.abs(diff)>Math.abs(peak[direction].diff))peak[direction]={diff,i}
+       }
+       if(diff&&seen.has(+x))restored=true
+      }
+      seen.add(+x)
+     }
+     prev=x
+     el(row,'b',fmtVal(x),'reading')
+    })
+    if(restored)note(card,'Returned to a previous value','mint space')
+    for(const [kind,x] of Object.entries(peak)){
+     note(card,(values.length>2?'Largest ':'')+kind+' · '+label(x.i-1)+' → '+label(x.i)+' · '+(x.diff>0?'+':'')+Number(x.diff.toPrecision(10))+(v[1]==='%'?' pp':v[1]),(kind==='Buff'?'mint':'gold')+' space')
+    }
+    if(!v[5]&&values.length>2&&largest)note(card,'Largest adjacent change · '+(largest>0?'+':'')+Number(largest.toPrecision(10))+(v[1]==='%'?' pp':v[1]),'dim space')
+    fold(card,'Field evidence',q=>{
+     el(q,'code',v[3])
+     r.ids.forEach((id,i)=>{const f=v[4][body(id)];if(f)note(q,label(i)+' · L'+f[1]+' · '+fmtVal(f[0]))})
+    })
+   }
+   if(limit<rows.length){const more=btn(wrap,'More fields · '+(rows.length-limit),()=>{more.remove();limit+=10;render(limit-10)},'mini space')}
+  }
+  render(0)
+  if(d.extra)note(wrap,d.extra+' additional fields omitted. Use Analysis for the full source.','gold space')
+ }
+ opts(m,modes,display);ck.onchange=display;display()
+}
+
+function diff(r,d){
+ const p=section('Source differences'),left=d.lines[body(r.ids[a])],right=d.lines[body(r.ids[b])]
+ if(left[1]||right[1]){note(p,'Text exceeds the report budget. Use Analysis for a full source comparison.','gold');return}
+ note(p,'Distinct line occurrences. Indentation and order are ignored. Inspect the full definition for nesting and conditions.')
+ const grid=box(p,'cols')
+ function one(i,j,side){
+  const card=box(grid,'card')
+  el(card,'b',side+' · '+label(i),side==='A'?'blue':'mint')
+  const count=new Map()
+  for(const s of d.lines[body(r.ids[j])][0].split(/\r?\n/)){
+   const t=s.trim();count.set(t,(count.get(t)||0)+1)
+  }
+  let n=0
+  d.lines[body(r.ids[i])][0].split(/\r?\n/).forEach((s,l)=>{
+   const t=s.trim()
+   if(!t||t==='{'||t==='}')return
+   if(count.get(t)){count.set(t,count.get(t)-1);return}
+   if(n++<60)el(card,'code','L'+(l+1)+'   '+t)
+  })
+  if(!n)note(card,'No distinct lines.')
+  if(n>60)note(card,(n-60)+' more lines omitted.')
+ }
+ one(a,b,'A');one(b,a,'B')
+}
+$('download').onclick=()=>{
+ const r=current
+ if(!r)return
+ const report={versions:V,selected:[a,b],record:r.src||r.file?r:{key:r.k,history:r.ids.map(id=>E[id]||null),fields:data.details[r.id]?.values,hashes:data.details[r.id]?.hashes}}
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+ link.download='Rejuice-History-'+r.id+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+$('swap').onclick=()=>{$('a').value=b;$('b').value=a;refresh()}
+for(const [id,n] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=n;current=results[page*pageSize];list();detail()}
+let timer
+$('search').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{page=0;find()},100)}
+async function start(){
+ const bytes=Uint8Array.from(atob('__HISTORY__'),c=>c.charCodeAt(0))
+ data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ V=data.versions;E=data.entries
+ R=data.rows.map(prepare);data.rows=null
+ const coll=new Intl.Collator('en',{numeric:true})
+ R.sort((x,y)=>coll.compare(E[x.last][0],E[y.last][0]))
+ byId=new Map(R.map(r=>[r.id,r]))
+ for(const [v,t,c] of [[V.length,'Visible snapshots','mint'],[fmt(R.length),'Definition histories','blue'],[fmt(data.alerts),'Latest watch changes','gold'],[mib(data.size),'Version database','mint'],[mib(data.storage.reused),'Duplicate text avoided','blue']]){
+  const p=box($('stats'),'stat');el(p,'b',v,c);el(p,'small',t)
+ }
+ const names=V.map((v,i)=>(i+1)+'  ·  '+v.label+'    /    '+v.stage)
+ opts($('a'),names,refresh);opts($('b'),names,refresh)
+ a=Math.max(0,V.length-2);b=V.length-1
+ $('a').value=a;$('b').value=b
+ if(a===b||!R.some(r=>r.ids[a]!==r.ids[b]))view='All'
+ current=R.find(r=>title(r)==='Afterburn'&&body(r.ids[a])!==body(r.ids[b]))
+ $('app').hidden=false;$('error').hidden=true
+ refresh()
+ document.body.dataset.ready='true'
+}
+start().catch(e=>{$('error').hidden=false;$('error').textContent='Unable to open timeline. Use a current offline browser. '+e.message;console.error(e)})
+</script></body></html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>.rejuice · Patch Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1118;--panel:#131e29;--line:#293947;--text:#eef5fa;--dim:#a6bacb;--green:#67e5c4;--orange:#ffb36c;--red:#ff9599;--blue:#8dc7ff}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:15px/1.48 'Segoe UI',sans-serif}main,header>div{width:min(1360px,94%);margin:auto}header{background:#101a25;border-bottom:1px solid var(--line)}
+header>div,nav,.row,.top,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header>div{min-height:60px;padding:8px 0}header strong{letter-spacing:5px;color:var(--green);font-size:19px}header span{color:var(--dim)}.push{margin-left:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.7px}h2{font-size:26px;letter-spacing:-.35px;line-height:1.3;margin:5px 0 12px}h3{font-size:17px;margin:17px 0 7px}p,summary,#count{color:var(--dim)}.top{justify-content:space-between;margin:20px 0 15px}small,.tag{font-size:11.5px;letter-spacing:1px;font-weight:650;text-transform:uppercase;color:var(--green)}
+button,input,textarea,select,.file{font:inherit;color:inherit;background:#182736;border:1px solid #334658;border-radius:6px;padding:8px 13px;max-width:100%}button,.file,select,summary{cursor:pointer}button:hover,.file:hover,button[aria-pressed=true]{border-color:var(--green);background:#173737}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
+#open,.primary{background:var(--green);color:#08241f;font-weight:600}#open:hover,.primary:hover{background:#92efda}
+#stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:15px}#stats button{text-align:left;padding:11px 16px}#stats strong{font-size:25px;display:block;font-variant-numeric:tabular-nums}#stats span{color:var(--dim);font-size:14px}nav{margin:14px 0}nav input{min-width:170px;flex:1}
+.columns{display:grid;grid-template-columns:minmax(295px,30%) minmax(0,1fr);align-items:start;gap:18px;margin:12px 0 30px}
+#list{max-height:max(425px,calc(100vh - 360px));overflow:auto;position:sticky;top:15px;padding:3px;scrollbar-color:#44586d var(--bg)}#list button{width:100%;margin-bottom:6px;text-align:left;background:#121c26;overflow-wrap:anywhere;padding:10px 12px}#list button[aria-pressed=true]{background:#153730;color:var(--green)}#list button b{display:block;color:var(--text);font-size:16px;margin:3px 0}#list span{color:var(--dim);font-size:13px;display:block}
+article,.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;overflow-wrap:anywhere;min-width:0}.box{margin:12px 0}#summary{padding:10px 14px}#groups{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0}#groups button,.link{font-size:13px;padding:6px 10px}
+.impact,.model{background:#122c30;border-left:3px solid var(--green);padding:11px 15px;margin:10px 0 15px}.impact p,.model p{font-size:16px;color:var(--text);margin:4px 0}.model{background:#1b2c3b;border-color:var(--blue)}.model small,.Low,.Linked{color:var(--blue)}.model div{color:var(--dim);font-size:13px}
+.Critical,.Nerf,.Different{color:var(--red)}.High,.Mixed,.Unverified,.warn{color:var(--orange)}.Technical,.Mentioned{color:var(--dim)}.Confirmed,.Buff{color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));font-variant-numeric:tabular-nums}.grid>*{background:#1a2937;padding:10px;border-bottom:2px solid var(--panel);min-width:0;white-space:pre-wrap}.grid>div small{display:block;margin-top:3px;font-size:10px}.grid>div:nth-child(3n){background:#193335}.grid>small:nth-child(2){color:var(--orange)}
+details{margin-top:10px}summary{font-weight:600}code{display:block;font:13px/1.6 Consolas,monospace;color:#c6d6e5;margin-top:8px;white-space:pre-wrap}
+textarea{width:100%;height:112px;background:var(--bg);margin:12px 0;resize:vertical;font:14px/1.55 Consolas,monospace}.file input{width:200px;border:0;padding:0}#results{max-height:300px;overflow:auto}#results div,.claim{border-top:1px solid var(--line);padding:9px 0}#results b,.claim b{margin-right:12px}#results p{font-size:14px}.actions{margin:8px 0}#usage{font-size:13px}#notes h2{margin-bottom:6px}#notes summary{font-weight:400}footer{margin:15px 0 30px;color:var(--dim);font-size:13px}
+@media(max-width:950px){.columns{grid-template-columns:100%}#list{max-height:238px;position:static}article,.box{padding:14px}#stats{grid-template-columns:repeat(3,1fr)}.push{margin-left:0}header span{display:none}}
+@media(max-width:620px){nav>*{width:100%}#stats{gap:5px}#stats button{padding:7px 9px}#stats span{font-size:12px}.grid>*{padding:7px 5px;font-size:13px}#stats strong{font-size:20px}header strong{font-size:15px}header button{font-size:13px;padding:7px 9px}}
+</style>
+<header><div><strong><!--REJUICE-MARK-->.rejuice</strong><span> / &nbsp; PATCH INTELLIGENCE</span><small class="push">Offline</small><button id="open" aria-expanded="false">Compare patch notes</button><button id="save">Export JSON</button></div></header>
+<main><div class="top"><div><h1 id="labels"></h1><p id="coverage"></p></div><small id="build"></small></div>
+<div id="stats"></div>
+<details id="summary" class="box"><summary id="brief"></summary><div id="groups"></div><h3>Recurring flags</h3><div id="flags" class="actions"></div><p id="scan"></p></details>
+<div id="notes" class="box" hidden>
+<h2>Check release notes</h2>
+<p>Select a local TXT, Markdown or JSON file, or paste the publisher’s notes. Check one field per line. Nothing leaves this page.</p>
+<details><summary>Supported formats and limits</summary><code>Afterburn | Damage per stack | 13% | 85% | Base
+Apex Predator: Disorient radius increased from 5 m to 10 m
+New Named Item: Blizzard
+[{"name":"Afterburn","field":"Stack cap","from":30,"to":20,"mode":"Base"}]</code>
+<p>Enter the field name shown in the comparison. The mode defaults to Base. Use PvP for explicit overrides. Keep units on both values. Names on their own act as headings. Only unique matches and absolute values can be verified. Use the JSON array by itself. Up to 2,000 lines and 500,000 characters.</p></details>
+<textarea id="input" aria-label="Patch notes" placeholder="Paste notes here. Example: Talent name | Field | Before | After | Base"></textarea>
+<div class="actions"><input id="file" type="file" accept=".txt,.md,.json" aria-label="Local patch notes"><button id="check" class="primary">Check notes</button><button id="clear">Clear notes</button><select id="resultFilter" aria-label="Note results"><option value="">All note results</option><option>Confirmed</option><option>Different</option><option>Unverified</option><option>Mentioned</option></select></div>
+<p id="notice" role="status"></p><div id="results"></div>
+<p id="usage">No matching note means .rejuice could not link the definition to an imported line. It may still be documented. Imports stay in memory until reload. Export JSON to retain your checks.</p>
+</div>
+<nav><input id="q" type="search" aria-label="Search changes" placeholder="Search items, tags or impact…">
+<select id="cat" aria-label="Category"><option value="">All categories</option></select>
+<select id="priority" aria-label="Priority"><option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>Technical</option></select>
+<select id="kind" aria-label="Change type"><option value="">All changes</option></select>
+<select id="mode" aria-label="Mode"><option value="">All modes</option><option value="Base">Base / PvE</option><option>PvP</option></select>
+<select id="link" aria-label="Note coverage" disabled><option value="">Note coverage</option><option>Matched notes</option><option>No matching note</option><option>Different</option><option>Confirmed</option><option>Unverified</option></select>
+<button id="reset">Reset</button></nav>
+<div class="row"><b id="count" aria-live="polite"></b><span id="hint"></span></div>
+<div class="columns"><div id="list"></div><article id="detail"></article></div>
+<footer>Priority is a review suggestion. Base covers fields without an explicit PvP marker. Buffs and nerfs describe known fields, not measured performance. Definitions may refer to the same item. A source change cannot confirm live availability or server-side behavior.</footer>
+</main><script>
+__MATCHER__
+const report=__REPORT__
+const $=id=>document.getElementById(id),entries=report.entries,box=$('detail'),list=$('list')
+const {clean}=PatchNotes,byKey=new Map(entries.map(e=>[e.key,e]))
+const make=(p,tag,text,cls)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;p.append(x);return x}
+const fmt=n=>n.toLocaleString('en-US'),qty=f=>entries.filter(f).length
+const buttons=[['All entries',e=>true],['Key changes',e=>e.isKey],['New in B',e=>e.status==='B only'],['Buffs',e=>e.kind==='Buff'],['Nerfs',e=>e.kind==='Nerf'],['Mixed',e=>e.kind==='Mixed']]
+let scope=0,selected=entries.find(e=>e.kind==='Mixed')||entries[0],audit=null
+$('labels').textContent=report.labels.join('  →  ')
+$('coverage').textContent=fmt(report.counts[1])+' modified files  ·  '+fmt(report.counts[3])+' paths only in B  ·  '+fmt(report.counts[2])+' only in A  ·  '+fmt(report.counts[4])+' unresolved'
+$('build').textContent='.rejuice '+report.version+'  /  '+report.created.slice(0,10)
+$('brief').textContent='Breakdown by category  ·  '+qty(e=>e.priority==='Critical'||e.priority==='High')+' high or critical  ·  '+qty(e=>e.status==='A only')+' definitions only in A'
+$('scan').textContent=report.reuse.length?report.reuse.map((r,i)=>'AB'[i]+' · '+fmt(r.files)+' files reused · '+fmt(r.scanned)+' read attempts').join('   /   '):'Earlier comparison · reuse metrics unavailable.'
+for(const [i,[name,accept]] of buttons.entries()){
+ const b=make($('stats'),'button');make(b,'strong',fmt(qty(accept)),name.slice(0,-1));make(b,'span',name)
+ b.onclick=()=>{scope=i;render()}
+}
+for(const v of [...new Set(entries.flatMap(e=>e.topics))].sort()){
+ make($('cat'),'option',v)
+ const f=e=>e.topics.includes(v)
+ const b=make($('groups'),'button',v+' · '+qty(f)+' / '+qty(e=>f(e)&&e.status==='B only')+' new')
+ b.onclick=()=>{reset();$('cat').value=v;render()}
+}
+for(const [flag,total] of report.recurring){
+ const b=make($('flags'),'button',flag+' · '+fmt(total),'link')
+ b.onclick=()=>{reset();$('q').value=flag;render()}
+}
+if(!report.recurring.length)$('flags').previousElementSibling.hidden=true
+for(const v of [...new Set(entries.map(e=>e.kind))].sort())make($('kind'),'option',v)
+for(const e of entries)e.search=clean([e.name,e.alias,e.category,e.finding,e.impact.text,...Object.values(e.paths),...e.fields.map(f=>f.label),...e.evidence.map(v=>[v.field,v.a[0],v.b[0]].join(' ')),...e.notes].join(' '))
+function jump(key){
+ if(!byKey.has(key))return
+ reset();selected=byKey.get(key);render()
+ box.scrollIntoView({block:'start'})
+}
+function claim(p,r,go=false){
+ const el=make(p,'div',null,'claim')
+ make(el,'b',r.status+' · L'+r.line,r.status)
+ el.append(document.createTextNode(r.raw))
+ make(el,'p',r.reason)
+ if(go&&r.key)make(el,'button',r.name+' ↗','link').onclick=()=>jump(r.key)
+}
+function grid(title,arr){
+ if(!arr.length)return
+ make(box,'h3',title)
+ const g=make(box,'div',null,'grid')
+ for(const t of ['Field','A · Before','B · After'])make(g,'small',t)
+ for(const v of arr){
+  const first=make(g,'div',v.label)
+  if(v.direction)make(first,'small',v.direction,v.direction)
+  if(v.changed===false)make(first,'small','Unchanged','Technical')
+  for(const s of ['a','b']){
+   const value=v[s],isField=Array.isArray(value)
+   const cell=make(g,'div',isField?value[0]:value==null?'Not specified':value+(v.unit&&v.unit!=='%'?' ':'')+(v.unit||''))
+   const line=isField?value[1]:v[s+'Line']?'L'+v[s+'Line']:''
+   if(line)make(cell,'small',line,'Technical')
+  }
+ }
+}
+function display(e){
+ box.replaceChildren()
+ for(const b of list.children)b.setAttribute('aria-pressed',String(b.dataset.key===e?.key))
+ if(!e){make(box,'p','No entries match. Try resetting filters.');return}
+ selected=e
+ make(box,'small',e.priority+' priority   /   '+e.category+'   /   '+e.kind,e.priority)
+ make(box,'h2',e.name)
+ const card=make(box,'div',null,'impact')
+ make(card,'small','Player impact · '+e.impact.basis)
+ make(card,'p',e.impact.text)
+ if(e.finding)make(box,'p',e.finding)
+ for(const link of e.links){
+  const target=byKey.get(link.key)
+  if(!target)continue
+  make(box,'button',(link.both?'Linked · ':'One side only · ')+target.name+'  ↗','link').onclick=()=>jump(link.key)
+ }
+ if(audit){
+  const checks=audit.links.get(e.key)||[]
+  make(box,'h3',checks.length?'Imported notes':'No matching note')
+  for(const r of checks)claim(box,r)
+  const open=e.fields.filter(f=>f.changed&&!checks.some(r=>r.field===f.label&&r.mode===f.mode&&['Confirmed','Different'].includes(r.status)))
+  if(open.length)make(box,'p',open.length+' changed numeric fields have no verified note comparison.')
+ }
+ for(const source of [e,...e.links.filter(l=>l.both).map(l=>byKey.get(l.key)).filter(Boolean)]){
+  for(const mode of [...new Set(source.fields.map(f=>f.mode))].sort((a,b)=>Number(source.fields.some(f=>f.mode===b&&f.changed))-Number(source.fields.some(f=>f.mode===a&&f.changed)))){
+   if($('mode').value&&mode!==$('mode').value)continue
+   const prefix=source===e?'':source.name+' · '
+   grid(prefix+(mode==='Base'?'Base / PvE':mode),source.fields.filter(f=>f.mode===mode))
+   for(const m of source.models.filter(m=>m.mode===mode)){
+    const card=make(box,'div',null,'model')
+    make(card,'small',m.title+' · '+m.mode)
+    make(card,'p','A   '+m.a+'     →     B   '+m.b)
+    make(card,'div',m.note)
+   }
+  }
+ }
+ grid('Field changes',e.evidence)
+ if(e.evidenceCount>e.evidence.length)make(box,'p','Showing the first 12 of '+fmt(e.evidenceCount)+' changes. Open Change list in Analysis for all fields.')
+ for(const n of e.notes)make(box,'p',n)
+ const d=make(box,'details')
+ make(d,'summary','Sources and field paths')
+ for(const [s,path] of Object.entries(e.paths))make(d,'code',s.toUpperCase()+' · '+path)
+ for(const f of e.fields)make(d,'code',f.mode+' · '+f.label+' · '+f.field)
+ for(const r of e.impact.sources)make(d,'code',r.side.toUpperCase()+' · '+r.path+' · L'+r.line+'\n'+r.field)
+ make(d,'code',e.key)
+}
+function matches(e){
+ const q=clean($('q').value),mode=$('mode').value
+ if(!buttons[scope][1](e)||!e.search.includes(q)||$('cat').value&&!e.topics.includes($('cat').value))return false
+ if($('priority').value&&e.priority!==$('priority').value||$('kind').value&&e.kind!==$('kind').value)return false
+ if(mode&&![e,...e.links.filter(l=>l.both).map(l=>byKey.get(l.key)).filter(Boolean)].some(t=>t.fields.some(f=>f.changed&&f.mode===mode)))return false
+ const coverage=$('link').value,lines=audit?.links.get(e.key)||[]
+ if(coverage==='No matching note')return !lines.length
+ if(coverage==='Matched notes')return lines.length>0
+ return !coverage||lines.some(r=>r.status===coverage)
+}
+function reset(){scope=0;for(const id of ['q','cat','priority','kind','mode','link'])$(id).value=''}
+function render(){
+ const found=entries.filter(matches)
+ Array.from($('stats').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===scope)))
+ $('count').textContent=fmt(found.length)+' entries'
+ $('hint').textContent=$('mode').value?'Only definitions with changes in this mode':''
+ list.replaceChildren()
+ for(const e of found){
+  const b=make(list,'button');b.dataset.key=e.key
+  make(b,'small',e.priority+'  /  '+e.kind,e.priority)
+  make(b,'b',e.name)
+  make(b,'span',e.category+' · '+e.status)
+  b.onclick=()=>display(e)
+ }
+ display(found.includes(selected)?selected:found[0])
+ const active=list.querySelector('[aria-pressed=true]')
+ if(active){
+  const pos=active.offsetTop-list.firstElementChild.offsetTop
+  list.scrollTop=pos<list.clientHeight*.65?0:pos-60
+ }
+}
+function results(){
+ $('results').replaceChildren()
+ if(!audit)return
+ for(const n of audit.notes)if(!$('resultFilter').value||n.status===$('resultFilter').value)claim($('results'),n,true)
+}
+function clear(){
+ audit=null;$('link').value='';$('link').disabled=true;$('resultFilter').value='';$('notice').textContent='';results();render()
+}
+function check(){
+ clear()
+ try{
+  audit=PatchNotes.audit($('input').value,entries)
+  $('notice').textContent=['Confirmed','Different','Unverified','Mentioned'].map(s=>s+' '+audit.notes.filter(n=>n.status===s).length).join(' · ')+' · No matching note '+(entries.length-audit.links.size)
+  $('link').disabled=false
+  results();render()
+ }catch(err){$('notice').textContent=err.message}
+}
+$('input').oninput=()=>{if(audit)clear()}
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return
+ clear()
+ try{
+  if(file.size>2000000)throw Error('Use a smaller notes file.')
+  $('input').value=await file.text();check()
+ }catch(err){$('notice').textContent=err.message}
+}
+$('open').onclick=()=>{$('notes').hidden=!$('notes').hidden;$('open').setAttribute('aria-expanded',String(!$('notes').hidden));if(!$('notes').hidden)$('input').focus()}
+$('check').onclick=check;$('resultFilter').onchange=results
+$('clear').onclick=()=>{$('input').value='';$('file').value='';clear()}
+$('save').onclick=()=>{
+ const data={...report,entries:entries.filter(matches).map(({search,...e})=>e),notes:audit?.notes||null,scope:buttons[scope][0],filters:Object.fromEntries(['q','cat','priority','kind','mode','link'].map(id=>[id,$(id).value]))}
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ const a=make(document.body,'a');a.href=url;a.download='Rejuice-Patch-'+report.run+'.json';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+$('q').oninput=render;for(const id of ['cat','priority','kind','mode','link'])$(id).onchange=render
+$('reset').onclick=()=>{reset();render()};render()
+</script></html>

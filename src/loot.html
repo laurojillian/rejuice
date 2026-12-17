@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'">
+<title>.rejuice · Loot Explorer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b121d;--panel:#111d2b;--line:#25364a;--fg:#eaf1fa;--dim:#a1b4c9;--mint:#66e3c4;--gold:#ffbf78;--red:#ff9e95;--blue:#99caff}
+*{box-sizing:border-box;min-width:0}body{margin:0 auto;padding:0 3vw 32px;max-width:1760px;background:var(--bg);color:var(--fg);font:14px/1.48 "Segoe UI",sans-serif;overflow-wrap:anywhere}
+header,nav,.row,.flow,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{padding:21px 0 16px;justify-content:space-between}header strong{letter-spacing:4px;color:var(--mint);font-size:17px}
+h1,h2,h3,p{margin:0}h1{font-size:21px;font-weight:600;letter-spacing:-.4px}h2{font-size:30px;letter-spacing:-.9px;line-height:1.2}
+h3{font-size:16px;margin:0 0 10px}.slash{margin:0 8px;color:#577189}small,.dim{font-size:13px;color:var(--dim)}
+button,input,select{font:inherit;color:inherit;background:#182638;border:1px solid #2b4056;border-radius:6px;padding:8px 12px;text-align:left;overflow-wrap:anywhere;max-width:100%}button,select,summary{cursor:pointer}button:hover,summary:hover{color:white;background:#20354b}
+button.active{background:#153736;color:var(--mint);border-color:#357065}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+nav{border-bottom:1px solid var(--line);margin:0 0 18px;gap:4px}nav button{background:transparent;color:var(--dim);border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 13px}nav button.active{background:transparent;border-color:var(--mint)}nav b{font-size:12px;margin-left:8px;font-variant-numeric:tabular-nums}
+[hidden]{display:none}main{display:grid;grid-template-columns:clamp(290px,24vw,380px) 1fr;gap:22px}
+aside{position:sticky;top:12px;max-height:calc(100vh - 26px);align-self:start;display:flex;flex-direction:column;gap:10px}
+input{width:100%;padding:11px 12px;background:#101b29}select{flex:1}
+.bar{justify-content:space-between}#list{overflow:auto;scrollbar-color:#34506a transparent;scrollbar-width:thin}#list button{display:block;width:100%;padding:10px 12px;border:0;border-radius:4px;background:transparent;border-left:3px solid transparent}
+#list button:hover{background:#182839}#list button.active{border-left-color:var(--mint);background:#143132}
+#list b,#list small{display:block}#list small{margin-top:3px;font-size:12px}
+#detail{display:flex;flex-direction:column;gap:14px}
+section,.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.hero{background:linear-gradient(112deg,#15283b,#111e2c);border-top:2px solid #35746e}
+.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;color:var(--mint);margin-bottom:5px}
+.row+.row,.row+p,p+.row,.flow,.space,section>details,.card>details,.rules{margin-top:10px}
+.mint{color:var(--mint)}.gold{color:var(--gold)}.red{color:var(--red)}.blue{color:var(--blue)}
+.pill,.link,.mini{font-size:13px;line-height:1.4;padding:5px 9px;border-radius:5px}
+.pill{background:#1d3043;display:inline-block}.pill.mint{background:#153935}.pill.gold{background:#392e24}.pill.red{background:#402933}
+.link{color:var(--blue);background:#15263a;border-color:#294360}
+.flow{gap:7px}.flow b{color:#688aa7}.flow strong{color:var(--mint)}
+.card{background:#0d1926;padding:14px 16px;margin-top:10px;border-radius:7px}
+.card.accent{border-left:3px solid var(--mint)}.card.warn{border-left:3px solid var(--gold)}
+summary{color:var(--blue);padding:5px 0;font-size:13px}
+code,.proof{font:12px/1.6 Consolas,monospace;color:#bccfe0}code{display:block;padding:7px 0}
+.proof{display:grid;grid-template-columns:60px 1fr;border-top:1px solid #213344;padding:5px 0}
+.proof b{color:var(--mint)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin:12px 0}
+.stat{background:#0b1724;padding:12px;border:1px solid var(--line);border-radius:6px}.stat b{font-size:21px;display:block;font-variant-numeric:tabular-nums}
+footer{padding:20px 0;color:var(--dim);font-size:13px}#error{padding:20px}#detail:empty{display:none}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:12px}aside{position:static;max-height:360px}#list{max-height:183px}header{padding:12px 0}nav{gap:0}nav button{padding:7px}nav b{margin-left:4px}section,.card{padding:12px}h2{font-size:24px}.slash{margin:0}h1{font-size:17px}.bar{gap:6px}.proof{grid-template-columns:48px 1fr}}
+</style></head>
+<body><header><div class="row"><strong><!--REJUICE-MARK-->.rejuice</strong><span class="slash">/</span><h1>Loot Explorer</h1><span class="dim">0.9.2</span></div><div class="row" id="sides"></div></header>
+<nav id="tabs" aria-label="Collections"></nav>
+<div id="error" role="status">Opening the offline loot index…</div>
+<main hidden id="app"><aside>
+<input type="search" id="search" placeholder="Search names, tags, sets or paths…" aria-label="Search">
+<div class="row" id="filters"></div><div class="bar"><span id="count" class="dim"></span><div class="row"><button id="prev" class="mini" aria-label="Previous page">‹</button><button id="next" class="mini" aria-label="Next page">›</button></div></div>
+<div id="list"></div><details id="coverage"><summary>Coverage &amp; unresolved links</summary><div id="issues" class="dim"></div></details>
+</aside><article id="detail"></article></main>
+<footer>Local snapshot · Static rules only. Server settings, account progress, rotation and later hotfixes may change live rewards.</footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+function el(parent,tag,text='',cls=''){
+ const e=document.createElement(tag);if(cls)e.className=cls
+ e.textContent=text;parent.append(e);return e
+}
+const box=(p,c='')=>el(p,'div','',c),note=(p,t,c='dim')=>el(p,'p',t,c),pill=(p,t,c='')=>el(p,'span',t,'pill '+c)
+function btn(p,t,fn,c=''){const b=el(p,'button',t,c);b.onclick=fn;return b}
+function section(name){const e=el($('detail'),'section');el(e,'h3',name);return e}
+function fold(p,label,render,open=false){
+ const details=el(p,'details');el(details,'summary',label)
+ function show(){if(details.open&&details.childElementCount===1)render(box(details))}
+ details.ontoggle=show;if(open){details.open=true;show()}return details
+}
+function more(p,list,render,size=12){
+ let end=0
+ function add(){
+  const start=end;end=Math.min(end+size,list.length)
+  for(let i=start;i<end;i++)render(list[i],i)
+  if(end<list.length){const b=btn(p,'Show more · '+num(list.length-end)+' remaining',()=>{b.remove();add()},'mini space')}
+ }add()
+}
+const num=x=>x.toLocaleString('en-US'),norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[_./-]/g,' ')
+const compact=t=>t.replace(/<\s*uid=[\da-f]+\s*>\s*=\s*/ig,'').replace(/ [\da-f]{32}$/i,'').replace(/\.0+$/,'')
+const pretty=t=>compact(t).replace(/^my/,'').replace(/([a-z])([A-Z])/g,'$1 $2').replaceAll('_',' ')
+const pick=(n,f)=>n.fields.find(([l,t])=>t.startsWith(f+' '))?.[1].split(' ').at(-1)
+const percent=v=>v&&Number.isFinite(Number(v))?Number(v)+'%':'Unspecified'
+function proof(p,path,fields=[]){
+ el(p,'code',path)
+ more(p,fields,([l,t])=>{const r=box(p,'proof');el(r,'b','L'+l);el(r,'span',t)},24)
+}
+function evidence(p,rows){if(rows?.length)fold(p,'Source evidence',e=>rows.forEach(x=>proof(e,x.path,[[x.line,x.field]])))}
+function select(p,options,value,fn,label){
+ const e=el(p,'select');e.setAttribute('aria-label',label)
+ for(const x of options)el(e,'option',x).value=x
+ e.value=value;e.onchange=()=>fn(e.value);return e
+}
+const categories=['Items','Schematics','Blueprints','Cache audit','Loot tables','Sources','All']
+const itemTypes=['Named Item','Exotic','Item','Cosmetic','Cache']
+const sources=['Bounty','Project','Mission','NPC','Vendor','Season','Reward','TieredRewardSet','TieredReward','MissionPrimeTargetClimaxData']
+const cacheStates={passKeys:'Passes filter',blocked:'Excluded',unknown:'Unresolved'}
+const add=(m,k,v)=>(m[k]??=[]).push(v)
+function prepare(d){
+ const {nodes:N,tables:T}=d,into={},out={},hits={},pool={},names={},terms={},tabs=Object.fromEntries(categories.map(t=>[t,[]]))
+ for(const l of d.links){add(into,l[3],l);add(out,l[0],l)}
+ for(const [k,t] of Object.entries(T)){
+  for(const s of t.slots)for(const state of ['items','blocked'])for(const a of s[state])add(hits,a,{k,s,veto:state==='blocked'})
+ }
+ for(const [k,a] of Object.entries(d.audits)){
+  for(const state of Object.keys(cacheStates))for(const i of a[state])add(pool,i,{k,state})
+  tabs['Cache audit'].push(k)
+ }
+ for(const [k,n] of Object.entries(N)){
+  const cache=into[k]?.find(l=>N[l[0]].cat==='Cache')
+  names[k]=cache?N[cache[0]].name+' · Pool':n.name||n.internal
+  terms[k]=norm([names[k],n.cat,n.name,n.path,n.uid,n.internal,n.caption,...Object.keys(n.tags),
+   ...n.fields.map(x=>x[1]),...(n.info?.acquisition||[]).map(x=>x.title),...(n.hints||[]).map(x=>x[4]),
+   ...(T[k]?.groups||[]).map(g=>g.name)].join(' '))
+  tabs.All.push(k)
+  if(itemTypes.includes(n.cat))tabs.Items.push(k)
+  if(sources.includes(n.cat))tabs.Sources.push(k)
+  if(['Blueprint','Schematic','Loot table'].includes(n.cat))tabs[n.cat+'s'].push(k)
+ }
+ const coll=new Intl.Collator('en',{numeric:true})
+ for(const keys of Object.values(tabs))keys.sort((a,b)=>coll.compare(names[a],names[b]))
+ return {into,out,hits,pool,tabs,names,terms,N,T,...d}
+}
+let data,side='b',D,tab='Items',type='All types',filter='Any status',page=0,current='',results=[],trail=[]
+const limit=60,search=$('search')
+const title=k=>D.names[k]||k
+function link(p,k,label){if(!D.N[k])return pill(p,label||'Missing definition','gold');return btn(p,label||title(k),()=>go(k),'link')}
+function typeOf(k){return ['Items','Schematics','Blueprints','Cache audit','Loot tables','Sources'].find(t=>D.tabs[t].includes(k))||'All'}
+function remember(){return {tab,type,filter,page,current,side,query:search.value,y:window.scrollY,top:$('list').scrollTop}}
+function go(k){
+ if(!D.N[k]||k===current)return
+ trail.push(remember());if(trail.length>80)trail.shift()
+ current=k;tab=typeOf(k);reset();draw(true);focusDetail()
+}
+function back(){
+ const x=trail.pop();if(!x)return
+ ;({tab,type,filter,page,current,side}=x);D=data[side];search.value=x.query
+ draw();$('list').scrollTop=x.top;window.scrollTo(0,x.y)
+}
+function focusDetail(){if(matchMedia('(max-width:850px)').matches)$('detail').scrollIntoView();else window.scrollTo(0,0)}
+function reset(){type='All types';filter='Any status';search.value='';page=0}
+function status(k){
+ const n=D.N[k]
+ if(n.cat==='Blueprint')return n.info.acquisition?.length?'Source identified':'Source unresolved'
+ if(n.cat==='Schematic')return (D.pool[k]||[]).map(x=>cacheStates[x.state]).join(' ')||'No cache match'
+ if(D.audits[k])return D.audits[k].blocked.length?'Has exclusions':'No exclusions'
+ return ''
+}
+function draw(anchor=false){
+ const sides=$('sides'),tabs=$('tabs'),filters=$('filters');sides.replaceChildren();tabs.replaceChildren();filters.replaceChildren()
+ for(const s of ['a','b'])btn(sides,s.toUpperCase()+'   '+data.labels[s==='a'?0:1],()=>{
+  if(side===s)return
+  trail.push(remember());side=s;D=data[side];page=0
+  draw(true)
+ },s===side?'active':'')
+ for(const t of categories){
+  const b=btn(tabs,t,()=>{tab=t;reset();current='';draw();window.scrollTo(0,0)},tab===t?'active':'')
+  el(b,'b',num(D.tabs[t].length))
+ }
+ const types=['All types',...new Set(D.tabs[tab].map(k=>D.N[k].cat).sort())]
+ if(!types.includes(type))type=types[0]
+ if(types.length>2)select(filters,types,type,t=>{type=t;page=0;find()},'Definition type')
+ const opts={Blueprints:['Source identified','Source unresolved'],Schematics:[...Object.values(cacheStates),'No cache match'],'Cache audit':['Has exclusions','No exclusions']}[tab]
+ if(opts)select(filters,['Any status',...opts],filter,t=>{filter=t;page=0;find()},'Source status')
+ if(tab==='Cache audit'){
+  const all=Object.values(D.audits)
+  const total=f=>all.reduce((a,b)=>a+b[f].length,0)
+  note(filters,total('passKeys')+' pass · '+total('blocked')+' excluded · '+total('unknown')+' unresolved · '+all.filter(x=>x.fallback.length).length+' pools with core fallback','mint')
+ }
+ $('issues').textContent=[num(D.links.length)+' resolved links',...Object.entries(D.issues).map(([k,v])=>k+': '+num(v)),'Only exported definitions and unambiguous supported links are indexed. Missing links do not rule out a source.'].join(' · ')
+ find(anchor)
+}
+function find(anchor=false){
+ const words=norm(search.value).split(/\s+/).filter(Boolean)
+ results=D.tabs[tab].filter(k=>(type==='All types'||D.N[k].cat===type)&&(filter==='Any status'||status(k).includes(filter))&&words.every(w=>D.terms[k].includes(w)))
+ if(words.length)results.sort((a,b)=>Number(norm(title(b)).startsWith(words.join(' ')))-Number(norm(title(a)).startsWith(words.join(' '))))
+ const i=results.indexOf(current)
+ if(i<0)current=results[0]||''
+ page=anchor&&i>=0?Math.floor(i/limit):Math.max(0,Math.min(page,Math.ceil(results.length/limit)-1))
+ list();detail()
+}
+function list(){
+ const p=$('list');p.replaceChildren();p.scrollTop=0
+ const start=page*limit
+ $('count').textContent=results.length?num(start+1)+'–'+num(Math.min(start+limit,results.length))+' of '+num(results.length):'No matches'
+ $('prev').disabled=!page;$('next').disabled=start+limit>=results.length
+ for(const k of results.slice(start,start+limit)){
+  const n=D.N[k],a=D.audits[k]
+  const b=btn(p,'',()=>{
+   current=k;for(const x of p.children)x.classList.toggle('active',b===x)
+   detail();focusDetail()
+  },k===current?'active':'')
+  el(b,'b',title(k))
+  el(b,'small',a?a.passKeys.length+' pass · '+a.blocked.length+' excluded · '+a.unknown.length+' unresolved':(n.caption||n.cat)+(status(k)?'  /  '+status(k):''))
+ }
+ const a=p.querySelector('.active');if(a)p.scrollTop=a.offsetTop-p.offsetTop-70
+}
+search.oninput=()=>{page=0;find(true)}
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=delta;current=results[page*limit];list();detail()}
+
+function groupOf(k,line){return D.T[k]?.groups.find(g=>g.line===line)}
+function rules(k,s){
+ if(s.group)return D.T[k].groups.filter(g=>g.line===s.group)
+ return s.shared?D.T[k].groups.filter(g=>g.listKey===k&&g.use===s.shared):[]
+}
+function group(p,k,g){
+ const parent=g.inherit&&groupOf(...g.inherit),chance=g.chance||g.inheritedChance
+ const h=fold(p,g.name+'   ·   Group '+percent(chance)+(g.inheritedChance?' inherited':''),e=>{
+  if(g.parent&&!parent)note(e,'Unresolved parent · '+g.parent,'gold')
+  proof(e,D.N[k].path,[[g.line,'LootGroup '+g.name],...g.fields])
+  if(parent){
+   link(e,g.inherit[0],'Parent · '+parent.name)
+   proof(e,D.N[g.inherit[0]].path,parent.fields)
+  }
+  const ref=g.conditions||(!g.fields.some(x=>x[1].startsWith('myConditions '))&&parent?.conditions)
+  if(ref){
+   const c=D.T[ref[0]].conditions.find(v=>v.line===ref[1])
+   fold(e,c.name,z=>proof(z,D.N[ref[0]].path,c.fields))
+  }
+  if(g.use){
+   if(g.listKey&&g.listKey!==k)link(e,g.listKey,'Shared list · '+g.use)
+   else note(e,(g.listKey?'Local list · ':'Unresolved list · ')+g.use,g.listKey?'mint':'gold')
+  }
+ })
+ return h
+}
+function clauses(sets){return sets.map(tags=>tags.join(' AND ')).join(' OR ')}
+function slot(p,k,s,candidates=false){
+ const r=box(p,'row')
+ if(s.fallback)pill(r,'Fallback','gold')
+ if(s.weight)pill(r,'Weight '+Number(s.weight),'gold')
+ if(s.outsideDZ)pill(r,'Outside Dark Zone','blue')
+ if(s.target)link(r,s.target,'Nested table · '+title(s.target))
+ else if(s.table)pill(r,'Unresolved table','gold')
+ if(s.inc.length)note(p,'Include   ·   '+clauses(s.inc),'mint space')
+ if(s.exc.length)note(p,'Exclude   ·   '+clauses(s.exc),'red space')
+ const gs=rules(k,s)
+ if(gs.length){
+  const rates=gs.map(g=>g.chance||g.inheritedChance).filter(Boolean).map(Number)
+  const span=rates.length?(Math.min(...rates)===Math.max(...rates)?percent(rates[0]):Math.min(...rates)+'–'+Math.max(...rates)+'%'):'Unspecified'
+  fold(p,'Group chance · '+span+'   /   '+gs.length+' rule'+(gs.length===1?'':'s')+' & conditions',e=>gs.forEach(g=>group(e,k,g)))
+ }else if(s.shared)note(p,'Shared declaration · '+s.shared+' · Follow referring groups to check use.','dim space')
+ fold(p,'Selector evidence · L'+s.line,e=>proof(e,D.N[k].path,[[s.line,'LootItem '+s.name],...s.fields]))
+ if(candidates)for(const [list,label] of [[s.items,'Tag candidates'],[s.blocked,'Vetoed by exclusions']]){
+  if(list.length)fold(p,label+' · '+num(list.length),e=>{const r=box(e,'row');more(r,list,a=>link(r,a),40)})
+ }
+}
+function table(k){
+ const t=D.T[k],p=section('Drop chance analyzer')
+ note(p,'Group percentages are configured base rolls. Weights are relative. Quality, level, conditions and other rules can still change the outcome.')
+ const q=el(p,'input','','space');q.type='search';q.placeholder='Filter rules by difficulty, condition, tag or name…';q.setAttribute('aria-label','Filter loot rules')
+ const wrap=box(p)
+ function update(){
+  const words=norm(q.value).split(/\s+/),match=x=>{const text=norm(JSON.stringify(x));return words.every(w=>text.includes(w))}
+  const groups=t.groups.filter(g=>match([g,g.inherit&&groupOf(...g.inherit)]))
+  const slots=t.slots.filter(s=>match([s.name,s.fields,s.shared])||rules(k,s).some(g=>groups.includes(g)))
+  const cond=t.conditions.filter(match)
+  wrap.replaceChildren()
+  if(groups.length)fold(wrap,'Drop groups · '+groups.length,e=>more(e,groups,g=>group(e,k,g),45),!slots.length||!!q.value)
+  if(cond.length)fold(wrap,'Condition blocks · '+cond.length,e=>more(e,cond,c=>fold(e,c.name,z=>proof(z,D.N[k].path,c.fields))),true)
+  if(!slots.length&&!groups.length&&!cond.length)note(wrap,q.value?'No matching rule.':'No supported loot rules found in this definition.','dim space')
+  more(wrap,slots,s=>{
+   const card=box(wrap,'card')
+   const g=groupOf(k,s.group)
+   el(card,'b',(g?g.name+'  /  ':'')+s.name)
+   slot(card,k,s,true)
+  },8)
+ }
+ q.oninput=update;update()
+}
+function parents(k,s){
+ // Restrict references to this list or table. A crafted item is not a drop of its recipe.
+ const out=[],queue=[[k,[]]],visited=new Set([k]);let steps=0
+ while(queue.length&&steps++<45){
+  const [id,path]=queue.shift()
+  const incoming=(D.into[id]||[]).filter(l=>l[2]!=='myCraftedItem'&&(id!==k||l[2]!=='Shared list'||l[4]===s.shared))
+  if(path.length&&(!incoming.length||path.length===4||['Cache','Mission','Project','Bounty','NPC','Vendor','Season'].includes(D.N[id].cat))){
+   out.push(path);continue
+  }
+  for(const l of incoming){
+   if(visited.has(l[0]))continue
+   visited.add(l[0]);queue.push([l[0],[l,...path]])
+   if(queue.length>44)break
+  }
+  if(out.length>=8)break
+ }
+ return out
+}
+function flow(p,path,k,item){
+ const r=box(p,'flow')
+ for(const [id,line,kind,dst,desc] of path){
+  link(r,id,desc||(D.N[id].cat==='Reward'?'Reward':title(id))).title=title(id)
+  const min=D.N[id].minimums?.[line]?.[1]
+  if(min)pill(r,'Min level '+min,'blue').title='Line '+D.N[id].minimums[line][0]
+  el(r,'b','→')
+ }
+ link(r,k,path.length?'Loot table':title(k)).title=title(k);el(r,'b','→');el(r,'strong',title(item))
+ if(path.length)fold(p,'Trace '+path.length+' source link'+(path.length===1?'':'s'),e=>{
+  for(const [id,line,kind,dst,desc] of path){
+   link(e,id,title(id));proof(e,D.N[id].path,[[line,kind+' → '+title(dst)]])
+   const n=D.N[id];if(n.fields.length)proof(e,n.path,n.fields)
+  }
+ })
+}
+const channels={'Targeted loot':/ltdrp target |targetedloot/,'Open world':/open ?world/,'Dark Zone':/\bdz\b|dark ?zone/,'Season':/season|y\d+s\d+ ·/,'Cache':/cache/,'Vendor':/vendor/,'Project':/project/,'Bounty':/bounty|bnt /,'NPC':/\bnpc\b/,'Mission':/mission/,'Raid':/raid/,'Incursion':/incursion/,'Descent':/descent/,'Escalation':/escalation/}
+function routes(item){
+ const hits=D.hits[item]||[]
+ if(!hits.length)return
+ const p=section('Reward chains · '+num(hits.length)+' selectors')
+ note(p,'Matches use exported tags. A source link shows a reference, not a guaranteed drop. Group chance and selector weight do not give individual odds.')
+ const records=hits.map(({k,s,veto})=>{
+  const paths=parents(k,s),gs=rules(k,s)
+  const text=norm([D.N[k].path,s.name,s.shared,...gs.map(g=>g.name),...paths.flat().map(l=>D.N[l[0]].cat+' '+title(l[0])+' '+l[4])].join(' '))
+  const labels=Object.keys(channels).filter(x=>channels[x].test(text))
+  const track=paths.some(path=>path.some(l=>l[2]==='Season reward'))
+  const rank=(track?500:0)+(labels.includes('Targeted loot')?80:0)+(D.audits[k]?150:0)+(s.inc.some(x=>x.length>1)?25:0)-(veto?1000:0)-Math.log(s.items.length+1)
+  return {k,s,veto,paths,labels,track,rank}
+ }).sort((a,b)=>b.rank-a.rank)
+ const bar=box(p,'row space'),wrap=box(p)
+ let source='All contexts',state='All selectors'
+ select(bar,[source,...Object.keys(channels).filter(x=>records.some(r=>r.labels.includes(x)))],source,x=>{source=x;update()},'Source context')
+ select(bar,[state,'Tag matches','Vetoed','Fallback'],state,x=>{state=x;update()},'Selector status')
+ function update(){
+  const selected=records.filter(r=>(source==='All contexts'||r.labels.includes(source))&&(state==='All selectors'||(state==='Vetoed'?r.veto:state==='Fallback'?r.s.fallback:!r.veto)))
+  wrap.replaceChildren();note(wrap,num(selected.length)+' selectors · Context filters use rule names and linked sources. Each chain previews up to 8 paths and 4 incoming links.','dim space')
+  more(wrap,selected,({k,s,veto,paths,labels,track})=>{
+   const excluded=veto||D.audits[k]?.blocked.includes(item)
+   const card=box(wrap,'card '+(excluded?'warn':'accent'))
+   const r=box(card,'bar')
+   el(r,'b',track?'Season reward':labels.includes('Targeted loot')?'Targeted loot · '+(D.N[item].member?.name||s.shared||s.name):title(k))
+   pill(r,excluded?(veto?'Excluded by tag':'Excluded by quality'):s.fallback?'Backup selector':'Tag match · '+num(s.items.length)+(s.items.length===1?' candidate':' candidates'),excluded?'red':'mint')
+   flow(card,paths[0]||[],k,item)
+   if(paths.length>1)fold(card,'More source paths · '+(paths.length-1),e=>paths.slice(1).forEach(path=>flow(e,path,k,item)))
+   slot(card,k,s)
+  },5)
+ }
+ update()
+}
+function references(k){
+ const links=[['Outgoing links',D.out[k]||[],3],['Referenced by',D.into[k]||[],0]]
+ if(!links.some(x=>x[1].length))return
+ const p=section('Linked definitions')
+ for(const [name,ls,i] of links)if(ls.length){
+  fold(p,name+' · '+num(ls.length),e=>more(e,ls,l=>{
+   const r=box(e,'row');link(r,l[i]);el(r,'small',(l[4]||pretty(l[2]))+' · L'+l[1]+' in '+title(l[0]))
+  },18),ls.length<=6||(!D.T[k]&&!itemTypes.includes(D.N[k].cat)))
+ }
+}
+function stats(p,values){const e=box(p,'stats');for(const [v,t,c] of values){const b=box(e,'stat');el(b,'b',v,c||'');el(b,'small',t)}}
+function audit(k){
+ const a=D.audits[k],p=section('Schematic cache audit'),other=data[side==='a'?'b':'a'].audits[k]
+ stats(p,[[a.passKeys.length,'Passes filter','mint'],[a.blocked.length,'Excluded','red'],[a.unknown.length,'Unresolved','gold'],[a.fallback.length?'Core':'Unproven','Backup selector','blue']])
+ const summary=x=>x.passKeys.length+' pass / '+x.blocked.length+' excluded / '+x.unknown.length+' unresolved · '+(x.fallback.length?'Core fallback':'No core fallback found')
+ if(other)note(p,(side==='b'?'A':'B')+' · '+summary(other),'blue')
+ note(p,'This checks source tags and the exported quality gate. Ownership and later hotfixes may change the live pool.','dim space')
+ if(a.chart){
+  note(p,a.chart.quality+' quality only · 100% quality weighting'+a.chart.proof.filter(x=>x[2].startsWith('myMinLevel ')).map(x=>' · '+pretty(x[2])).join(''),'mint space')
+  fold(p,'Quality chart evidence',e=>proof(e,a.chart.proof[0][0],a.chart.proof.map(x=>x.slice(1))))
+ }
+ if(a.fallback.length)note(p,'Prototype Core fallback · '+a.fallback.map(x=>'L'+x).join(', ')+'. Activation depends on the game.','gold space')
+ for(const state of ['blocked','unknown','passKeys'])if(a[state].length){
+  const r=box(p,'row space');el(r,'b',cacheStates[state],state==='blocked'?'red':'dim')
+  for(const id of a[state]){
+   const n=D.N[id];link(r,id,title(id)+(state==='passKeys'?'':' · '+(n.quality||'Unknown quality')+(n.default?' (inherited)':'')))
+  }
+ }
+}
+function schematic(k,n){
+ const p=section('Compatibility & acquisition')
+ stats(p,[[pick(n,'myMinExpertise')||'—','Min expertise'],[pick(n,'myLayoutType')||'—','Layout type'],[pick(n,'myLayoutSubType')||'—','Subtype'],[n.quality||'Unresolved',n.default?'Inherited quality':'Quality']])
+ if(n.default)proof(p,n.default[0],[n.default.slice(1)])
+ for(const [tag,path,ln,desc,text] of n.hints){
+  note(p,text,'space')
+  fold(p,'Source hint · '+tag,e=>proof(e,path,[[ln,tag],[desc,text]]))
+ }
+ for(const {k:id,state} of D.pool[k]||[]){
+  const r=box(p,'row space');link(r,id);pill(r,cacheStates[state],state==='passKeys'?'mint':'red')
+  if(state==='blocked'&&D.audits[id].chart)note(p,'Required quality · '+D.audits[id].chart.quality+'  /  Item quality · '+n.quality,'gold space')
+ }
+ if(!D.pool[k]?.length)note(p,'No supported cache rule resolved for this schematic.','gold space')
+ if(D.prototype.length){
+  const cost=D.prototype.find(x=>x[2].startsWith('myChangeLayoutCost '))
+  fold(p,'Prototype costs'+(cost?' · '+pretty(cost[2]):''),e=>{
+   note(e,'Shared configuration. Reroll, level and layout costs apply to different operations.')
+   proof(e,D.prototype[0][0],D.prototype.map(x=>x.slice(1)))
+  })
+ }
+}
+function blueprint(k,n){
+ const p=section('Blueprint acquisition'),info=n.info
+ if(info.item){const r=box(p,'row');el(r,'small','Crafts');link(r,info.item.k,info.item.name);if(info.set)pill(r,n.caption,'mint')}
+ if(info.review)note(p,info.review,'gold')
+ if(!info.acquisition?.length)note(p,'Source unresolved · A route to the crafted item does not establish a blueprint unlock.','gold space')
+ for(const a of info.acquisition||[]){
+  const card=box(p,'card accent');el(card,'b',a.title)
+  note(card,[a.basis,a.confirmed].filter(Boolean).join(' · '),'mint');note(card,a.note||'');evidence(card,a.evidence)
+ }
+ const c=section('Crafting requirements')
+ if(!n.costs.length&&!n.required.length)note(c,'No matching tag and quality formula found. Cost is unknown.')
+ else note(c,'Matching crafting tags and quality brackets. Check the level and currency for each rule before combining costs.')
+ for(const x of n.required)fold(c,x.tag+' · '+x.name,e=>proof(e,x.path,x.fields))
+ for(const x of n.costs)fold(c,x.currency.replaceAll('_',' ')+'   ·   '+x.amount+'   /   Level '+x.bracket+'  ·  '+x.tag,e=>{
+  note(e,'Tag, quality and currency at lines '+x.lines.join(', '));proof(e,x.path,x.fields)
+ })
+}
+
+function save(k){
+ const report={version:data.version,comparison:data.run,labels:data.labels,selected:k,scope:'Static export. Tag matches and group rolls do not establish an individual drop chance.'}
+ for(const s of ['a','b']){
+  const d=data[s],n=d.N[k]
+  if(!n){report[s]=null;continue}
+  const selectors=(d.hits[k]||[]).map(({k:id,s:rule,veto})=>({table:d.N[id].path,line:rule.line,weight:rule.weight,includes:rule.inc,excludes:rule.exc,tagVeto:veto,fields:rule.fields,
+   groups:d.T[id].groups.filter(g=>g.line===rule.group||rule.shared&&g.listKey===id&&g.use===rule.shared)}))
+  const links=[...(d.into[k]||[]),...(d.out[k]||[])].map(([src,line,field,dst,label])=>({from:d.N[src].path,line,field,to:d.N[dst].path,label}))
+  report[s]={definition:n,links,selectors,table:d.T[k],audit:d.audits[k],pools:d.pool[k]?.map(x=>({...x,table:d.N[x.k].path,audit:d.audits[x.k]})),prototype:n.cat==='Schematic'?d.prototype:undefined}
+ }
+ const a=document.createElement('a')
+ a.download='Rejuice-Loot-'+title(k).replace(/[^\p{L}\d.-]+/gu,'-').slice(0,80)+'.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function compare(hero,k){
+ if(!data.a.N[k]||!data.b.N[k])return
+ function facts(d){
+  const n=d.N[k],rows=new Map()
+  function record(key,name){rows.set(JSON.stringify(key),name)}
+  for(const tag of Object.keys(n.tags))record(['tag',tag],'Tag · '+tag)
+  for(const [l,f] of n.fields)record(['value',f],pretty(f))
+  for(const x of n.info?.acquisition||[])record(['acq',x.title],x.title)
+  for(const x of n.costs||[])record([x.tag,x.currency,x.bracket,x.fields.map(r=>r[1])],x.currency+' · '+x.bracket+' · '+x.amount)
+  for(const l of [...(d.into[k]||[]),...(d.out[k]||[])]){
+   const id=l[0]===k?l[3]:l[0]
+   record([l[0],l[2],l[3],l[4]],pretty(l[2])+' · '+(l[4]||d.names[id]))
+  }
+  for(const {k:id,s,veto} of d.hits[k]||[]){
+   const label=[d.names[id],s.name,veto?'Vetoed':'Tag match',s.weight?'Weight '+s.weight:'',s.fallback?'Fallback':'',s.outsideDZ?'Outside Dark Zone':'',clauses(s.inc)].filter(Boolean).join(' · ')
+   record([id,s.name,s.shared,s.inc,s.exc,s.weight,s.fallback,s.outsideDZ,veto],label)
+  }
+  if(d.T[k]){
+   for(const g of d.T[k].groups)record([g.name,g.fields.map(f=>f[1]),g.inheritedChance],g.name+' · Group '+percent(g.chance||g.inheritedChance))
+   for(const s of d.T[k].slots)record([s.name,s.shared,s.fallback,s.fields.map(f=>f[1])],s.name+(s.fallback?' · Fallback':'')+' · '+clauses(s.inc))
+  }
+  return rows
+ }
+ const left=facts(data.a),right=facts(data.b)
+ const diff=(x,y)=>Array.from(x).filter(([id])=>!y.has(id)).map(r=>r[1])
+ const lost=diff(left,right),gained=diff(right,left)
+ if(!lost.length&&!gained.length)return
+ fold(hero,'Compare rules & links   ·   A only  '+lost.length+'    /    B only  '+gained.length,e=>{
+  note(e,'Distinct fields, links and selector rules for this definition. A rule change can appear on both sides. Counts are not individual drops.')
+  for(const [s,changes,color] of [['A',lost,'gold'],['B',gained,'mint']]){
+   if(changes.length){note(e,s+' · '+data.labels[s==='A'?0:1],'space '+color);more(e,changes,t=>note(e,t),6)}
+  }
+ })
+}
+function detail(){
+ const pane=$('detail');pane.replaceChildren()
+ const k=current,n=D.N[k]
+ if(!n){
+  note(pane,'No matching definitions in this snapshot. Try another collection or clear the search.')
+  if(trail.length)btn(pane,'← Back',back)
+  return
+ }
+ const hero=el(pane,'section','','hero'),bar=box(hero,'bar')
+ el(bar,'div',side.toUpperCase()+'    /    '+n.cat,'eyebrow')
+ const actions=box(bar,'row')
+ if(trail.length)btn(actions,'← Back',back,'mini')
+ btn(actions,'Export JSON ↓',()=>save(k),'mini')
+ el(hero,'h2',title(k))
+ const row=box(hero,'row space')
+ if(n.caption)pill(row,n.caption,'mint')
+ if(pretty(n.typ).toLowerCase()!==n.cat.toLowerCase())pill(row,pretty(n.typ),'blue')
+ for(const [l,t] of n.fields.filter(x=>/^my(Quality|ValidDropLevelMin|MinLevel|Difficulty|RequiredFaction|PrescriptedLevel) /.test(x[1])&&n.cat!=='Reward').slice(0,5))pill(row,pretty(t))
+ const other=data[side==='a'?'b':'a'].N[k]
+ if(!other)pill(row,'Only in '+side.toUpperCase()+' index','gold')
+ else if(JSON.stringify([Object.keys(n.tags).sort(),n.fields.map(x=>x[1])])!==JSON.stringify([Object.keys(other.tags).sort(),other.fields.map(x=>x[1])]))pill(row,'A / B fields differ','gold')
+ fold(hero,'Definition · '+n.path.split('/').pop(),e=>{
+  note(e,n.internal+' · '+n.uid)
+  proof(e,n.path,[...n.fields,...Object.entries(n.tags).map(([v,l])=>[l,'ItemTag '+v])].sort((a,b)=>a[0]-b[0]))
+  if(n.member)proof(e,n.member.path,[[n.member.line,n.member.name+' · '+n.name]])
+  if(other)proof(e,'Other snapshot · '+other.path,[...other.fields,...Object.entries(other.tags).map(([v,l])=>[l,'ItemTag '+v])])
+ },sources.includes(n.cat)&&n.fields.length>0&&n.fields.length<=8)
+ compare(hero,k)
+ if(D.audits[k])audit(k)
+ if(n.cat==='Schematic')schematic(k,n)
+ if(n.cat==='Blueprint')blueprint(k,n)
+ if(n.tracks)for(const tr of n.tracks){note(hero,tr.title,'mint');evidence(hero,tr.evidence)}
+ if(D.T[k])table(k)
+ if(D.hits[k])routes(k)
+ references(k)
+ if(pane.children.length===1)note(hero,'No supported source or selector resolved in this snapshot.','gold space')
+}
+async function start(){
+ const bytes=Uint8Array.from(atob('__LOOT__'),c=>c.charCodeAt(0))
+ data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ for(const s of ['a','b'])data[s]=prepare(data[s])
+ if(!data.b.N[data.selected]&&data.a.N[data.selected])side='a'
+ D=data[side]
+ current=D.N[data.selected]?data.selected:(D.tabs.Items.find(k=>D.N[k].name==='Siphon')||D.tabs.All[0])
+ if(current)tab=typeOf(current)
+ $('error').hidden=true;$('app').hidden=false;draw(true)
+ document.body.dataset.ready='true'
+}
+start().catch(e=>{ $('error').hidden=false;$('error').textContent='Cannot load loot index. Open in a current desktop browser. '+e.message;console.error(e) })
+</script></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>.rejuice · Game Files Inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1118;color:#edf2f7;font:14px/1.45 'Segoe UI',sans-serif;--line:#253140;--soft:#a1b0c1;--mint:#63e2c3;--orange:#ffab65;--ink:#121c27;color-scheme:dark}
+main{width:min(1480px,94%);margin:0 auto 34px}header,.line,.stats,.pair,nav,.item,.flex{display:flex;align-items:center;gap:12px}
+header{height:74px;border-bottom:1px solid var(--line);margin-bottom:26px}header strong{letter-spacing:.18em;font-size:21px}
+.spacer{flex:1}.muted,small{color:var(--soft)}.mono,code,.num,.label,.tag{font-family:Consolas,monospace}.label,.tag{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}.tag{color:var(--mint)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,2.1vw,36px);font-weight:600;letter-spacing:-.035em}h2{font-size:25px;line-height:1.2;letter-spacing:-.02em}h3{font-size:15px}p{color:var(--soft);margin-top:5px}
+button,input{color:inherit;background:#182331;border:1px solid #334354;border-radius:7px;padding:10px 14px;font:inherit}button{cursor:pointer}button:hover{background:#243448}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint)}.primary{background:var(--mint);color:#082722;border:0;font-weight:650}.primary:hover{background:#99f2db}
+.pair{padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--ink);gap:22px}.pair b{display:block}.stats{margin:22px 0;align-items:stretch}.stats button{flex:1;text-align:left;background:var(--ink);border-color:var(--line);padding:14px 18px;position:relative}.stats button:hover,.stats .on{background:#162b31;border-color:#4db69e}.stats .on:before{content:"";position:absolute;top:-1px;left:15px;width:40px;height:3px;background:var(--mint)}.stats strong{font-size:31px;display:block;font-weight:550;font-variant-numeric:tabular-nums}.stats span{color:var(--soft);font-size:13px}.stats .on strong,.up{color:var(--mint)}.down,.warn{color:var(--orange)}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:18px;align-items:start}section,aside{border-radius:11px;background:var(--ink);border:1px solid var(--line);min-width:0;overflow:hidden}nav{padding:14px 18px;flex-wrap:wrap}nav button{background:none;border:0;color:var(--soft);padding:5px 8px}nav button.on{color:var(--mint);background:#19353b}input{background:#0d151e;max-width:100%;width:205px;padding:8px 12px}.scroll{max-height:622px;overflow:auto;scrollbar-color:#415166 #111c26}.item{width:100%;padding:11px 18px;display:grid;grid-template-columns:minmax(150px,1.8fr) 1fr 1fr .75fr;gap:6px;border:0;border-top:1px solid var(--line);border-radius:0;text-align:right;background:none;min-height:54px}.item>span:first-child{text-align:left}.item.chosen{box-shadow:inset 3px 0 var(--mint);background:#1b303a}.title{min-height:36px;background:#0e1720;position:sticky;top:0;padding:9px 18px}.item b{font-weight:600;overflow-wrap:anywhere}.item small{display:block;font-size:11px}.num{font-size:14px}.ico{height:30px;width:30px;object-fit:contain;opacity:.78}.flex{gap:10px}.pad{padding:21px}.hero{background:linear-gradient(112deg,#1a2a3a,#121c27);border-bottom:1px solid var(--line)}.hero img{width:46px;height:46px}.hero .line{gap:16px}.box{background:#0b141e;border-radius:8px;margin:17px 0 2px;padding:15px}.big{font-size:26px;letter-spacing:-.04em;font-weight:550}.box .line{justify-content:space-between;align-items:flex-end}.box b{display:block}.box .label{display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:9px 0 18px}td,th{padding:8px 5px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:500}td:first-child,th:first-child{text-align:left}td small{display:block}.code{background:#0b141e;border-radius:7px;overflow:auto;margin:8px 0 13px;padding:9px;font:12px/1.75 Consolas,monospace;white-space:pre}.path{overflow-wrap:anywhere;font-size:12px;display:block;color:#bbcbd9;margin:6px 0}.notice{border-left:2px solid var(--orange);padding:9px 12px;margin:12px 0;background:#2c2522;color:#ffce9d}summary{cursor:pointer;color:#afc3d6;padding:8px 0}details{border-top:1px solid var(--line)}footer{font-size:12px;color:var(--soft);padding:15px 0}.sub{color:var(--soft);font-size:12px;padding:11px 18px;border-top:1px solid var(--line)}.empty{padding:24px}.wrap{flex-wrap:wrap}
+@media(max-width:1050px){.grid{grid-template-columns:1fr}.scroll{max-height:365px}.stats{display:grid;grid-template-columns:repeat(3,1fr)}.line{flex-wrap:wrap}.pair{flex-wrap:wrap;gap:10px}header .muted{display:none}}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr;gap:6px}.stats button{padding:9px}.stats strong{font-size:23px}.item{grid-template-columns:1.6fr 1fr 1fr;gap:3px;padding:10px}.item>span:last-child,header .tag,.item .ico{display:none}.pad{padding:13px}.big{font-size:22px}nav{gap:4px}input{width:100%}.box .line{gap:7px}.num{font-size:12px}.pair{font-size:12px}.title{font-size:10px}td{overflow-wrap:anywhere}table{table-layout:fixed}td:first-child{width:40%}header{margin-bottom:14px}}
+
+#tabs{padding:0;margin:20px 0 8px;gap:6px;border-bottom:1px solid var(--line)}#tabs button{border-radius:0;padding:11px 16px;font-weight:600;border-bottom:2px solid transparent}#tabs .on{border-color:var(--mint);background:transparent}
+.stats{margin:14px 0;flex-wrap:wrap;gap:8px}.stats button{flex:1 1 92px;padding:10px 12px}.stats strong{font-size:26px}.stats span{line-height:1.2}.stats button span{display:block}
+nav select{font:inherit;border:1px solid #334354;border-radius:6px;background:#0d151e;padding:8px;max-width:100%}#query{flex:1;min-width:145px}#filters{gap:7px;padding:12px}
+.filerow{grid-template-columns:1fr 94px;gap:14px}.filerow small{word-break:break-all}.item>span,.hero h2,.box,.code,.muted{min-width:0;overflow-wrap:anywhere}.flex>span{min-width:0}.ico{flex-shrink:0}
+#pages{display:flex;align-items:center;gap:8px}.sm{padding:4px 8px;font-size:12px}.ref{padding:5px 9px;margin:3px 4px 3px 0;color:var(--mint);font-size:12px}.code div{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}.code{tab-size:2}.back{margin-left:auto;color:var(--mint)!important}.code .up{color:#7fe7cd}.code .down{color:#ffb982}
+button:disabled{opacity:.42;cursor:default}#audit{font-size:13px;margin:8px 0}#audit:empty{display:none}.line{flex-wrap:wrap}.item .num{font-size:13px}.stats{display:flex}.pill{font-size:12px;color:#99cfef} .stats button{min-width:90px}
+@media(max-width:600px){.filerow>span:last-child{display:block}.stats button{flex-basis:28%}.stats span{font-size:12px}#tabs button{padding:9px 5px}#tabs{gap:0}header{gap:6px}header strong{font-size:17px}#save{font-size:12px}.num{font-size:11px!important}.big{font-size:19px}}
+.effect-row{margin:9px 0 12px;border-top:1px solid var(--line);padding-top:9px;overflow-wrap:anywhere}
+.effect-row .line{gap:4px}.effect-bar{display:grid;grid-template-columns:minmax(83px,23%) minmax(0,1fr) 64px;align-items:center;gap:8px;margin:6px 0}
+.effect-bar i{background:#263a49;border-radius:4px}.effect-bar em{display:block;height:9px;border-radius:4px;background:currentColor}.effect-bar small{text-align:right}
+</style>
+<main>
+<header><!--REJUICE-MARK--><strong>.rejuice</strong><span class="muted">/ &nbsp; Game Files Inspector</span><div class="spacer"></div><span class="tag">● Offline</span><button class="primary" id="save">Export selection as JSON ↓</button></header>
+<div class="line"><div><div class="tag">The Division 2 &nbsp; / &nbsp; <span id="profile"></span></div><h1>What changed?</h1><p id="subtitle"></p></div><div class="spacer"></div><div class="pair" id="pair"></div></div>
+
+<nav id="tabs"></nav><div id="audit"></div><div class="stats" id="stats"></div>
+<div class="grid">
+<section><nav id="filters"><input id="query" type="search" aria-label="Search" placeholder="Name, UID, Path, Tag, Attribute …">
+<select id="type" aria-label="Type"></select>
+<select id="channel" aria-label="Effect filter"><option value="">All fields</option><option value="base">Base changed</option><option value="pvp">PvP changed</option></select>
+</nav><div class="scroll" id="list"></div>
+<div class="sub" id="pages"><span id="status"></span><span class="spacer"></span><button class="sm" id="prev">Back</button><button class="sm" id="next">Next</button></div></section>
+<aside id="detail"></aside></div>
+<footer>.rejuice &nbsp; / &nbsp; <span id="stamp"></span> · Local exports only. In-game availability is unconfirmed. JSON and Markdown include private source data.</footer>
+</main><script>
+const data=/*DATA*/null;
+/*APP*/
+</script></html>

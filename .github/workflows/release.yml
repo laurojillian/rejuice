@@ -1,0 +1,41 @@
+name: Open source release
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+permissions:
+  contents: read
+jobs:
+  packages:
+    uses: ./.github/workflows/build.yml
+  release:
+    needs: packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-x64
+          path: Release
+      - name: Confirm checksums
+        working-directory: Release
+        run: sha256sum --strict -c SHA256.txt
+      - name: Record GitHub build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            Release/*.exe
+            Release/*.zip
+            Release/SHA256.txt
+      - name: Publish the verified Windows packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Release/*.exe Release/*.zip Release/SHA256.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title ".rejuice $GITHUB_REF_NAME · Open Source Release" \
+            --notes "Windows x64 community beta. Choose **Setup** or extract the entire **Portable** ZIP. Back up your workspace before updating. Bring your own extracted folders. No game files or saved comparisons are included. Both builds are unsigned. [Verify your download](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/BUILD.md) · [Changes](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md) · [Privacy](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/PRIVACY.md)"

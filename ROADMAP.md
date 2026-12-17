@@ -1,0 +1,17 @@
+# Roadmap
+
+## 0.9.2 · Open Source Release
+
+Public source, independent Windows builds, privacy boundaries, synthetic regression tests and verifiable releases.
+
+## 1.0 · Stable release candidates
+
+- Validate first launch, upgrades, unavailable linked drives and rollback across more Windows installations.
+- Exercise backup, restoration and interrupted scans with multi-million-file workspaces. Publish hardware and coverage assumptions with any performance claims.
+- Improve warnings when two exports cover different folders. Make evidence and uncertainty easier to inspect for linked changes and reward routes.
+- Evaluate dashboard navigation and a global item explorer with community feedback.
+- Review accessibility, high-DPI rendering, export fidelity, dependency updates and Windows signing options.
+
+## Later exploration
+
+Additional parsers, optional extension points and richer media previews need design and performance testing. These are ideas without delivery dates. The desktop workflow should remain usable offline.

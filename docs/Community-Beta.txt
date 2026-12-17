@@ -1,0 +1,87 @@
+.rejuice    /    0.9.2    COMMUNITY BETA
+Windows x64   |   Offline   |   English
+
+Start
+Extract the entire portable ZIP into a new writable local folder and open Rejuice.exe.
+Keep _rejuice beside the executable. The portable build includes the reader,
+.NET, Python, Tk, Pillow and drag-and-drop support. No account is needed.
+Setup suggests C:\Program Files\Rejuice. Type a path or use Browse to choose the exact
+new or empty folder. Setup places Rejuice.exe directly there. Both shortcuts
+are selected by default. Windows may request administrator permission. The builds are unsigned.
+To remove the app, first back up your Data folder. Remove the app folder
+and the optional Start menu shortcut only after saving your data elsewhere.
+
+Bring your own two extracted exports. .rejuice reads them locally.
+A is the earlier build. B is the later one. Match both folder levels.
+Use two raw_files directories, two matching subfolders or two season
+directories. Season scans cover raw_files, images, materials, models and
+sounds if present. SDF archives require extraction before scanning.
+
+First comparison
+1. Drop a folder on A or B, or drop two together. Detect exports looks for
+   raw_files in the chosen directory and its immediate child directories.
+   Review the order and labels. Modification time can differ from release order.
+2. Select Game Files. Use Estimate size to check approximate disk needs.
+   Allow extra space for text-heavy data, analysis and later exports.
+3. Choose reader threads and scan budget. The worker count is capped by
+   available CPUs and memory. The managed reader heap is capped at 75% of
+   the budget and the scan database page cache targets 12.5%. System buffers,
+   the desktop, native allocations and later tools can use additional RAM.
+4. Save reusable settings under Profiles. Start comparison runs a metadata
+   inventory, checks free space, reads files, builds search indexes and verifies
+   SQLite. ETA is approximate. Large text files can take longer than expected.
+5. Keep the sources unchanged. Incremental matches path, size and timestamp.
+   Turn it off for fresh hashes if metadata may have been preserved.
+6. Double-click a completed Game Files row to search. Select Saved in Search
+   to save filters including scope, state and extension. Select Analysis for
+   balance changes, acquisition, loot and the offline Research & Export Studio.
+   Click an image on the Images tab to zoom and pan. Use Versions & storage
+   to manage snapshots and pack older indexes.
+
+Pause and recovery
+Pause or press F6 during scanning or analysis. The current operation can
+finish first. Cancel or close leaves a Game Files checkpoint after inventory.
+Use Recovery to resume or discard individual incomplete scans. Checkpoints
+consume disk space until completed or discarded. Avoid moving the workspace.
+Resume checks paths, sizes and modification times. If sources changed or
+were unreadable, start a new comparison. Full verification requires a fresh
+scan with Incremental off. Committed file batches, completed phases and full
+text batches are reused. An interrupted path merge or large-file phase restarts.
+For an interrupted Analysis, open Analysis again. Parsed definition batches
+are recovered. Grouping and unfinished later phases can run again.
+The smaller Schematics and Item folder scans restart from the beginning.
+
+Private storage
+The installed app uses %LOCALAPPDATA%\Rejuice\Data across updates.
+The portable build uses Data beside Rejuice.exe. The Workspace button
+shows the active path. Keep the installed.flag file in an installed copy.
+To use a previous installation, choose Workspace > Open existing Data folder.
+Close other instances first. .rejuice adds local preferences to the history
+database on first use. Existing scan indexes remain compatible. Scan labels,
+paths, favorites, filters and notes are private. Back up before upgrading.
+Keep the files referenced by cached images accessible at their original paths.
+
+Workspace > Back up workspace saves a new, unencrypted, SHA-256 verified ZIP.
+Allow space for the active library and the backup. It contains completed
+comparisons, indexed text, reports, history, saved originals and preferences.
+It excludes interrupted scans, browser settings, external downloads and the
+original export directories. Keep separate backups of your sources.
+Restore only your own trusted backups. .rejuice verifies the contents in a new
+folder. You can switch to that folder or keep using the current library.
+The optional diagnostics JSON contains version and system information and
+counts only. Inspect it before sharing. .rejuice never sends it automatically.
+
+Shortcuts
+Ctrl+O   Detect exports          Ctrl+Enter   Start comparison
+Ctrl+P   Profiles or saved filters in Search
+Ctrl+F   Filter history or focus search
+Ctrl+D   Toggle favorite         Ctrl+R       Recovery
+F6       Pause or resume         Esc          Close zoom or cancel a search
+
+Offline check
+Run Rejuice.exe --self-test for a synthetic local check.
+Find Rejuice-Self-Test.json under %LOCALAPPDATA%\Rejuice for the installed
+app or next to the executable for a writable portable copy.
+The test does not use your workspace. No game files are bundled.
+The beta has been tested locally. Please review findings against source
+data before publishing. Comparisons alone cannot establish live availability.

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'">
+<title>Item · Balance comparison | .rejuice</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1118;--panel:#131e29;--line:#293947;--f:#f0f6fc;--dim:#a6bacb;--a:#ffb36c;--b:#62e1c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--f);font:15px/1.45 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;cursor:pointer}button{background:#1b2b39;border:1px solid #35495c;border-radius:6px;padding:8px 14px;font-weight:600}button:hover{background:#253d50}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
+main,.nav{width:min(1210px,94%);margin:auto}header{background:#0f1821;border-bottom:1px solid var(--line)}.nav,.flex,.identity,.mode,.top,.legend,.chartHead,.stackbox,.labels,.caprow,.brand{display:flex;align-items:center}.nav{height:60px;justify-content:space-between}.brand{gap:12px;color:var(--b);font-size:17px;font-weight:700;letter-spacing:5px}.brand span{letter-spacing:0;font-size:14px;color:var(--dim);font-weight:500;border-left:1px solid #354553;padding-left:17px;margin-left:4px}.brand svg{width:32px}.nav small,.eyebrow{font:600 12px/1.4 'Segoe UI';letter-spacing:1.55px;text-transform:uppercase;color:var(--dim)}
+:root{--accent:#80e7ae;--zone:rgba(80,230,167,.11)}body.exotic{--accent:#ff9382;--zone:rgba(239,109,91,.13)}
+h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.2;letter-spacing:-.9px}h2{font-size:21px;letter-spacing:-.35px}h3{font-size:17px}
+.a{color:var(--a)}.b{color:var(--b)}.dim,small,p{color:var(--dim)}p,small{font-size:14px}.flex{gap:12px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+.switch{display:inline-flex;padding:3px;border-radius:8px;background:#0a121b;border:1px solid var(--line);gap:3px}
+.switch button{border:0;background:none;color:var(--dim);font-size:14px;padding:6px 17px;border-radius:5px}
+.switch button:hover{background:#1b2b39}.switch button[aria-pressed=true]{background:#263b49;color:var(--f);box-shadow:inset 0 -2px var(--b)}
+.builds{display:flex;gap:14px;align-items:center;margin:20px 0 15px;font-size:14px}.builds small{margin-left:auto}.builds b{font-weight:600}.key{display:inline-block;font-size:12px;padding:2px 6px;border-radius:4px;margin-right:6px;background:#ffb36c19}.b .key{background:#62e1c419}
+.hero,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hero{background:radial-gradient(ellipse 32% 140% at 9% 50%,var(--zone),transparent),var(--panel);padding:19px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-left:3px solid var(--accent)}
+.hero .eyebrow{color:var(--accent);margin-bottom:4px}.hero p{margin-top:5px}.avatar{width:93px;height:93px;object-fit:contain;mix-blend-mode:screen}.pieces{display:flex;gap:7px;align-items:center}.pieces div{background:#0b141c;padding:5px;flex:1;border:1px solid #2c4449;border-radius:7px;text-align:center}.pieces img{display:block;width:79px;height:56px;filter:brightness(2.35);object-fit:contain;mix-blend-mode:screen}.pieces small{font-size:12px}.exotic .avatar{width:250px;height:102px}.exotic .hero{flex-direction:row-reverse;padding-right:60px}.exotic .hero>.flex{flex:1}
+.panel{padding:18px 24px;margin-top:15px}.heading{margin-bottom:13px}.mini{height:45px;width:45px;object-fit:contain;mix-blend-mode:screen}
+.matrix{display:grid;grid-template-columns: minmax(195px,1.35fr) repeat(2,1fr) minmax(125px,.8fr);align-items:stretch}
+.matrix>*{padding:9px 16px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:center}.matrix>:nth-child(4n+1){padding-left:0}.matrix>:nth-child(4n){justify-content:end;padding-right:0}
+.matrix .eyebrow{font-size:11px;border:0;padding-top:0;padding-bottom:7px}
+.val{font-size:22px;font-weight:650}.val i{flex:1;max-width:125px;height:6px;background:#273746;border-radius:4px;overflow:hidden}.val i:before{content:'';display:block;width:var(--w);height:100%;background:currentColor;border-radius:4px}.val span{min-width:60px}.metric{font-weight:600}.delta b{padding:3px 11px;background:#223344;border-radius:5px;font-weight:600;white-space:nowrap}.delta small{font-size:13px}.note{font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.detail{display:grid;grid-template-columns:1.7fr 1fr;gap:36px;align-items:center}.scenario{border-left:1px solid var(--line);padding-left:29px}label{font-weight:600;font-size:14px}output{color:var(--b);font-weight:650;font-size:19px}input{width:100%;accent-color:var(--b);margin:7px 0;display:block}.chart{position:relative;display:grid;gap:15px;margin-top:17px}.track{background:#233441;position:relative;border-radius:5px;height:34px}.fill{height:100%;border-radius:5px;background:currentColor;opacity:.85}.track.a .fill{background:repeating-linear-gradient(120deg,#ffb36c 0 6px,#e99a55 6px 10px)}.track strong{position:absolute;left:11px;top:6px;font-size:15px;color:#0b1118}.marker{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;box-shadow:0 0 5px #000b;pointer-events:none}
+.axis span{white-space:nowrap;position:absolute;transform:translateX(-50%)}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}.axis{position:relative;height:18px;color:var(--dim);font-size:12px;margin:6px 0 0}.timebox{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;gap:10px}.timebox div,.result{background:#0c161f;border-radius:7px;padding:11px 15px}.timebox strong{display:block;font-size:20px}.timebox span{font-size:13px}
+.result{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}.result strong{font-size:23px}.scenario label+input:not(:last-child){margin-bottom:14px}
+details{border:1px solid var(--line);margin:15px 0 28px;border-radius:9px;background:#101a24}summary{cursor:pointer;padding:13px 22px;color:var(--dim);font-size:14px}details[open] summary{border-bottom:1px solid var(--line)}.source{padding:15px 22px;overflow-wrap:anywhere}.source p{margin-top:8px}.source code{display:block;color:#ccdae6;font:13px/1.6 Consolas,monospace}.source .cols{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:14px 0}.source .cols>div{background:var(--bg);border-radius:7px;padding:12px;min-width:0}
+@media(max-width:1170px){.hero{flex-wrap:wrap}.pieces{width:100%}.pieces img{width:100%}.detail{grid-template-columns:1.3fr 1fr;gap:20px}.scenario{padding-left:18px}.exotic .hero{padding-right:20px}}
+@media(max-width:830px){.brand span,.builds small,.val i{display:none}.matrix{grid-template-columns:1.3fr 1fr 1fr 1fr}.matrix>*{padding:9px 4px}.detail,.source .cols{grid-template-columns:1fr}.scenario{padding:14px 0 0;border:0;border-top:1px solid var(--line)}.exotic .avatar{width:165px}.panel,.hero{padding:15px}.builds{gap:7px}h1{font-size:29px}}
+@media(max-width:570px){body{font-size:14px}.switch button{padding:5px 10px;font-size:13px}.builds{font-size:12px}.builds .key{margin-right:3px}.pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.pieces img{height:44px}.avatar{width:60px;height:60px}.hero .flex{gap:9px}.hero p{font-size:13px}.hero{gap:13px}.exotic .hero{display:block}.exotic .avatar{display:block;margin:auto;width:230px}.matrix{grid-template-columns:1.4fr .75fr .85fr 1fr}.matrix>*{font-size:13px;gap:2px;padding:9px 1px}.matrix .eyebrow{font-size:9px;letter-spacing:.25px}.val span{min-width:auto;font-size:16px}.delta b{padding:4px}.delta small{font-size:11px}.timebox div{padding:9px}.timebox strong{font-size:17px}h2{font-size:19px}.heading{gap:9px}.brand{gap:6px;font-size:14px;letter-spacing:3px}.brand svg{width:26px}.source{padding:12px}.hero .eyebrow{font-size:10px}.result strong{font-size:20px}.result{padding:10px}.key{padding:1px 4px}}
+
+body{overflow-wrap:anywhere}select{font:inherit;padding:7px 10px;border-radius:6px;border:1px solid #35495c;background:#142332;max-width:100%;color:var(--f)}.builds select{margin-left:auto;max-width:42%}
+.matrix>*{min-width:0}.delta b{white-space:normal}.matrix .val.long{font-size:15px}.pieces{flex-wrap:wrap;max-width:630px}.pieces div{min-width:64px}.pieces img{margin:auto;max-width:100%}.exotic .hero{flex-direction:row}.exotic .hero>img{order:2}.hero h1{overflow-wrap:anywhere}
+.cap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}.cap>div{background:var(--bg);border-radius:8px;padding:12px 18px}.cap strong{font-size:30px;display:block}.cap small{font-size:13px}.stack{display:block;width:100%;height:218px}.simline{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+footer{margin:0 0 24px;color:var(--dim);font-size:13px}details{margin-bottom:14px}.metric small{font-size:12px}.matrix{grid-template-columns: minmax(0,1.35fr) repeat(2,minmax(0,1fr)) minmax(0,.8fr)}.val span{min-width:0}.val i{flex-basis:40px}.switch{flex-wrap:wrap}.hero>div{min-width:0}
+@media(max-width:850px){.builds{flex-wrap:wrap}.builds select{flex-basis:100%;max-width:100%;margin:0}.nav{height:auto;min-height:60px;flex-wrap:wrap;padding:6px 0;gap:6px}.nav .switch button{padding:5px 8px}.cap{gap:5px}.cap>div{padding:9px}.cap strong{font-size:19px}.cap small{font-size:11px}.matrix{grid-template-columns:1.35fr .85fr .85fr 1fr}.val i{display:none}.matrix .val{font-size:16px}.matrix .val.long{font-size:13px}.val span{font-size:inherit}.delta small{font-size:11px}.pieces{max-width:100%}.hero .eyebrow{letter-spacing:.7px}.hero .avatar{max-width:40%}.exotic .hero .avatar{max-width:100%}}
+.heading>.flex{min-width:0;max-width:100%}.heading>.flex>div{min-width:0}.heading .mini{flex-shrink:0}.heading select{min-width:0}.matrix .val span{min-width:min(60px,75%)}.val.long i{display:none}
+@media(max-width:570px){.hero .flex>div{min-width:0}.heading .switch{max-width:100%}}
+.effect{display:grid;grid-template-columns:minmax(74px,12%) 1fr 72px;gap:12px;align-items:center;margin-top:8px}.effect i{background:#263a49;border-radius:4px}.effect em{display:block;height:10px;border-radius:4px;background:currentColor}.effect small{text-align:right}
+@media(max-width:570px){.effect{grid-template-columns:68px 1fr 58px;gap:5px}.effect small{font-size:11px}}
+</style></head><body><header><nav class="nav"><div class="brand"><!--REJUICE-MARK-->.rejuice<span>Balance comparison</span></div><div class="switch" id="nav"></div></nav></header>
+<main><div class="builds"><b class="a"><span class="key">A</span><span id="labelA"></span></b><span class="dim">→</span><b class="b"><span class="key">B</span><span id="labelB"></span></b><select id="items" aria-label="Balance finding"></select></div>
+<div id="hero" class="hero"></div><section class="panel" id="stats"></section><section class="panel" id="sim"></section><details><summary>Source files &amp; calculations</summary><div class="source" id="sources"></div></details><footer id="footer"></footer></main>
+<script>
+'use strict'
+const data=__DATA__, $=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const num=n=>n.toLocaleString('en-US',{maximumFractionDigits:8}).replace('-','−')
+const signed=n=>(n>0?'+':'')+num(n)
+const img=(k,cl='')=>k&&data.icons[k]?'<img alt="" class="'+cl+'" src="'+data.icons[k]+'">':''
+const buttons=(n,arr)=>arr.map(([k,label,sel])=>'<button type="button" aria-pressed="'+sel+'" data-action="'+n+'" data-id="'+k+'">'+esc(label)+'</button>').join('')
+const pair=(n,a,b)=>'<div class="switch">'+buttons(n,[a,b])+'</div>'
+let item,part,mode,idx,rows,model,chance=50,other=100,avg=true
+$('labelA').textContent=data.labels[0]
+$('labelB').textContent=data.labels[1]
+const names=data.items.map(o=>o.name)
+data.items.forEach((o,i)=>{
+ const extra=names.indexOf(o.name)===names.lastIndexOf(o.name)?'':' · '+o.internal
+ $('items').add(new Option(o.name+' · '+o.kind+extra,i))
+})
+$('footer').textContent='Local export comparison · '+data.items.length+' entries in this report. '+(data.total>data.items.length?'Open another entry from Analysis for additional results. ':'')+'Simulations illustrate exported values. In-game behavior has not been measured.'
+$('items').onchange=()=>selectItem(+$('items').value)
+function selectItem(index,filter='',section=null){
+ idx=index;item=data.items[idx];$('items').value=idx
+ const has=(p,m)=>p.rows.some(v=>v.changed&&(!m||v.mode===m))
+ part=item.sections[section]||item.sections.find(p=>has(p,filter))||item.sections.find(p=>has(p,''))||item.sections[0]
+ mode=filter&&part.rows.some(v=>v.mode===filter)?filter:(part.rows.find(v=>v.changed)||part.rows[0]||{}).mode||'Base'
+ document.body.classList.toggle('exotic',item.kind==='Weapon')
+ document.title=item.name+' · Balance comparison | .rejuice'
+ const first=g=>{
+  if(item.kind===g)return idx
+  const demo=data.items.findIndex(o=>o.kind===g&&o.sections.some(p=>p.rows.some(v=>['duration','crit','rate'].includes(v.kind))))
+  return demo>=0?demo:data.items.findIndex(o=>o.kind===g)
+ }
+ const groups=['Gear Set','Weapon','Talent','Schematic'].map(g=>[first(g),g,item.kind===g]).filter(g=>g[0]>=0)
+ $('nav').innerHTML=buttons('switch',groups)
+ const pieces=item.pieces.map(p=>'<div title="'+esc(p.title)+'">'+img(p.icon)+'<small>'+esc(p.slot)+'</small></div>').join('')
+ const linked=item.sections.some(p=>Object.keys(p.paths).length)
+ const detail=(item.same?'Source unchanged':'Source differs')+(linked?' · Linked changes':' · Direct comparison')
+ $('hero').innerHTML=(item.kind==='Weapon'?img(item.icon,'avatar'):'')+'<div class="flex">'+(item.kind==='Weapon'?'':img(item.icon,'avatar'))+'<div><div class="eyebrow">'+esc(item.category===item.kind?item.kind:item.category+' '+item.kind)+'</div><h1>'+esc(item.name)+'</h1><p>'+detail+'</p></div></div>'+(pieces?'<div class="pieces">'+pieces+'</div>':'')
+ render()
+}
+function row(v){
+ const a=v.a?.value,b=v.b?.value,max=part.context&&rows.every(r=>r.unit===v.unit)
+  ?Math.max(...rows.flatMap(r=>[Math.abs(r.a?.value||0),Math.abs(r.b?.value||0)]))
+  :Math.max(Math.abs(a||0),Math.abs(b||0))
+ const val=(o,cls)=>{
+  if(!o)return '<div class="val dim">—</div>'
+  const label=(v.unit==='%'&&o.value>0&&!part.context?'+':'')+o.display+v.unit
+  return '<div class="val '+cls+(label.length>7?' long':'')+'"><span>'+esc(label)+'</span>'+(max&&a>=0&&b>=0?'<i style="--w:'+100*o.value/max+'%"></i>':'')+'</div>'
+ }
+ let delta=a==null?'Added':b==null?'Removed':v.unit==='%'?signed(b-a)+' pp':signed(b-a)+v.unit
+ if(['hits','duration'].includes(v.kind)&&a>0&&b!=null)delta=signed((b-a)*100/a)+'%'
+ if(v.changed&&a!=null&&b!=null&&Math.abs(b-a)<1e-8)delta='See raw values'
+ return '<div class="metric" title="'+esc(v.field)+'">'+esc(v.label)+'</div>'+val(v.a,'a')+val(v.b,'b')+'<div class="delta">'+(v.changed?'<b>'+delta+'</b>':'<small>Unchanged</small>')+'</div>'
+}
+function render(){
+ rows=part.rows.filter(v=>v.mode===mode)
+ const pick=k=>{const found=rows.filter(v=>v.kind===k);return found.length===1&&found[0].a&&found[0].b?found[0]:null}
+ const hits=pick('hits'),duration=pick('duration'),bonus=pick('bonus'),limit=pick('limit'),crit=pick('crit'),rate=pick('rate'),cap=pick('cap')
+ const linked=Object.keys(part.paths).length>0
+ const title=part.category==='Schematic'?'Schematic effects':part.tier&&!linked?part.tier+'-piece bonuses':part.title
+ const label=part.context||(part.tier?part.tier+'-piece ':'')+(linked?'Linked ':'')+(part.category==='Exotic'&&linked?'item bonus':part.category)
+ const sections=item.sections.map((v,i)=>[i,v.tier?v.tier+' pc':v.title,v===part])
+ let nav=sections.length<2?'':sections.length<=4&&sections.every(s=>s[1].length<20)&&new Set(sections.map(s=>s[1])).size===sections.length?'<div class="switch">'+buttons('section',sections)+'</div>':'<select aria-label="Source" id="section">'+sections.map(([i,name,active])=>'<option value="'+i+'" '+(active?'selected':'')+'>'+esc(name)+' · '+(Object.keys(item.sections[i].paths).join(' + ').toUpperCase()||'Direct')+'</option>').join('')+'</select>'
+ if(['Base','PvP'].every(m=>part.rows.some(v=>v.mode===m)))nav+=pair('mode',['Base','Base',mode==='Base'],['PvP','PvP',mode==='PvP'])
+ else if(rows.length)nav+='<small>'+mode+'</small>'
+ const header='<div class="flex wrap between heading"><div class="flex">'+img(part.icon,'mini')+'<div><div class="eyebrow">'+esc(label)+'</div><h2>'+esc(title)+'</h2></div></div><div class="flex wrap">'+nav+'</div></div>'
+ let note=part.note||'',shown=rows,formula=''
+ model=''
+ if(part.context){
+  const hasPercent=rows.some(v=>v.unit==='%')
+  note=part.explanation+(hasPercent?' Changes are in percentage points (pp).':'')
+  if(!rows.some(v=>v.changed))note+=' These values are unchanged.'
+  if(rows.length===1&&rows[0].kind==='radius'&&rows[0].a?.value>0&&rows[0].b)
+   note+=' The radius changed by '+signed((rows[0].b.value/rows[0].a.value-1)*100)+'%.'
+ }else if(part.category==='Schematic'){
+  const count=rows.filter(v=>v.changed).length
+  note=count+' of '+rows.length+' explicit '+mode+' values changed. pp = percentage points. Each pair uses a common scale.'
+  formula='Relative change = (B − A) / |A|. A zero baseline has no relative change. Replacement values describe individual slots, not a combined bonus.'
+  model='schematic'
+ }else if(hits&&duration&&duration.a.value>0&&duration.b.value>0){
+  model='time'
+  shown=[hits,duration,...rows.filter(v=>v!==hits&&v!==duration&&v.changed)]
+  if(bonus&&limit&&!bonus.changed&&!limit.changed)note='Each bonus stack still grants '+(part.tierLines?'+1 Skill Tier and ':'')+'+'+num(bonus.b.value)+'% Weapon Damage. The cap stays at '+num(limit.b.value)+' bonus stacks.'
+  formula='One activation at 0 s. Remaining duration = max(0, duration − elapsed time). No refresh, buildup or decay is modeled. Changes in threshold and duration are relative to A.'
+ }else if(crit&&crit.a.value>=0&&crit.b.value>=0){
+  model='crit';note='pp = percentage points. The effect on an average hit depends on your other stats.'
+  formula='Critical hit = 100 + other Critical Hit Damage + item bonus in percentage points. Average = 100 + (critical hit − 100) × critical hit chance as a fraction. The relative change uses A as its baseline. Other modifiers are held constant.'
+ }else if(rate&&cap&&['a','b'].every(s=>rate[s].value>=0&&Number.isSafeInteger(cap[s].value)&&cap[s].value>0&&cap[s].value<=100000)){
+  model='stacks';shown=[rate,cap,...rows.filter(v=>v!==rate&&v!==cap)]
+  note='pp = percentage points. Each version stops growing at its own stack cap.'
+  formula='Weapon Damage per target on consumption = min(stacks applied, stack cap) × damage per stack. The totals compare one activation at each cap. This does not predict DPS.'
+ }else if(!note)note=rows.some(v=>v.changed)?'A dash means no matched value. Percentage differences use percentage points (pp).':'These explicit values match in both exports.'
+ const matrix='<div class="matrix"><div class="eyebrow">Attribute</div><div class="eyebrow a">A · Before</div><div class="eyebrow b">B · After</div><div class="eyebrow">Change</div>'+shown.map(row).join('')+'</div>'
+ $('stats').innerHTML=header+(shown.length?matrix:'')+(note?'<p class="note">'+esc(note)+'</p>':'')
+ if($('section'))$('section').onchange=()=>selectSection(+$('section').value)
+ $('sim').hidden=!model
+ $('sim').innerHTML=''
+ if(model==='schematic'){
+  const changed=rows.filter(v=>v.changed)
+  $('sim').hidden=!changed.length
+  $('sim').innerHTML='<h2>Changed effects</h2>'+changed.map(v=>{
+   const a=v.a?.value,b=v.b?.value,max=Math.max(Math.abs(a||0),Math.abs(b||0),1e-30)
+   const change=a&&b!=null?signed(Number(((b-a)/Math.abs(a)*100).toFixed(2)))+'% relative':''
+   const bars=['a','b'].map(s=>{
+    const f=v[s]
+    return '<div class="effect '+s+'"><b>'+s.toUpperCase()+' · '+(f?esc(f.display+v.unit):'—')+'</b><i><em style="width:'+(f?Math.abs(f.value)/max*100:0)+'%"></em></i><small>'+(f?'Line '+f.line:'Missing')+'</small></div>'
+   }).join('')
+   return '<div class="simline"><div class="flex between wrap"><b>'+esc(v.label)+'</b><small>'+change+'</small></div>'+bars+'</div>'
+  }).join('')
+ }
+ if(model==='time')timer(duration.a.value,duration.b.value)
+ if(model==='crit')showWeapon(crit)
+ if(model==='stacks')stacks(rate,cap)
+ sources(formula)
+}
+function selectSection(i){
+ part=item.sections[i]
+ if(!part.rows.some(v=>v.mode===mode))mode=part.rows[0]?.mode||'Base'
+ render()
+}
+function timer(x,y){
+ const max=Math.max(x,y),steps=max===10?5:6,elapsed=Math.round(max*(max===10 ? .5 : .75)*100)/100
+ $('sim').innerHTML='<div class="detail"><div><h2>How long does the bonus last?</h2><p>One activation at 0 s, with no refresh.</p><div class="chart">'+track('a',100*x/max,'A · '+num(x)+' s')+track('b',100*y/max,'B · '+num(y)+' s')+'<div class="marker" id="marker"></div></div><div class="axis">'+Array.from({length:steps+1},(_,i)=>'<span style="left:'+100*i/steps+'%">'+Number((i*max/steps).toFixed(1))+' s</span>').join('')+'</div></div><div class="scenario">'+slider('elapsed','Time since activation',elapsed,max,' s')+'<div class="timebox" id="status" aria-live="polite"></div></div></div>'
+ $('elapsed').step='any';$('elapsed').value=elapsed
+ const tick=()=>{const t=Number((+$('elapsed').value).toFixed(2));$('elapsedOut').textContent=t+' s';$('marker').style.left=100*t/max+'%'
+ $('status').innerHTML=[x,y].map((v,i)=>'<div><span class="'+(i?'b':'a')+'">'+esc(data.labels[i])+'</span><strong>'+(v>t?num(v-t)+' s left':'Expired')+'</strong></div>').join('')}
+ $('elapsed').oninput=tick;tick()
+}
+function slider(id,label,n,max,u){return '<label class="flex between" for="'+id+'">'+label+'<output id="'+id+'Out">'+n+u+'</output></label><input id="'+id+'" type="range" min="0" max="'+max+'" value="'+n+'">'}
+function track(cls,w,v){return '<div class="track '+cls+'"><div class="fill" style="width:'+w+'%"></div><strong>'+v+'</strong></div>'}
+function showWeapon(crit){
+ $('sim').innerHTML='<div class="detail"><div><div class="flex between wrap heading"><h2>Damage per hit</h2>'+pair('calc',[1,'Average',avg],[0,'Critical hit',!avg])+'</div><p id="assumption"></p><div class="chart" id="bars"></div><div class="result" aria-live="polite"><span>Change vs. A</span><strong id="diff"></strong></div></div><div class="scenario">'+(avg?slider('chance','Critical Hit Chance',chance,60,'%'):'')+slider('other','Other Critical Hit Damage',other,200,'%')+'<p>Exclude the compared bonus from this value.</p></div></div>'
+ const tick=()=>{
+ if(avg){chance=+$('chance').value;$('chanceOut').textContent=chance+'%'}
+ other=+$('other').value;$('otherOut').textContent=other+'%'
+ const calc=side=>100+(other+side.value)*(avg?chance/100:1),a=calc(crit.a),b=calc(crit.b),fmt=v=>Number(v.toFixed(2)).toString().replace('-','−')
+ $('assumption').textContent='Illustrative index · Normal hit = 100'+(avg?' · Weighted by critical hit chance':' · Critical hits only')
+ $('bars').innerHTML=track('a',100,'A · '+fmt(a))+track('b',b/a*100,'B · '+fmt(b))
+ $('diff').textContent=fmt(b-a)+' pts  ('+((b-a)*100/a).toFixed(2).replace('-','−')+'%)'
+ }
+ if(avg)$('chance').oninput=tick
+ $('other').oninput=tick;tick()
+}
+
+function stacks(rate,cap){
+ const a=cap.a.value,b=cap.b.value,max=Math.max(a,b),x=rate.a.value,y=rate.b.value
+ const left=x*a,right=y*b,high=Math.max(1,left,right)
+ const card=(cls,k,total,calc)=>'<div><small class="'+cls+'">'+esc(k)+'</small><strong>'+total+'</strong><small>'+calc+'</small></div>'
+ $('sim').innerHTML='<div class="eyebrow heading">At each version’s stack cap</div><div class="cap">'+card('a',data.labels[0],num(left)+'%',a+' × '+num(x)+'% WD')+card('b',data.labels[1],num(right)+'%',b+' × '+num(y)+'% WD')+card('b','B vs. A',left?num(Number((right/left).toFixed(2)))+'×':'—',left?signed(Number(((right/left-1)*100).toFixed(1)))+'% relative':'No baseline')+'</div><div class="detail simline"><div><h2>Damage when stacks are consumed</h2><p>Weapon Damage per target · WD</p><svg class="stack" id="plot" viewBox="0 0 640 215" role="img" aria-label="Damage by stack count"></svg></div><div class="scenario">'+slider('stacks','Stacks applied',b,max,'')+'<div class="switch">'+buttons('count',[...new Set([1,a,b])].sort((a,b)=>a-b).map(n=>[n,n+(n===1?' stack':' stacks'),false]))+'</div><div id="status" class="timebox" aria-live="polite"></div></div></div>'
+ const tick=()=>{
+  const n=+$('stacks').value
+  $('stacksOut').textContent=n
+  $('status').innerHTML=[a,b].map((cap,i)=>'<div><span class="'+(i?'b':'a')+'">'+(i?'B':'A')+' · '+Math.min(cap,n)+'/'+cap+'</span><strong>'+num(Math.min(cap,n)*(i?y:x))+'%</strong></div>').join('')
+  const px=i=>78+540*i/max,py=v=>178-v*155/high
+  let svg=''
+  for(let i=0;i<5;i++){
+   const h=py(high*i/4)
+   svg+='<path d="M78 '+h+'H618" stroke="#30414f"/><text x="70" y="'+(h+5)+'" text-anchor="end" fill="#abc0cc">'+num(Number((high*i/4).toFixed(1)))+'%</text>'
+  }
+  for(const t of new Set([0,a,b]))svg+='<text x="'+px(t)+'" y="205" text-anchor="middle" fill="#abc0cc">'+t+'</text>'
+  svg+='<path d="M'+px(n)+' 20V178" stroke="#fff" stroke-dasharray="4 4"/>'
+  for(const [limit,v,color,dash] of [[b,y,'#62e1c4','none'],[a,x,'#ffb36c','7 5']]){
+   svg+='<path d="M78 178 L'+px(limit)+' '+py(limit*v)+'H618" fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'"/><circle cx="'+px(n)+'" cy="'+py(Math.min(limit,n)*v)+'" r="5" fill="'+color+'"/>'
+  }
+  $('plot').innerHTML=svg
+ }
+ $('stacks').oninput=tick;tick()
+}
+function sources(formula){
+ const columns=['a','b'].map((s,i)=>{
+  const source=part.source[s],path=part.paths[s]||[]
+  let html='<div><b class="'+s+'">'+s.toUpperCase()+' · '+esc(data.labels[i])+'</b>'
+  if(Object.keys(part.paths).length&&!path.length)return html+'<p>No verified reference on this side.</p></div>'
+  for(const hop of path){
+   html+='<p>'+esc(hop.path)+'</p><code>'+(hop.definition?'L'+hop.definition+' → ':'')+'L'+hop.line+' · '+esc(hop.field)+' · '+esc(hop.value)+'</code>'
+  }
+  if(source){
+   html+='<p>'+esc(source.path)+'</p><code>UID · '+esc(source.uid)+'<br>SHA-256 · '+esc(source.sha)+'</code>'
+   if(part.tierLines)html+='<code>L'+part.tierLines[i]+' · Description · +1 Skill Tier</code>'
+   for(const v of rows){
+    if(!v[s])continue
+    html+='<p>'+esc(v.label)+'</p><code>L'+v[s].line+' · '+esc(v.field)+' = '+esc(v[s].raw)+'</code>'
+    const t=v.types[i]
+    if(t)html+='<code>'+esc(t.path)+' · L'+t.line+' · '+esc(t.unit)+'</code>'
+   }
+  }
+  return html+'</div>'
+ }).join('')
+ $('sources').innerHTML='<h3>'+esc(item.name)+' · '+mode+'</h3><p>'+esc(formula)+'</p><p>'+esc(item.notes.join(' '))+'</p><div class="cols">'+columns+'</div><p>References follow unique IDs and scoped configuration entries. Icons use B when available, then A. Base shows explicit values outside recognized PvP overrides.</p>'
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-action]')
+ if(!button)return
+ const {action,id}=button.dataset
+ if(action==='switch')selectItem(+id)
+ if(action==='mode'){mode=id;render()}
+ if(action==='section')selectSection(+id)
+ if(action==='calc'){avg=!!Number(id);render()}
+ if(action==='count'){$('stacks').value=+id;$('stacks').oninput()}
+ document.querySelector('[data-action="'+action+'"][data-id="'+id+'"]')?.focus({preventScroll:true})
+})
+selectItem(0,data.mode,data.section)
+</script></body></html>

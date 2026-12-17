@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:;base-uri 'none';form-action 'none'">
+<title>.rejuice · Research & Export Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b121c;--panel:#121f2e;--edge:#283c50;--text:#eff6fc;--mint:#68eacf;--dim:#a4b9cc;--gold:#ffbf7e}
+*{box-sizing:border-box;min-width:0}body{margin:0 auto;padding:0 2.4vw 28px;background:var(--bg);color:var(--text);font:14px/1.48 'Segoe UI',sans-serif;max-width:2100px;overflow-wrap:anywhere}
+header,.row,.bar,nav,.pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{padding:21px 0 17px;border-bottom:1px solid var(--edge)}
+header strong{letter-spacing:4px;color:var(--mint);font-size:18px}.sep{color:#58748d;font-size:20px;margin:0 6px}
+h1,h2,h3,p{margin:0}h1{font-size:21px;font-weight:600;letter-spacing:-.4px}h2{font-size:17px}h3{font-size:15px}
+small,.dim,footer{font-size:13px;color:var(--dim)}.gold{color:var(--gold)}.mint{color:var(--mint)}
+button,input,select,.file,textarea{font:inherit;color:inherit;background:#18283b;border:1px solid #2b425b;border-radius:6px;padding:8px 11px;text-align:left;overflow-wrap:anywhere;max-width:100%}
+button,select,summary,.file,input[type=checkbox]{cursor:pointer}button:hover,.file:hover,summary:hover{color:white;background:#20354b}
+button.active{background:#173935;color:var(--mint);border-color:#397467}button:disabled{opacity:.42;cursor:default}
+.primary{background:var(--mint);color:#08241e;font-weight:700;text-align:center;border-color:transparent}.primary:hover{color:#08241e;background:#93fbe3}
+:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+input[type=search],input[type=text],input[type=number],textarea{width:100%;background:#0d1926}
+input[type=checkbox]{accent-color:var(--mint);width:16px;height:16px;margin:0 4px 0 0;vertical-align:-3px}
+nav{gap:4px}nav button{background:transparent;color:var(--dim);border-color:transparent;font-weight:600}
+label{cursor:pointer}summary{color:#99caff;font-size:13px;padding:4px 0}
+details,.gap{margin-top:11px}details[open] summary{margin-bottom:7px}
+main{display:grid;grid-template-columns:clamp(280px,22vw,375px) minmax(0,1fr);gap:22px;margin-top:18px}
+aside{display:flex;flex-direction:column;gap:10px;position:sticky;top:10px;align-self:start;height:calc(100vh - 121px);min-height:565px}
+#filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+#filters select{font-size:13px;padding:7px 4px}
+#saved{flex:1}.filters-open{overflow-y:auto;max-height:40vh}
+.mini,.file{font-size:13px;padding:5px 9px}.pair>*{flex:1}.pair button{text-align:center}.pair{flex-wrap:nowrap}
+#list{overflow:auto;scrollbar-color:#34506a transparent;scrollbar-width:thin;min-height:130px}
+.result{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 10px;border-left:3px solid transparent;border-radius:5px}
+.result.active{background:#143431;border-color:var(--mint)}.result button{flex:1;background:transparent;border:none;padding:3px}.result:hover{background:#1b3043}
+.result b,.result small{display:block}.result small{font-size:12px;margin-top:2px}.result.active b{color:var(--mint)}
+#workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(242px,18vw,315px);gap:18px}
+.panel{padding:17px;background:var(--panel);border:1px solid var(--edge);border-radius:11px;align-self:start}
+#options>select,.full{width:100%}.legend{margin:16px 0 7px;text-transform:uppercase;letter-spacing:1.55px;color:var(--dim);font-size:11px;font-weight:700}
+.stage{display:grid;place-items:center;overflow:hidden;padding:13px;border:1px solid var(--edge);border-radius:10px;background:radial-gradient(#253246 1px,transparent 1px) #0c141f;background-size:16px 16px;margin:11px 0}
+canvas{display:block;width:100%;height:auto;max-height:67vh;object-fit:contain}
+.checks label{display:block;margin:8px 0}.checks{margin:12px 0}
+#feedback{font-size:13px;color:var(--mint);margin-top:8px}
+#inspect{margin-top:15px}#inspect p{margin:7px 0}code{font:12px/1.6 Consolas,monospace;color:#bed3e6}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--edge);vertical-align:top}th{font-size:12px;color:var(--dim)}td{font-size:13px}
+#community{width:100%;height:44vh;resize:vertical;line-height:1.6}
+#notice{padding:20px 0}footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--edge)}
+[hidden]{display:none!important}.file input{position:absolute;width:1px;height:1px;opacity:0}
+.file:focus-within{outline:2px solid var(--mint)}#wiki p{margin:10px 0}.tag{border-radius:4px;padding:4px 7px;background:#1a3043;color:#b1d6fa;font-size:12px}
+#pending{position:fixed;inset:auto 2vw 22px auto;padding:14px 18px;background:#122d33;border:1px solid #468f88;border-radius:9px;box-shadow:0 9px 30px #0007;max-width:94vw}
+#alerts{font-size:13px;color:var(--gold)}
+@media(max-width:1210px){#workspace{grid-template-columns:1fr}#options{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}#options .legend{margin:4px 0}#options h2,#options #feedback{grid-column:span 2}}
+@media(max-width:850px){main{grid-template-columns:1fr}aside{height:auto;max-height:none;min-height:0;position:static}#list{max-height:205px}.panel{padding:11px}header{padding:14px 0}h1{font-size:17px}nav button{padding:7px}th,td{font-size:12px;padding:5px 3px}.stage{padding:4px}#options{display:block}#options .legend{margin:12px 0 6px}}
+</style></head>
+<body><header><div class="row"><strong><!--REJUICE-MARK-->.rejuice</strong><span class="sep">/</span><h1>Research &amp; Export Studio</h1><small>0.9.2</small></div>
+<nav><button class="active" id="designTab">Change cards</button><button id="textTab">Community posts</button><button id="wikiTab">Wiki validation</button></nav>
+<small id="builds"></small></header>
+<div id="notice" role="status">Opening the offline research index…</div>
+<main id="app" hidden>
+<aside>
+<div class="bar"><h2>Research</h2><button class="mini" id="reset">Reset filters</button></div>
+<input type="search" id="q" placeholder="Search names, tags or type:talent" aria-label="Research query">
+<div class="pair"><select id="scope" aria-label="Research scope"><option value="changes">All changes</option><option value="keys">Key changes</option><option value="catalog">All definitions</option><option value="picked">Selected only</option></select><button id="toggle">Filters ＋</button></div>
+<div class="filters-open" id="advanced" hidden>
+<div id="filters"></div>
+<div class="row gap"><select id="saved" aria-label="Saved filters"></select><button id="saveFilter" class="mini">Save</button><button class="mini" id="forget">Delete</button></div>
+<div class="row gap"><button id="filterFile" class="mini">Save preset file</button><label class="file">Load preset<input type="file" id="preset" accept=".json"></label></div>
+<details><summary>Search syntax</summary><p class="dim">Combine name, type, status, changed, impact, mode, source, tag, season, firstseen, expertise, set, priority, UID or path. Use quotes for spaces and a minus sign to exclude. Example searches</p>
+<button class="mini gap" data-query="type:schematic changed:true expertise:30">Schematics · Expertise 30</button>
+<button class="mini gap" data-query="type:talent mode:pve impact:buff">Talents · PvE buffs</button>
+<button class="mini gap" data-query="type:cosmetic firstseen:Spearfall">New in Spearfall</button></details>
+</div>
+<div id="alerts" role="status"></div>
+<div class="bar"><span class="dim" id="count"></span><div class="row"><button id="prev" class="mini">‹</button><button id="next" class="mini">›</button></div></div>
+<div class="bar"><button id="selectAll" class="mini">Select matches</button><span class="mint" id="selected"></span><button id="clear" class="mini">Clear</button></div>
+<div id="list"></div></aside>
+<div id="content">
+<div id="workspace">
+<div id="design"><div class="bar"><h2>PNG preview</h2><div class="row"><button id="prevCard" class="mini">‹</button><small id="page"></small><button id="nextCard" class="mini">›</button></div></div>
+<div class="stage"><canvas id="card" width="1600" height="900" aria-label="Change card preview"></canvas></div>
+<div class="bar"><small id="meta"></small><button class="mini" id="single">Save this PNG ↓</button></div>
+<div id="inspect" class="panel"></div>
+</div>
+<section id="options" class="panel"><h2>Export selection</h2>
+<div class="legend">Layout</div>
+<div class="pair"><button id="detail" class="active">Detail</button><button id="roundup">Roundup</button></div>
+<div id="titleBox" class="gap" hidden><input type="text" id="title" value="Balance changes" aria-label="Roundup title" maxlength="60"></div>
+<div class="legend">Dimensions</div>
+<select id="resolution" aria-label="Dimensions"><option value="1600">16:9 · 1600 × 900</option><option value="1080">4:5 · 1080 × 1350</option><option value="1920">16:9 · 1920 × 1080</option><option value="2560">16:9 · 2560 × 1440</option><option value="3840">4K · 3840 × 2160</option><option value="custom">Custom size</option></select>
+<div id="custom" hidden class="gap"><div class="pair"><select id="ratio" aria-label="Aspect ratio"><option>16:9</option><option>4:5</option></select><input id="width" type="number" min="640" max="3840" value="1600" aria-label="Width"></div><small>Width in pixels. Height follows ratio.</small></div>
+<div class="legend">Card content</div>
+<select id="fieldScope" aria-label="Card fields"><option value="high">Highlights</option><option value="all">All card fields</option><option value="Base">Base changes</option><option value="PvP">PvP changes</option></select>
+<div class="checks"><label><input id="icons" type="checkbox" checked>White icons</label><label><input id="impact" type="checkbox" checked>Player impact</label><label><input id="logo" type="checkbox" checked>.rejuice branding</label></div>
+<details id="branding"><summary>Logo &amp; watermark</summary><input type="text" id="watermark" placeholder="Watermark text" maxlength="42"><div class="row gap"><label class="file">Custom logo<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp"></label><button class="mini" id="removeLogo">Reset</button></div><small id="logoName">PNG, JPEG or WebP</small></details>
+<div class="legend">File format</div>
+<select id="format" aria-label="Export format"><option value="png">PNG · Batch ZIP</option><option value="json">JSON · Research data</option><option value="csv">CSV · Spreadsheet</option><option value="xlsx">Excel · XLSX</option><option value="md">Markdown</option><option value="html">HTML · Offline report</option><option value="discord">Discord · Text</option><option value="reddit">Reddit · Markdown</option></select>
+<button class="primary full gap" id="save">Download PNG</button><p id="feedback" role="status"></p>
+</section></div>
+<section id="posts" class="panel" hidden><div class="bar"><h2>Community posts</h2><select id="platform" aria-label="Post format"><option value="discord">Discord</option><option value="reddit">Reddit</option></select></div>
+<p class="dim gap">English draft for the selected records. Edit before copying. .rejuice never posts to a service.</p>
+<textarea id="community" class="gap" aria-label="Community draft"></textarea>
+<div class="bar gap"><small id="postCount"></small><div class="row"><button id="regenerate">Regenerate</button><button id="copy">Copy text</button><button id="savePost" class="primary">Save draft ↓</button></div></div><div id="postMsg" class="gold"></div></section>
+<section id="wiki" class="panel" hidden><h2>Local Wiki validation</h2>
+<p class="dim">Compare a local JSON or CSV file with B. Match by UID or unique exact name, then by field and mode. Files are read in this browser only. The original data stays untouched.</p>
+<div class="row"><label class="file">Open Wiki data<input type="file" id="wikiFile" accept=".csv,.json"></label><button class="mini" id="example">Example CSV ↓</button><button class="mini" id="checkSelection">Check selection for missing names</button></div>
+<details><summary>Supported columns</summary><code>name,uid,field,mode,value,unit</code><p>Use a JSON array, an items array or a CSV header. Provide a name or UID. With no field, the check covers presence only. Percentages use display units, for example 85% or 85 with unit %. Missing names are relative to the imported list.</p></details>
+<div id="wikiState" role="status" class="mint gap"></div><div id="wikiResults"></div>
+<div class="row gap"><button id="handoff" class="primary" disabled>Save Claude handoff ZIP ↓</button><button id="wikiCSV" disabled>Results CSV ↓</button></div></section>
+</div></main><footer>Offline · Source filters show possible links or tag matches. In-game availability and individual odds require separate verification. Research JSON and Wiki handoffs can contain internal references. Check them before sharing.</footer>
+<div id="pending" class="row" hidden><span id="progress"></span><button id="cancel" class="mini">Cancel</button></div>
+<script>__SCRIPT__</script></body></html>

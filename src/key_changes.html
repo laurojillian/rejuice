@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>.rejuice · Field changes</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1118;--panel:#131e29;--line:#293947;--f:#f0f6fc;--dim:#b1bfce;--mint:#62e1c4;--orange:#ffb36c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--f);font:15px/1.5 'Segoe UI',sans-serif}header{background:#101a25;border-bottom:1px solid var(--line)}
+header div,main{width:min(1240px,94%);margin:auto}header div,nav,.top,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header div{min-height:62px}header b{letter-spacing:5px;font-size:18px;color:var(--mint)}header small,.row small{margin-left:auto}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.7px}h2{font-size:26px}h3{font-size:17px}p,summary,#count,header span{color:var(--dim)}.top{justify-content:space-between;margin:20px 0 12px}
+button,input,select{font:inherit;color:inherit;background:#182736;border:1px solid var(--line);border-radius:7px;padding:8px 14px;max-width:100%}button,select,summary{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}button:hover{border-color:var(--mint)}
+nav{margin-bottom:18px}input{flex:1;min-width:180px}.columns{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start;gap:18px;margin-bottom:32px}
+#list{max-height:calc(100vh - 245px);min-height:160px;overflow:auto;position:sticky;top:15px;padding:4px}#list button{width:100%;margin-bottom:6px;text-align:left;background:#121c26;overflow-wrap:anywhere}#list button[aria-pressed=true]{background:#153730;border-color:#439681;color:var(--mint)}
+small{font-size:12px;letter-spacing:1px;font-weight:600;text-transform:uppercase;color:var(--mint)}#list span{color:var(--dim);font-size:13px;display:block;margin-top:3px}
+.impact{background:#122c30;border-left:3px solid var(--mint);padding:11px 15px;margin:12px 0}.impact p{font-size:16px;color:var(--f);margin:4px 0}.impact details{background:#0d2025}article{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:20px;overflow-wrap:anywhere}
+.lead{font-size:18px;color:var(--f);margin:7px 0 9px}.warn,.before small{color:var(--orange)}section{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px 0}.pair div{padding:10px 14px;background:#1a2937;border-radius:6px;min-width:0}.pair b{font-size:17px;display:block;margin-top:3px;white-space:pre-wrap}
+details{margin-top:9px;padding:8px 12px;background:#0e1720;border-radius:6px}summary{color:var(--dim)}code{display:block;font:13px/1.6 Consolas,monospace;color:#c6d6e5;margin-top:8px;white-space:pre-wrap}#more{margin-top:15px}
+@media(max-width:850px){.columns{grid-template-columns:100%}#list{max-height:210px;position:static}article{padding:14px}.pair{grid-template-columns:100%}h1{font-size:25px}nav>*{width:100%}}
+</style>
+<header><div><b><!--REJUICE-MARK-->.rejuice</b><span>Key changes</span><small>● Offline report</small></div></header>
+<main><div class="top"><div><h1>Field changes</h1><p id="labels"></p></div><b id="count"></b></div>
+<nav><input type="search" placeholder="Search items, tags or values…" aria-label="Search fields" id="q">
+<select id="cat" aria-label="Category"><option value="">All categories</option></select>
+<select id="scope" aria-label="Scope"><option value="key">Key changes only</option><option value="all">Include cosmetics</option></select></nav>
+<div class="columns"><div id="list"></div><article id="detail"></article></div></main>
+<script>
+'use strict'
+const data=__DATA__, $=id=>document.getElementById(id)
+const rows=data.records,box=$('detail'),cat=$('cat'),scope=$('scope'),list=$('list')
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+function add(p,tag,text,cls){const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;p.append(node);return node}
+function cosmetic(r){return ['Cosmetic','Outfit'].includes(r.category)}
+$('labels').textContent=data.labels.join(' → ')+'   ·   Entries classified as “Other change”'
+let selected=rows.find(o=>o.key===data.selected)||rows[0]
+if(cosmetic(selected))scope.value='all'
+for(const v of new Set(rows.map(o=>o.category).sort()))add(cat,'option',v)
+for(const o of rows)o.search=norm([o.name,o.category,o.finding,o.playerImpact.text,o.summary,...o.notes,...o.paths,...o.changes.map(c=>[c.field,c.label,c.context,c.a?.raw,c.b?.raw].join(' '))].join(' '))
+function display(o){
+ box.replaceChildren()
+ if(!o){add(box,'p','No matches. Try another name, category or scope.');return}
+ selected=o
+ for(const b of list.children)b.setAttribute('aria-pressed',String(b.id===o.key))
+ add(box,'small',o.category+' · '+o.finding)
+ add(box,'h2',o.name)
+ const info=o.playerImpact,card=add(box,'div',null,'impact')
+ add(card,'small','Player impact · '+info.basis)
+ add(card,'p',info.text)
+ if(info.sources.length){
+  const d=add(card,'details')
+  add(d,'summary','Matching rules · '+info.sources.length+' source lines')
+  for(const s of info.sources)add(d,'code',s.side.toUpperCase()+' · '+s.path+' · L'+s.line+'\n'+s.field)
+ }
+ add(box,'p',o.summary,'lead')
+ for(const n of o.notes)add(box,'p',n)
+ for(const n of o.review)add(box,'p',n,'warn')
+ const q=norm($('q').value.trim())
+ const hits=o.changes.filter(c=>q&&norm([c.field,c.label,c.context,c.a?.raw,c.b?.raw].join(' ')).includes(q))
+ const changes=hits.length?[...hits,...o.changes.filter(c=>!hits.includes(c))]:o.changes
+ const area=add(box,'div'),more=add(box,'button');more.id='more'
+ let start=0
+ function page(){
+  for(const c of changes.slice(start,start+25)){
+   const sec=add(area,'section'),title=add(sec,'div',null,'row')
+   add(title,'h3',c.label)
+   add(title,'small',c.default?'Explicit override':c.op)
+   if(c.context.includes(' / '))add(sec,'p',c.context.split(' / ').slice(1).join(' / ').replace(/ #[0-9A-F]{32}/g,''))
+   const pair=add(sec,'div',null,'pair')
+   for(const [i,s] of ['a','b'].entries()){
+    const v=c[s],origin=c.default?.side===s?c.default:null
+    const cell=add(pair,'div',null,i?'after':'before')
+    const line=v?' · L'+v.line:origin?' · items.fruit L'+origin.line:''
+    add(cell,'small',s.toUpperCase()+' · '+data.labels[i]+line)
+    add(cell,'b',v?v.value:origin?origin.value+' (inherited)':c.field.startsWith('my')?'Not specified':'Not listed')
+   }
+   const d=add(sec,'details');add(d,'summary','Source lines · '+c.field)
+   if(c.context)add(d,'code',c.context)
+   for(const [i,s] of ['a','b'].entries()){
+    if(c[s])add(d,'code',s.toUpperCase()+' · '+o.paths[i]+' · L'+c[s].line+'\n'+c[s].raw)
+    else if(c.default?.side===s)add(d,'code',s.toUpperCase()+' · '+c.default.path+' · L'+c.default.line+' (default) · L'+c.default.inheritanceLine+' (inheritance)')
+   }
+  }
+  start+=25
+  more.hidden=start>=changes.length
+  more.textContent='Show more · '+start+' of '+changes.length
+ }
+ more.onclick=page;page()
+}
+function render(){
+ const q=norm($('q').value.trim())
+ const found=rows.filter(o=>(scope.value==='all'||!cosmetic(o))&&(!cat.value||o.category===cat.value)&&o.search.includes(q))
+ $('count').textContent=found.length+' entries'
+ list.replaceChildren()
+ for(const o of found){
+  const b=add(list,'button',o.name);b.id=o.key
+  add(b,'span',o.category+' · '+o.finding)
+  b.onclick=()=>display(o)
+ }
+ display(found.includes(selected)?selected:found[0])
+ const active=list.querySelector('[aria-pressed=true]')
+ if(active)list.scrollTop=list.scrollTop+active.getBoundingClientRect().top-list.getBoundingClientRect().top-70
+}
+scope.onchange=()=>{cat.value='';render()}
+cat.onchange=()=>{if(['Cosmetic','Outfit'].includes(cat.value))scope.value='all';render()}
+$('q').oninput=render;render()
+</script></html>

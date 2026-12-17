@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>.rejuice · NPCs &amp; bounty rewards</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1118;--panel:#131e29;--line:#293947;--f:#f0f6fc;--dim:#a6bacb;--mint:#62e1c4;--orange:#ffb36c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--f);font:15px/1.5 'Segoe UI',sans-serif}header{background:#0f1821;border-bottom:1px solid var(--line)}
+header div,main{width:min(1240px,94%);margin:auto}header div,nav,.top,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header div{min-height:62px}header b{letter-spacing:5px;font-size:18px;color:var(--mint)}header small, .row small{margin-left:auto}
+h1,h2,h3,p{margin:0}h1{font-size:33px;letter-spacing:-.7px}h2{font-size:27px}h3{font-size:18px}p,summary,#count,header span{color:var(--dim)}.top{justify-content:space-between;margin:22px 0 15px}
+button,input,select{font:inherit;color:inherit;background:#182736;border:1px solid var(--line);border-radius:7px;padding:8px 14px}button,select,summary{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}button:hover{border-color:var(--mint)}button[aria-pressed=true]{color:var(--mint);background:#173932;border-color:#377363}
+nav{margin-bottom:18px}input{margin-left:auto;width:min(320px,100%)}.columns{display:grid;grid-template-columns:325px minmax(0,1fr);align-items:start;gap:20px;margin-bottom:32px}
+#list{max-height:calc(100vh - 245px);overflow:auto;position:sticky;top:15px;padding:4px}#list button{display:block;width:100%;margin-bottom:6px;text-align:left;background:#121c26}#list button[aria-pressed=true]{background:#153730;border-color:#439681}
+small{font-size:12px;letter-spacing:1.2px;font-weight:600;text-transform:uppercase;color:var(--mint)}#list span{color:var(--dim);font-size:13px;display:block;margin-top:3px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:23px;overflow-wrap:anywhere}section{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+aside{background:#102e2a;padding:14px 18px;border-left:3px solid var(--mint);margin-top:14px}aside p{color:#daf4ed;margin:6px 0}a{color:var(--mint);font-size:13px}.warn{color:var(--orange);margin-top:12px}
+dl{display:grid;grid-template-columns:155px 1fr;gap:10px 14px;margin-bottom:0}dt{color:var(--dim)}dd{margin:0;min-width:0}details{margin-top:10px;padding:10px 13px;background:#0e1720;border-radius:6px}summary{color:var(--mint)}code{display:block;font:13px/1.6 Consolas,monospace;color:#bbcad9}details b{display:block;margin-top:10px}#related{margin-top:14px}#related p{font-size:14px}
+@media(max-width:850px){.columns{grid-template-columns:100%}#list{max-height:220px;position:static}article{padding:16px}input{margin-left:0}dl{display:block}dd{margin-bottom:12px}h1{font-size:26px}}
+</style>
+<header><div><b><!--REJUICE-MARK-->.rejuice</b><span>Reward analysis</span><small>● Offline report</small></div></header>
+<main><div class="top"><div><h1>NPCs &amp; bounty rewards</h1><p id="labels"></p></div><b id="count"></b></div>
+<nav><button data-type="All">All</button><button data-type="NPC">NPCs</button><button data-type="Bounty">Bounties</button>
+<select aria-label="Bounty difficulty" id="level"><option value="">All difficulties</option></select>
+<input type="search" placeholder="Search names, targets, rewards…" aria-label="Search rewards" id="q"></nav>
+<div class="columns"><div id="list"></div><div><article id="detail"></article><article id="related" hidden></article></div></div></main>
+<script>
+'use strict'
+const data=__DATA__, $=id=>document.getElementById(id)
+const rows=data.records,box=$('detail'),level=$('level'),norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+function add(parent,tag,text,cls){const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;parent.append(node);return node}
+function link(p){const a=add(p,'a','Ubisoft · TU Y8S4.1 · Dec 16, 2026 ↗');a.href=data.source;a.target='_blank';a.rel='noopener noreferrer'}
+$('labels').textContent=data.labels.join(' → ')+'   ·   New definitions in B'
+if(data.related){$('related').hidden=false;add($('related'),'small','Related event boss · Jökull');add($('related'),'p',data.related);link($('related'))}
+for(const v of new Set(rows.map(o=>o.difficulty).filter(Boolean)))add(level,'option',v)
+let kind='All',selected=rows[0]
+function display(o){
+ box.replaceChildren()
+ if(!o){add(box,'p','No matches. Try a different name, difficulty or category.');return}
+ selected=o
+ for(const b of $('list').children)b.setAttribute('aria-pressed',String(b.id==='r'+rows.indexOf(o)))
+ add(box,'small',[o.category,o.difficulty].filter(Boolean).join(' · '))
+ add(box,'h2',o.name)
+ if(o.announcement){
+  const aside=add(box,'aside')
+  add(aside,'small','Polar Light · Official announcement')
+  add(aside,'p',o.announcement);link(aside)
+ }
+ for(const warning of o.notice)add(box,'p',warning,'warn')
+ const s=add(box,'section')
+ add(s,'h3','Export B · '+data.labels[1])
+ add(s,'p','Static references only. Conditions may apply. Group chances and item weights do not establish live drop rates.')
+ const dl=add(s,'dl')
+ for(const [label,val] of o.summary){add(dl,'dt',label);add(dl,'dd',val)}
+ if(!o.summary.length)add(s,'p','No supported direct reward or loot reference found.')
+ const next=rows.find(x=>x.path===o.nextPath)
+ if(next){const b=add(s,'button','Follow to '+next.name+' · '+next.difficulty+' →');b.style.marginTop='14px';b.onclick=()=>{$('q').value='';kind='Bounty';level.value=next.difficulty;selected=next;render();box.scrollIntoView({block:'nearest'})}}
+ const src=add(box,'section')
+ add(src,'h3','Source evidence')
+ for(const t of o.tables){
+  const d=add(src,'details');add(d,'summary',t.label+' · '+t.groups.length+' explicit groups');add(d,'code',t.path)
+  for(const g of t.groups){
+   add(d,'b','L'+g.line+' · '+g.name)
+   for(const [n,f] of g.fields)add(d,'code','L'+n+'   '+f)
+  }
+ }
+ const d=add(src,'details');add(d,'summary','Definitions & references');add(d,'code',o.path)
+ for(const e of o.sources){add(d,'b',e.path+' · '+e.line);add(d,'code',e.field)}
+}
+function render(){
+ for(const b of document.querySelectorAll('nav button')){
+  b.setAttribute('aria-pressed',String(kind===b.dataset.type))
+  b.onclick=()=>{kind=b.dataset.type;if(kind!=='Bounty')level.value='';render()}
+ }
+ const q=norm($('q').value.trim())
+ const found=rows.filter(o=>(kind==='All'||o.category===kind)&&(!level.value||o.difficulty===level.value)&&norm([o.name,o.difficulty,o.internal,o.announcement,...o.summary.flat()].join(' ')).includes(q))
+ $('count').textContent=found.length+' of '+rows.length+' definitions'
+ $('list').replaceChildren()
+ for(const o of found){
+  const b=add($('list'),'button',o.name);b.id='r'+rows.indexOf(o)
+  const field=Object.fromEntries(o.summary)
+  add(b,'span',[o.difficulty||o.category,field.District].filter(Boolean).join(' · '))
+  b.onclick=()=>display(o)
+ }
+ display(found.includes(selected)?selected:found[0])
+}
+level.onchange=()=>{if(level.value)kind='Bounty';render()}
+$('q').oninput=render;render()
+</script></html>
