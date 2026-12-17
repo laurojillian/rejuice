@@ -16,9 +16,42 @@
   <a href="ROADMAP.md">Roadmap</a>
 </p>
 
-![Comparison dashboard with two example export paths](screenshots/Dashboard.png)
+## Afterburn from PTS to Spearfall
+
+![Research and Export Studio showing Afterburn on the Loaded for Bear exotic gloves](screenshots/Afterburn-Studio.png)
+
+These screenshots show a saved **Year 8 Season 4 PTS → Spearfall** comparison in .rejuice 0.9.2. The base damage per stack rose from **13% to 85%** of weapon damage, while the cap fell from **30 to 20 stacks**. The PvP values stayed at 25% per stack and 10 stacks.
+
+### What changes at 20 stacks?
+
+At the same 20 stacks, the exported values give **260%** of weapon damage on PTS and **1,700%** in Spearfall. PTS could reach **390%** at its own cap of 30. The chart models the client values. Actual damage in a live session requires separate testing.
+
+![Afterburn balance report with before and after values, both stack caps and the damage curve at 20 stacks](screenshots/Afterburn-Balance.png)
+
+<details>
+<summary><strong>See a linked gear set change · Apex Protocol</strong></summary>
+
+The gear set definition stayed the same. Its linked four-piece talent, **Apex Engine**, changed from 100 required hit stacks to 50. The bonus duration doubled from 30 to 60 seconds.
+
+![Apex Protocol comparison showing 15 seconds remaining in Spearfall after the PTS bonus has expired](screenshots/Apex-Protocol.png)
+
+</details>
+
+<details>
+<summary><strong>See a PNG exported from Studio · Four talents in one roundup</strong></summary>
+
+![Studio roundup comparing Afterburn, Apex Predator, Crowd Control and Critical Measures across the two builds](screenshots/Talent-Roundup.png)
+
+</details>
 
 ## Your first comparison
+
+<details>
+<summary>Show the dashboard with example folder paths</summary>
+
+![Comparison dashboard with two example export paths](screenshots/Dashboard.png)
+
+</details>
 
 1. **Get the Windows build.** Verify the [release files](BUILD.md#verify-a-download). Run Setup for an installed copy or extract the entire portable ZIP into a writable folder. Both include the required runtimes. Windows may warn about unsigned executables.
 2. **Bring two matching exports.** Drop the older folder on **A** and the newer one on **B**. Two matching `raw_files` directories are a good starting point. Packed SDF archives require separate extraction. The game and its assets are not included.
@@ -38,10 +71,6 @@
 | When did a value first change or return? | Version history, file watches and the timeline connect multiple comparisons. |
 | Can I share just my findings? | Export selected cards, roundups, notes and structured data in Research & Export Studio. |
 
-![Export Studio showing a fictional talent changing from 2 to 4](screenshots/Export-Studio.png)
-
-Both screenshots use synthetic examples. Client configuration can suggest an effect. Actual availability, server-side settings and gameplay behavior require separate confirmation.
-
 ## Inspect the code
 
 The application runs locally without an account. Python and Tk provide the desktop interface. A .NET reader streams file metadata, hashes and text into local SQLite indexes. Reports open locally in your browser. Workspaces and exported files can contain private paths and source excerpts. Review them before sharing.
@@ -54,4 +83,4 @@ The application runs locally without an account. Python and Tk provide the deskt
 
 Copyright 2026 .rejuice contributors. Distributed under [GNU GPL version 3 only](LICENSE), without warranty. See [third-party notices and branding](THIRD_PARTY.md).
 
-.rejuice is an independent community project. Ubisoft and Massive Entertainment do not sponsor or endorse it. Use only inputs you have permission to access and share.
+.rejuice is an independent community project. Ubisoft and Massive Entertainment do not sponsor or endorse it. Game imagery appears in the example screenshots and exported roundup. No game files are bundled with the app. Use only inputs you have permission to access and share.
