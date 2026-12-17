@@ -1,6 +1,10 @@
 # .rejuice – The Division 2 Game Data Analysis Suite
 
-**Current Version: 0.9.2 – Community Beta**
+**Current Version: 0.9.3 – Community Beta**
+
+### Local game icons
+
+Schematic reports now read each icon from its own export. The item list, the before and after comparison, and the Export Studio preview use locally resolved images. Keep the images folder with each build.
 
 ### Open Source Release
 
@@ -636,7 +640,7 @@ Simply extract the ZIP archive and launch `Rejuice.exe`.
 
 **Installer Edition**
 
-Run Rejuice-0.9.2-Setup-Win64.exe to install for your Windows account. Setup suggests C:\Program Files\Rejuice. Enter a different path or use Browse to choose the exact new or empty program folder. Windows may request permission to install there. The Start menu and desktop shortcuts are both selected by default. Your saved comparisons stay in place. The installed app stores its data in %LOCALAPPDATA%\Rejuice\Data, outside the program folder. You can reopen a previous Data folder from Workspace. The portable app uses its own Data folder unless you link one.
+Run Rejuice-0.9.3-Setup-Win64.exe to install for your Windows account. Setup suggests C:\Program Files\Rejuice. Enter a different path or use Browse to choose the exact new or empty program folder. Windows may request permission to install there. The Start menu and desktop shortcuts are both selected by default. Your saved comparisons stay in place. The installed app stores its data in %LOCALAPPDATA%\Rejuice\Data, outside the program folder. You can reopen a previous Data folder from Workspace. The portable app uses its own Data folder unless you link one.
 
 The application includes its required runtimes and dependencies.
 
@@ -667,7 +671,7 @@ The `raw_files` directory is the most important one for gameplay analysis. The `
 
 ## 16. Current Development Status
 
-**.rejuice 0.9.2 – Community Beta**
+**.rejuice 0.9.3 – Community Beta**
 
 The application is already functional and has been tested against real Division 2 exports containing millions of files.
 
@@ -740,4 +744,4 @@ If you're interested, I can send you the current Community Beta so you can test 
 I'd particularly appreciate feedback on features you would find useful, anything that's currently missing, and whether .rejuice could simplify your existing data mining workflow.
 
 **.rejuice – The Division 2 Game Data Analysis Suite**
-*Community Beta 0.9.2 | Windows x64 | Fully Local | Offline | English*
+*Community Beta 0.9.3 | Windows x64 | Fully Local | Offline | English*

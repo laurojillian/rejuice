@@ -1,6 +1,6 @@
 """Read local export images and exact game sprite coordinates for Tk display."""
 from pathlib import Path,PurePosixPath
-import hashlib,re
+import base64,hashlib,io,re
 from lookup import direct
 from engine import reparse
 
@@ -12,13 +12,15 @@ def sprite_id(name):
 
 def clean(path):
     p=PurePosixPath(path.replace('\\','/'))
-    if p.is_absolute() or '..' in p.parts or ':' in str(p) or not p.name:raise ValueError('Invalid relative image path')
+    if (p.is_absolute() or ':' in str(p) or not p.name or '\0' in str(p)
+            or any(part.endswith((' ','.')) for part in p.parts)):
+        raise ValueError('Invalid relative image path')
     return p
 
 def local(base,rel):
     path=base/clean(rel)
     try:
-        if not path.is_file() or any(reparse(p.lstat()) for p in (path,*path.parents)):return None
+        if any(reparse(p.lstat()) for p in (*reversed(path.parents),path)) or not path.is_file():return None
     except OSError:return None
     return path
 
@@ -111,34 +113,107 @@ def read_picture(path,limit,slot=None):
         return pic,(w,h)
 
 
-def sprite_info(db,side,sprite):
+def sprite_info(db,side,sprite,root=None):
     assert side in ('a','b')
     number,sheet=sprite
-    path=str(clean(sheet))+'.decompiled'
-    r=db.execute(f'SELECT doc FROM {side} WHERE path IN (?,?) order by length(path) limit 1',(path,'raw_files/'+path)).fetchone()
-    if not r or not r[0]:return None
-    text=direct(db,r[0])
-    texture=re.search(r'myTexture\s*=\s*"([^"]+)"',text)
-    if not texture:return None
+    sheet=clean(sheet)
+    if sheet.suffix.lower()!='.spritesheet':return None
+    path=str(sheet)+'.decompiled'
+    if db is not None:
+        rows=db.execute(f'SELECT doc FROM {side} WHERE path IN (?,?)',(path,'raw_files/'+path)).fetchall()
+        if len(rows)!=1 or not rows[0][0]:return None
+        text=direct(db,rows[0][0])
+    else:
+        # The lightweight profiles never build an index. Read only the declared sidecar.
+        if not root:return None
+        f=local(root,path)
+        if not f or f.stat().st_size>8*1024*1024:return None
+        text=f.read_text('utf-8-sig')
+    textures=re.findall(r'\bmyTexture\s*=\s*F?"([^"]+)"',text)
+    if len(textures)!=1:return None
     found=[]
     for block in re.findall(r'\{([^{}]*myName[^{}]*)\}',text):
         name=re.search(r'myName\s*=\s*"([^"]+)"',block)
         if not name or sprite_id(name[1])!=number:continue
         ratios=dict(re.findall(r'\bmy([XYWH])\s*=\s*([0-9eE+.\-]+)',block))
-        if len(ratios)!=4:continue
-        found.append((texture[1],name[1],tuple(float(ratios[x]) for x in 'XYWH')))
+        if len(ratios)!=4 or found:return None
+        slot=tuple(float(ratios[x]) for x in 'XYWH')
+        if not all(0<=v<=1 for v in slot):return None
+        found.append((textures[0],name[1],slot))
     return found[0] if len(found)==1 else None
+
+def _icon_picture(db,root,side,ref,limit,slot=None):
+    """Use converted images first, then an exact, readable texture in raw_files."""
+    from PIL import Image
+    if side not in ('a','b'):raise ValueError('Invalid side')
+    rel=clean(ref)
+    if rel.suffix.lower() not in ('.dds','.png','.webp','.jpg','.jpeg','.bmp'):return None
+    img=image_path(root,ref)
+    if not img:
+        raw=root if root.name.lower()=='raw_files' else root/'raw_files'
+        img=local(raw,ref)
+    if not img:img=image_path(root,ref,shortened=True)
+    if not img:return None
+    if db is not None and img.is_relative_to(root):
+        key=img.relative_to(root).as_posix()
+        row=db.execute(f'SELECT sha FROM {side} WHERE path=?',(key,)).fetchone()
+        if row:
+            with img.open('rb') as f:
+                if not row[0] or hashlib.file_digest(f,'sha256').digest()!=row[0]:return None
+    pic,_=read_picture(img,limit,slot)
+    # A red-only channel on opaque black encodes coverage, not the icon color.
+    # Preserve real color artwork and any existing transparency.
+    red,green,blue,alpha=pic.getextrema()
+    if green[1]==blue[1]==0 and red[0]==0 and red[1] and alpha[0]==255:
+        mask=pic.getchannel('R')
+        pic=Image.new('RGBA',pic.size,'white')
+        pic.putalpha(mask)
+    return pic
+
+
+class IconBank:
+    """One report, one cache per side. Embed each rendered PNG only once."""
+    def __init__(self,db,roots,limit,images=None):
+        self.db=db
+        self.roots=roots
+        self.limit=limit
+        self.images={} if images is None else images
+        self.cache={}
+
+    def add(self,side,obj):
+        if not obj:return ''
+        icon=obj.get('icon') or ''
+        sprite=tuple(obj.get('sprite') or ())
+        cosmetic=obj.get('category') in VISUALS
+        if not (icon or sprite or cosmetic):return ''
+        # Cosmetic variants depend on the definition, even when two icons match.
+        ref=(side,icon,sprite)
+        if not cosmetic and ref in self.cache:return self.cache[ref]
+        from PIL import Image
+        key=''
+        try:
+            pic,_=preview(self.db,self.roots[side],side,obj,self.limit)
+            if pic is not None:
+                out=io.BytesIO()
+                pic.save(out,format='PNG')
+                data=out.getvalue()
+                key=hashlib.sha256(data).hexdigest()[:24]
+                if key not in self.images:
+                    self.images[key]='data:image/png;base64,'+base64.b64encode(data).decode('ascii')
+        except (OSError,ValueError,Image.DecompressionBombError,OverflowError,KeyError):
+            pass
+        if not cosmetic:self.cache[ref]=key
+        return key
+
 
 def preview(db,root,side,obj,limit=180):
     """Return display pixels, evidence and file identity. Original exports are never written."""
     from PIL import Image
     if not obj:return None,'No entry'
     if not root:return None,'No export path'
+    if side not in ('a','b'):raise ValueError('Invalid side')
     root=Path(root)
     if not root.is_absolute() or str(root).startswith(('\\\\','//')):return None,'No local path'
-    slot=None
-    img=None
-    title=''
     if obj.get('category') in VISUALS:
         choices=variants(db,root,side,obj)
         for choice in choices:
@@ -148,19 +223,25 @@ def preview(db,root,side,obj,limit=180):
             except (ValueError,OSError,Image.DecompressionBombError):continue
         if obj.get('icon') or not obj.get('sprite'):return None,'No matching cosmetic image'
     if obj.get('icon'):
-        img=image_path(root,obj['icon'])
-        title='Icon · '+Path(obj['icon']).name
-    if not img and obj.get('sprite'):
-        info=sprite_info(db,side,obj['sprite'])
-        if info:
-            texture,label,slot=info
-            img=image_path(root,texture)
-            title=label+' · '+str(obj['sprite'][0])
-    if not img and obj.get('path','').lower().endswith(('.png','.jpg','.jpeg','.dds','.webp','.bmp')):
+        try:
+            pic=_icon_picture(db,root,side,obj['icon'],limit)
+            if pic is not None:return pic,'Icon · '+Path(obj['icon']).name
+        except (OSError,ValueError,Image.DecompressionBombError,OverflowError):
+            pass
+    if obj.get('sprite'):
+        try:
+            info=sprite_info(db,side,obj['sprite'],root)
+            if info:
+                texture,label,slot=info
+                pic=_icon_picture(db,root,side,texture,limit,slot)
+                if pic is not None:return pic,label+' · '+str(obj['sprite'][0])
+        except (OSError,ValueError,Image.DecompressionBombError,OverflowError):
+            pass
+    if obj.get('path','').lower().endswith(('.png','.jpg','.jpeg','.dds','.webp','.bmp')):
         img=local(root,obj['path'])
         title=Path(obj['path']).name
         if img and obj.get('sha'):
             with img.open('rb') as src:
                 if hashlib.file_digest(src,'sha256').hexdigest()!=obj['sha']:return None,'File differs from indexed version'
-    if not img:return None,'No matching image'
-    return read_picture(img,limit,slot)[0],title
+        if img:return read_picture(img,limit)[0],title
+    return None,'No matching image'

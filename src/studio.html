@@ -46,8 +46,11 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 #alerts{font-size:13px;color:var(--gold)}
 @media(max-width:1210px){#workspace{grid-template-columns:1fr}#options{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}#options .legend{margin:4px 0}#options h2,#options #feedback{grid-column:span 2}}
 @media(max-width:850px){main{grid-template-columns:1fr}aside{height:auto;max-height:none;min-height:0;position:static}#list{max-height:205px}.panel{padding:11px}header{padding:14px 0}h1{font-size:17px}nav button{padding:7px}th,td{font-size:12px;padding:5px 3px}.stage{padding:4px}#options{display:block}#options .legend{margin:12px 0 6px}}
+.result button{display:flex;align-items:center;gap:10px;min-width:0}
+.result button span{min-width:0;overflow-wrap:anywhere}
+.result .entry-icon{flex:none;width:30px;height:30px;object-fit:contain}
 </style></head>
-<body><header><div class="row"><strong><!--REJUICE-MARK-->.rejuice</strong><span class="sep">/</span><h1>Research &amp; Export Studio</h1><small>0.9.2</small></div>
+<body><header><div class="row"><strong><!--REJUICE-MARK-->.rejuice</strong><span class="sep">/</span><h1>Research &amp; Export Studio</h1><small>0.9.3</small></div>
 <nav><button class="active" id="designTab">Change cards</button><button id="textTab">Community posts</button><button id="wikiTab">Wiki validation</button></nav>
 <small id="builds"></small></header>
 <div id="notice" role="status">Opening the offline research index…</div>

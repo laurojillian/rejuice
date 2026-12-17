@@ -1,11 +1,11 @@
-# .rejuice 0.9.2
+# .rejuice 0.9.3
 **Game Files Inspector for The Division 2 · Windows x64 · Community Beta**
 
 Compare two extracted builds, trace a changed value to its source and review its likely effect on players. The app runs offline. It needs no account, service or game client. It never writes to the selected source folders.
 
 ## Choose a Windows build
 
-- **Setup** — Run `Rejuice-0.9.2-Setup-Win64.exe`. The suggested program folder is `C:\Program Files\Rejuice`. Type a different local path or click **Browse** to select the exact folder. Use a new or empty folder. Windows may ask for administrator approval to install program files. For installation without elevation, choose a writable folder outside Program Files. Setup places `Rejuice.exe` directly inside it. The Start menu and desktop shortcuts are both selected by default. Clear either option if you prefer, then click **Install .rejuice**. Changing the program location leaves your existing workspace in place.
+- **Setup** — Run `Rejuice-0.9.3-Setup-Win64.exe`. The suggested program folder is `C:\Program Files\Rejuice`. Type a different local path or click **Browse** to select the exact folder. Use a new or empty folder. Windows may ask for administrator approval to install program files. For installation without elevation, choose a writable folder outside Program Files. Setup places `Rejuice.exe` directly inside it. The Start menu and desktop shortcuts are both selected by default. Clear either option if you prefer, then click **Install .rejuice**. Changing the program location leaves your existing workspace in place.
 - **Portable** — Extract the entire ZIP into a new writable local folder and open `Rejuice.exe`. Keep the `_rejuice` folder next to it. Copying the executable alone will not work.
 
 Both editions include the runtimes and reader. Neither includes game files, personal indexes or saved comparisons. The executables are unsigned. Compare the SHA-256 digest with the supplied checksum list before installing.
@@ -44,6 +44,24 @@ To remove the installed program, close it, verify your backup and remove the pro
 - **Research & Export Studio** prepares graphics, roundups, structured data and drafts locally. Check private paths, source excerpts, notes and filenames before sharing an export. Nothing is posted automatically.
 
 See [Feature overview](Overview.md) for examples and [Desktop guide](Community-Beta.txt) for recovery, limits and shortcuts.
+
+## Local game icons
+
+Keep the matching images and sprite metadata in their original export folders. For a typical export the structure is as follows.
+
+```text
+Season/
+  raw_files/
+    hunter/game system data/juice/item/
+    hunter/ui/spritesheets/
+  images/
+    baked/ui/spritesheets/
+```
+
+- **Schematics / Item folder** reads each layout's direct icon or the exact sprite ID and coordinates in its referenced .spritesheet.decompiled file. Both sides resolve separately. Open a row to compare different previews. The list shows B, or A for a removed layout.
+- **Game Files** uses the matching index and local textures for Analysis, Images, balance charts and Export Studio. Choose **All definitions** in Studio to include unchanged schematics. Open Studio from a selected definition to include its preview even when that entry has no changes.
+- A generic sprite can be the correct icon for several kinds of schematic. Single-channel red masks are rendered white with transparent backgrounds. A missing, ambiguous or unreadable image may leave a row without an icon. Studio uses initials on cards if no image is available.
+- Saved HTML reports include resolved images and can be reopened offline. Existing reports retain their original contents. To refresh a Schematics report, use **Reuse sources**, check the profile and start a new comparison. For an existing Game Files comparison, reopen **Export Studio** from Analysis. If you added sprite metadata to raw_files after indexing, run a new comparison to index it.
 
 ## Changes in 0.9.2
 

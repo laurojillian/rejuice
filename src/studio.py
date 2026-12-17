@@ -1,12 +1,12 @@
 """Read-only research packet and self-contained local export studio."""
-import base64,gzip,hashlib,io,json,re,sqlite3,tempfile
+import base64,gzip,json,re,sqlite3,tempfile
 from collections import defaultdict
 from contextlib import closing
 from pathlib import Path
 import balance,branding,blueprints,engine,insights,keychanges,loot,patchintel,previews,vault
 
 FILE='Export-Studio.html'
-VERSION='0.9.2'
+VERSION='0.9.3'
 CHANNELS={
     'Targeted Loot':r'ltdrp.target|targetedloot','Open World':r'open.world','Dark Zone':r'dark.zone|\bdz\b',
     'Cache':r'cache','Season':r'season','Vendor':r'vendor','Project':r'project','Bounty':r'bounty|bnt_',
@@ -49,18 +49,7 @@ def history(folder):
         return seen,[[v['label'],v['season']] for v in versions]
 
 def image(raw,roots,side,obj,icons):
-    if not (obj.get('sprite') or obj.get('icon') or obj['category'] in previews.VISUALS):return ''
-    from PIL import Image
-    try:
-        pic,_=previews.preview(raw,roots[side],side,obj,320)
-        if pic is None:return ''
-        out=io.BytesIO()
-        pic.save(out,format='PNG')
-        data=out.getvalue()
-        key=hashlib.sha256(data).hexdigest()[:24]
-        if key not in icons:icons[key]='data:image/png;base64,'+base64.b64encode(data).decode('ascii')
-        return key
-    except (OSError,ValueError,Image.DecompressionBombError,OverflowError,KeyError):return ''
+    return previews.IconBank(raw,roots,320,icons).add(side,obj)
 
 def template_for(obj,category):
     if obj['typ']=='WeaponItem' or category=='Weapon':return 'Weapon'
@@ -69,13 +58,14 @@ def template_for(obj,category):
     if category in ('Exotic','Schematic','Blueprint','Talent'):return category
     return 'Definition'
 
-def collect(folder,db,raw,stop,progress=lambda t:None):
+def collect(folder,db,raw,stop,progress=lambda t:None,selected=''):
     progress('Reading patch changes')
     patch=patchintel.collect(db,raw,stop)
     roots={s:Path(json.loads(raw.execute('select val from meta where key=?',(s,)).fetchone()[0])[0]) for s in 'ab'}
     records={e['key']:e for e in patch['entries']}
     seen,versions=history(folder)
-    icons={};extras=[]
+    artwork=previews.IconBank(raw,roots,320)
+    icons=artwork.images;extras=[]
     blueprints.ensure(db)
     # Use the current side for source leads. A-only entries need their original side.
     facts={}
@@ -117,6 +107,10 @@ def collect(folder,db,raw,stop,progress=lambda t:None):
         fam=template_for(o,cat)
         if fam!='Definition':fact['family']=fam
         if k not in records:
+            # Include unchanged schematics in All definitions without loading the entire media catalog.
+            if fam=='Schematic' or k==selected:
+                key=artwork.add(side,o)
+                if key:fact['icon']=key
             extras.append([k,o['name'],cat,o['path'],fact or None])
             continue
         e=records[k]
@@ -129,7 +123,7 @@ def collect(folder,db,raw,stop,progress=lambda t:None):
         if e['status']=='Moved' and not e['evidence']:
             e['evidence']=[dict(label='Location',field='path',a=[record['a']['path'],''],b=[record['b']['path'],''])]
             e['evidenceCount']=1
-        e['icon']=image(raw,roots,side,o,icons)
+        e['icon']=artwork.add(side,o)
         if cat=='Talent':
             context=balance.CONTEXT.get(o['uid'])
             if context:e['caption']=context[0]
@@ -166,7 +160,7 @@ def collect(folder,db,raw,stop,progress=lambda t:None):
 
 def write(folder,db,raw,stop,selected='',progress=lambda t:None):
     folder=Path(folder)
-    packet=collect(folder,db,raw,stop,progress)
+    packet=collect(folder,db,raw,stop,progress,selected)
     packet['selected']=selected
     engine.check(stop)
     progress('Preparing offline studio')

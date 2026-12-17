@@ -69,7 +69,7 @@ class Window(dashboard.Dashboard):
         head.pack(fill='x',pady=(0,10))
         branding.lockup(head)
         heading(head,' /   Community Beta',11,DIM).pack(side='left')
-        heading(head,'●   OFFLINE   /   0.9.2',9,MINT,True).pack(side='left',padx=20)
+        heading(head,'●   OFFLINE   /   0.9.3',9,MINT,True).pack(side='left',padx=20)
         self.ridge=branding.Ridge(outer)
         self.ridge.pack(fill='x',pady=(0,9))
         card=panel(outer,padx=16,pady=9)

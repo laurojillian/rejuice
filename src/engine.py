@@ -261,7 +261,7 @@ def run(roots,labels,profile,stop=None,progress=lambda pct,msg:None,data=DATA,in
     with tempfile.TemporaryDirectory(dir=data,prefix='.work-') as tmp:
         bundle=Path(tmp)/'Report'
         bundle.mkdir()
-        write(bundle,info,rows,files)
+        write(bundle,info,rows,files,roots,stop)
         check(stop)
         progress(93,'Saving history')
         with closing(database(data)) as db,db:

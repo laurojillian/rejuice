@@ -2,8 +2,6 @@
 from branding import report_html
 from decimal import Decimal
 from pathlib import Path
-import base64
-import io
 import json
 import re
 import tempfile
@@ -202,25 +200,12 @@ class Report:
         self.raw=raw
         self.sources=sources
         self.types=[{},{}] if quick else dictionaries(db,raw)
-        self.icons={}
+        self.artwork=previews.IconBank(raw,dict(zip('ab',sources)),280)
+        self.icons=self.artwork.images
 
     def icon(self,record):
-        for i in (1,0):
-            s='ab'[i]
-            obj=record[s]
-            if not obj or not (obj['icon'] or obj['sprite']):continue
-            key=obj['sha']
-            if key in self.icons:return key
-            try:
-                pic,_=previews.preview(self.raw,self.sources[i],s,obj,280)
-                if pic:
-                    buf=io.BytesIO()
-                    pic.save(buf,format='PNG')
-                    self.icons[key]='data:image/png;base64,'+base64.b64encode(buf.getvalue()).decode('ascii')
-                    return key
-            except (OSError,ValueError,ImportError,KeyError,OverflowError):
-                continue
-        return ''
+        side='b' if record['b'] else 'a'
+        return self.artwork.add(side,record[side])
 
     def pieces(self,obj):
         pieces=[]

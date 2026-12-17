@@ -7,14 +7,18 @@
 
 <h1 align="center">Game Files Inspector for The Division 2</h1>
 <p align="center">Compare two extracted builds, follow the evidence and share the changes.</p>
-<p align="center"><b>Windows x64 · 0.9.2 Community Beta · Offline · GPL-3.0-only</b></p>
+<p align="center"><b>Windows x64 · 0.9.3 Community Beta · Offline · GPL-3.0-only</b></p>
 <p align="center">
-  <a href="https://github.com/laurojillian/rejuice/releases/tag/v0.9.2">Download</a> ·
+  <a href="https://github.com/laurojillian/rejuice/releases/tag/v0.9.3">Download</a> ·
   <a href="BUILD.md">Verify or build</a> ·
   <a href="docs/README.md">User guide</a> ·
   <a href="PRIVACY.md">Privacy</a> ·
   <a href="ROADMAP.md">Roadmap</a>
 </p>
+
+## New in 0.9.3 · Local game icons
+
+The **Schematics** and **Item folder** reports now show the icon referenced by each layout. A changed image can be compared side by side. Export Studio also includes unchanged schematics under **All definitions**. Keep the matching `images` directory beside each `raw_files` directory. [How icon lookup works](docs/README.md#local-game-icons)
 
 ## Afterburn from PTS to Spearfall
 

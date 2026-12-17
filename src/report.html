@@ -24,6 +24,10 @@ button:disabled{opacity:.42;cursor:default}#audit{font-size:13px;margin:8px 0}#a
 .effect-row{margin:9px 0 12px;border-top:1px solid var(--line);padding-top:9px;overflow-wrap:anywhere}
 .effect-row .line{gap:4px}.effect-bar{display:grid;grid-template-columns:minmax(83px,23%) minmax(0,1fr) 64px;align-items:center;gap:8px;margin:6px 0}
 .effect-bar i{background:#263a49;border-radius:4px}.effect-bar em{display:block;height:9px;border-radius:4px;background:currentColor}.effect-bar small{text-align:right}
+.art-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.art-pair>div{background:#0b141e;border:1px solid var(--line);border-radius:8px;display:grid;justify-items:center;gap:8px;padding:12px;overflow-wrap:anywhere;text-align:center}
+.art-pair small{color:var(--orange);max-width:100%}.art-pair>div+div small{color:var(--mint)}
+.art-pair .ico{width:50px;height:50px;opacity:1}.hero .ico{opacity:1}
 </style>
 <main>
 <header><!--REJUICE-MARK--><strong>.rejuice</strong><span class="muted">/ &nbsp; Game Files Inspector</span><div class="spacer"></div><span class="tag">● Offline</span><button class="primary" id="save">Export selection as JSON ↓</button></header>

@@ -1,5 +1,9 @@
 # Roadmap
 
+## 0.9.3 · Local Game Icons
+
+Per-export sprite lookup, self-contained schematic reports, before and after image previews, and thumbnails in Research & Export Studio.
+
 ## 0.9.2 · Open Source Release
 
 Public source, independent Windows builds, privacy boundaries, synthetic regression tests and verifiable releases.

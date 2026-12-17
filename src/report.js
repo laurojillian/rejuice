@@ -7,14 +7,20 @@ const delta=(r,k)=>{
  const d=r.deltas[k];
  return d?'<span class="'+(d.direction>0?'up':d.direction<0?'down':'muted')+'">'+esc(d.text)+'</span>':'–';
 };
-const icon=d=>Object.hasOwn(data.icons,d.kind)?'<img alt="" class="ico" src="'+data.icons[d.kind]+'">':'';
+const icon=d=>d?.art && Object.hasOwn(data.icons,d.art)?'<img alt="" class="ico" src="'+data.icons[d.art]+'">':'';
+const differentArt=r=>Boolean(r.a?.art && r.b?.art && r.a.art!==r.b.art);
+function iconPair(r){
+ if(!r.a || !r.b || (r.a.art===r.b.art && !r.icon && !r.sprite))return '';
+ return '<div class="art-pair">'+['a','b'].map(s=>'<div><small>'+s.toUpperCase()+' · '+esc(data.labels[s==='a'?0:1])+'</small>'+
+  (icon(r[s])||'<span class="muted">No preview</span>')+'</div>').join('')+'</div>';
+}
 const stats=data.stats,fmt=n=>n.toLocaleString('en-US'),abbr=p=>p.split('/').pop();
 const issue=f=>!!(f.a?.error||f.b?.error);
 const objects=data.rows.sort((a,b)=>get(a).name.localeCompare(get(b).name,'en'));
 const sets=[objects,data.files];
 const names=['Schematics','Files'];
 const tabs=[
- [['Effect values',r=>r.changed.length],['Flag changed',r=>r.flagChange],['Icon / Sprite',r=>r.icon||r.sprite],
+ [['Effect values',r=>r.changed.length],['Flag changed',r=>r.flagChange],['Icon / Sprite',r=>r.icon||r.sprite||differentArt(r)],
   ['Missing quality',r=>r.missing],['Moved',r=>r.moved],['One side only',r=>!r.duplicate&&!r.uncertain&&(!r.a||!r.b)],
   ['Ambiguous UID or order',r=>r.duplicate||r.uncertain],['All entries',()=>true]],
  [['Differences',f=>f.state!==0||issue(f)],['Changed',f=>f.state===1],['B only',f=>f.state===3],
@@ -64,12 +70,14 @@ function objRow(r,i){
  const d=get(r),k=r.changed[0],[a,b]=vals(r,k);
  let x=show(a),y=show(b),z=delta(r,k),title=d.kind;
  if(mode===1){x=r.a.flag??'missing';y=r.b.flag??'missing';z='Flag';title='myIsDestroyableFlag'}
- else if(mode===2){
+ else if(mode===2 && !r.icon && !r.sprite){
+  x='A';y='B';z='Δ';title='Icon preview changed';
+ }else if(mode===2){
   const key=r.icon?'icon':'sprite';
   const desc=e=>e[key]==null?'missing':e[key]==='""'?'empty':'set';
   x=desc(r.a);y=desc(r.b);z='Δ';title=r.icon?'myIcon':'myIconSprite';
  }else if(mode===3){[x,y]=[r.a,r.b].map(e=>e?(e.quality??'missing'):'–');z=x===y?'same':'Δ';title='myQuality'}
- else if(!k){x=r.a?'✓':'–';y=r.b?'✓':'–';z=r.duplicate||r.uncertain?'ambiguous':!r.a?'B only':!r.b?'A only':r.moved?'Path':r.modified?'File':'same'}
+ else if(!k){x=r.a?'✓':'–';y=r.b?'✓':'–';z=r.duplicate||r.uncertain?'ambiguous':!r.a?'B only':!r.b?'A only':r.moved?'Path':r.modified?'File':differentArt(r)?'Icon':'same'}
  else title=(b||a).label+(r.changed.length>1?' · '+r.changed.length+' fields':'');
  return '<button data-id="'+i+'" class="item '+(i===current?'chosen':'')+'"><span class="flex">'+icon(d)+'<span><b>'+esc(d.name)+'</b><small>'+esc(title)+'</small></span></span><span class="num muted">'+esc(x)+'</span><span class="num">'+esc(y)+'</span><span class="num">'+z+'</span></button>';
 }
@@ -135,6 +143,7 @@ function effectChart(r){
 function objDetail(r){
  const d=get(r),first=r.changed[0],[a,b]=vals(r,first),v=b||a;
  let h='<div class="hero pad"><div class="line">'+icon(d)+'<div><div class="label">'+esc(d.kind)+' &nbsp; / &nbsp; PrototypeLayout</div><h2>'+esc(d.name)+'</h2></div></div>';
+ h+=iconPair(r);
  if(v){
   h+=effectChart(r)
  }else h+='<p>'+(!r.a||!r.b?'No unique match.':r.uncertain?'Match unresolved.':'No changes in the effect values checked.')+'</p>';
@@ -145,7 +154,8 @@ function objDetail(r){
  else if(r.uncertain)h+=note('Replacement value order or ID is ambiguous. .rejuice omits these differences.');
  else if(r.position)h+='<p>Replacement values are matched by entry ID. Order may affect the result.</p>';
  if(r.missing)h+=note('No explicit quality in '+[r.a&&r.a.quality==null?'A':'',r.b&&r.b.quality==null?'B':''].filter(Boolean).join(' and ')+'. Inheritance and loot filters have not been verified.');
- if(r.icon||r.sprite)h+=note([r.icon?'myIcon':'',r.sprite?'myIconSprite':''].filter(Boolean).join(' and ')+' changed. Visual impact has not been verified.');
+ if(r.icon||r.sprite)h+=note([r.icon?'myIcon':'',r.sprite?'myIconSprite':''].filter(Boolean).join(' and ')+' changed.');
+ else if(differentArt(r))h+=note('The icon previews differ even though the icon references match.');
  if(keys(r).length)h+='<h3>Effect values</h3><table><tr><th>Attribute</th><th>A</th><th>B</th><th>Delta</th></tr>'+keys(r).map(k=>{
   const [x,y]=vals(r,k),f=y||x;
   return '<tr><td>'+esc(f.label)+'<small>'+esc(f.key)+(f.key.endsWith('PvP')?' · PvP':' · Base')+'</small></td><td>'+esc(show(x))+'</td><td>'+esc(show(y))+'</td><td>'+delta(r,k)+'</td></tr>';
@@ -200,10 +210,13 @@ function turn(n){page+=n;current=matches[page*pageSize];render(true)}
 $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 $('save').onclick=()=>{
  const link=document.createElement('a');
- const findings=matches.map(i=>sets[tab][i]);
+ const findings=matches.map(i=>{
+  const row=sets[tab][i];
+  return !tab&&differentArt(row)?{...row,iconPreviewChanged:true}:row;
+ });
  const report={scope:names[tab],labels:data.labels,created:data.created,parser:data.parser,profile:data.profile,
   mode:tabs[tab][mode][0],search:$('query').value,type:$('type').value,channel:$('channel').value,findings};
- link.href=URL.createObjectURL(new Blob([JSON.stringify(report,(k,v)=>k==='lines'?undefined:v,2)],{type:'application/json'}));
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(report,(k,v)=>k==='lines'||k==='art'?undefined:v,2)],{type:'application/json'}));
  link.download='Rejuice-private-'+names[tab]+'-'+matches.length+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000);
 };
 setTab(objects.length?0:1);

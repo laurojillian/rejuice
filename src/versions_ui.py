@@ -46,7 +46,7 @@ class Versions:
         self.q=queue.Queue()
         self.root=w=tk.Toplevel(parent)
         branding.window_icon(w)
-        w.title('.rejuice 0.9.2   /   Versions & storage')
+        w.title('.rejuice 0.9.3   /   Versions & storage')
         w.configure(bg=BG)
         w.geometry(f'{min(w.winfo_screenwidth()-60,1120)}x{min(w.winfo_screenheight()-90,755)}')
         w.minsize(min(935,w.winfo_screenwidth()-60),min(600,w.winfo_screenheight()-90))

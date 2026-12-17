@@ -81,10 +81,21 @@ def markdown(meta,rows,files):
                 if k in f:
                     yield f"  - {k.upper()} · {f[k]['sha'] or 'no hash'} {literal(f[k]['error'])}"
 
-def write(folder,meta,rows,files):
-    icons={}
+def write(folder,meta,rows,files,roots=None,stop=None):
+    import definitions,engine,previews
+    bank=previews.IconBank(None,dict(zip('ab',roots or ())),128)
+    icons=bank.images
     for r in rows:
+        if stop is not None:engine.check(stop)
         displays(r)
+        for side in 'ab':
+            obj=r[side]
+            if not obj or not roots:continue
+            # Keep raw field strings for the evidence view. Resolve each side separately.
+            sprite=definitions.SPRITE.search(obj['sprite'] or '')
+            ref=dict(icon=(obj['icon'] or '').strip('"'),
+                     sprite=(int(sprite[1]),sprite[2]) if sprite and len(sprite[1])<=11 else None)
+            obj['art']=bank.add(side,ref)
     template=(HERE/'report.html').read_text(encoding='utf-8')
     js=(HERE/'report.js').read_text(encoding='utf-8')
     payload=json.dumps(dict(meta,icons=icons,rows=rows,files=files),ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c')

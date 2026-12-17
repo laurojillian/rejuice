@@ -5,8 +5,32 @@ import engine,library,performance,insights,lookup
 from PIL import Image
 import zoom
 
+
+def local_icons(home,dirs):
+    import previews
+    for i,root in enumerate(dirs):
+        item=root/engine.SUB
+        item.mkdir(parents=True)
+        (item/'prototype_layout_demo.mitem').write_text(
+            'PrototypeLayout demo <uid='+'C'*32+'>\n{\n'
+            'myUIName "text = \\"Demo\\""\nmyLayoutType Weapon\n'
+            f'myIconSprite "mySpriteId = {previews.sprite_id("demo")}, mySpritesheet = F\\"demo.spritesheet\\""\n}}',
+            'utf8')
+        (root/'demo.spritesheet.decompiled').write_text(
+            'myTexture = "demo.dds"\n{ myName = "demo", myX = 0, myY = 0, myW = 1, myH = 1 }','utf8')
+        images=root.parent/'images'
+        images.mkdir()
+        image=Image.new('RGB',(16,16),'black')
+        image.paste('red',(0,0,6+i,16))
+        image.save(images/'demo.png')
+    result=engine.run(dirs,['Alpha','Beta'],'Schematics',data=home/'Icon check')
+    html=(result['directory']/'Rejuice.html').read_text('utf8')
+    data=json.JSONDecoder().raw_decode(html.split('const data=',1)[1])[0]
+    return len(data['icons'])==2 and all(data['rows'][0][k]['art'] in data['icons'] for k in 'ab')
+
+
 def run(window):
-    report={'version':'0.9.2','ok':False,'checks':[]}
+    report={'version':'0.9.3','ok':False,'checks':[]}
     def passed(label,success):
         if not success:raise ValueError(label)
         report['checks'].append(label)
@@ -62,6 +86,7 @@ def run(window):
                 restored=library.restore(archive,home,stop,lambda *a:None)
                 passed('Backup and restore',len(engine.history(restored))==1)
             finally:app.close()
+            passed('Local schematic icons',local_icons(home,dirs))
         report['ok']=True
     except Exception:
         report['detail']=traceback.format_exc()

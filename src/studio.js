@@ -77,7 +77,12 @@ function list(){
   const check=el(r,'input');check.type='checkbox';check.checked=picked.has(e.key)
   check.setAttribute('aria-label','Select '+e.name)
   const button=el(r,'button');button.title=Object.values(e.paths).at(-1)
-  el(button,'b',shortName(e));el(button,'small',e.category+'  /  '+(changed(e)?e.kind:'Unchanged'))
+  if(e.icon && data.icons[e.icon]){
+   const thumb=el(button,'img','','entry-icon')
+   thumb.alt='';thumb.loading='lazy';thumb.src=data.icons[e.icon]
+  }
+  const text=el(button,'span')
+  el(text,'b',shortName(e));el(text,'small',e.category+'  /  '+(changed(e)?e.kind:'Unchanged'))
   check.onchange=()=>{
    if(check.checked)picked.set(e.key,e);else picked.delete(e.key)
    r.classList.toggle('active',check.checked);selection()

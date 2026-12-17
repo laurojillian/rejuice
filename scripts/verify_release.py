@@ -72,7 +72,7 @@ def verify():
             result = subprocess.run([folder / 'Rejuice.exe', '--self-test'], env=env, timeout=150)
             report = json.loads((state / 'Rejuice-Self-Test.json').read_text('utf8'))
             require(result.returncode == 0 and report['ok'] and report['version'] == VERSION
-                    and len(report['checks']) >= 8, str(report))
+                    and 'Local schematic icons' in report['checks'] and len(report['checks']) >= 9, str(report))
             require(not (state / 'Data').exists(), 'Smoke test created a real workspace')
             print(mode, len(actual), 'verified files,', len(report['checks']), 'offline checks passed')
 

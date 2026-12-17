@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.3 · Local Game Icons
+
+- Resolve schematic images from each export's own icon references and sprite coordinates. Embed unique PNGs in the offline Schematics and Item folder reports and show differing previews side by side.
+- Reuse images within one report, preserve color illustrations and turn red coverage masks into white icons with transparency.
+- Show thumbnails in Export Studio and include icons for unchanged schematics and the selected definition. Never substitute an older build's icon for a missing newer preview.
+- Existing databases and reports remain compatible. Start a new Schematics comparison or reopen Studio to refresh the images.
+
 ## 0.9.2 · Open Source Release
 
 - Published build instructions, the Windows installer source, the .NET reader and the desktop application under GPL-3.0-only.
