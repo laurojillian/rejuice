@@ -8,7 +8,7 @@ DEST=ROOT.parent/'Release'
 DEST.mkdir(exist_ok=True)
 OUT=WORK/'dist'/'Rejuice'
 DOTNET=Path(shutil.which('dotnet')).resolve().parent
-RELEASE='Rejuice-0.9.4'
+RELEASE='Rejuice-0.9.5'
 ARCHIVE=DEST/(RELEASE+'-Portable-Win64.zip')
 INSTALLER=DEST/(RELEASE+'-Setup-Win64.exe')
 os.chdir(ROOT)

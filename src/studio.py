@@ -6,7 +6,7 @@ from pathlib import Path
 import balance,branding,blueprints,engine,insights,keychanges,loot,patchintel,previews,vault
 
 FILE='Export-Studio.html'
-VERSION='0.9.4'
+VERSION='0.9.5'
 CHANNELS={
     'Targeted Loot':r'ltdrp.target|targetedloot','Open World':r'open.world','Dark Zone':r'dark.zone|\bdz\b',
     'Cache':r'cache','Season':r'season','Vendor':r'vendor','Project':r'project','Bounty':r'bounty|bnt_',

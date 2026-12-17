@@ -380,7 +380,7 @@ def graph(db,raw,side,stop,progress):
 
 def packet(db,raw,stop,progress=lambda text:None):
     meta=insights.metadata(raw)
-    result=dict(labels=meta['labels'],run=meta['id'],version='0.9.4')
+    result=dict(labels=meta['labels'],run=meta['id'],version='0.9.5')
     for s in 'ab':
         result[s]=graph(db,raw,s,stop,progress)
     return result

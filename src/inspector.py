@@ -83,7 +83,7 @@ class Inspector:
         branding.window_icon(w)
         w.configure(bg=BG)
         w.protocol('WM_DELETE_WINDOW',self.close)
-        w.title('.rejuice 0.9.4   /   Game Files   ·   '+' → '.join(self.meta['labels']))
+        w.title('.rejuice 0.9.5   /   Game Files   ·   '+' → '.join(self.meta['labels']))
         sw,sh=w.winfo_screenwidth(),w.winfo_screenheight()
         w.geometry(f'{min(1480,sw-66)}x{min(925,sh-95)}')
         w.minsize(min(1060,sw-66),min(645,sh-95))

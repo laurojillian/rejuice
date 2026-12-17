@@ -153,6 +153,7 @@ class Updates(unittest.TestCase):
             path.write_bytes(PAYLOAD)
             u.launch(self.row,path,SHA)
             start.assert_called_once()
+            self.assertEqual(start.call_args.kwargs['arguments'], '--from-install "' + str(u.engine.HOME) + '"')
 
     def test_version_matches_package(self):
         self.assertEqual(u.VERSION,json.loads((Path(__file__).parents[1]/'package.json').read_text())['version'])

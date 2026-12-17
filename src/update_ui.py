@@ -173,7 +173,7 @@ class UpdateManager:
             elif operation == 'verify':
                 self.status = 'GitHub CLI verified the signature, repository, tag and release workflow.'
                 if engine.INSTALLED and self.window and messagebox.askyesno(
-                        'Start Setup?', 'Open the verified installer now? Choose a new or empty folder. '
+                        'Start Setup?', 'Open the verified installer now? Close .rejuice before clicking Update. '
                         'Back up your workspace before updating.', parent=self.window, default='no'):
                     try:
                         api.launch(self.row, self.file, value)
@@ -282,7 +282,7 @@ class UpdateManager:
             self.bar.pack(fill='x', pady=6)
         if self.file:
             line(card, self.file.name, DIM)
-            line(card, 'Back up your workspace. '+('Run Setup in a new or empty folder.' if engine.INSTALLED else
+            line(card, 'Back up your workspace. '+('Close .rejuice and run Setup to update in place.' if engine.INSTALLED else
                  'Extract into a new folder. Use Workspace to reopen your previous Data folder.'), WARN)
         if self.row:
             actions = row()

@@ -7,20 +7,24 @@
 
 <h1 align="center">Game Files Inspector for The Division 2</h1>
 <p align="center">Compare two extracted builds, follow the evidence and share the changes.</p>
-<p align="center"><b>Windows x64 · 0.9.4 Community Beta · Offline analysis · GPL-3.0-only</b></p>
+<p align="center"><b>Windows x64 · 0.9.5 Community Beta · Offline analysis · GPL-3.0-only</b></p>
 <p align="center">
-  <a href="https://github.com/laurojillian/rejuice/releases/tag/v0.9.4">Download</a> ·
+  <a href="https://github.com/laurojillian/rejuice/releases/tag/v0.9.5">Download</a> ·
   <a href="BUILD.md">Verify or build</a> ·
   <a href="docs/README.md">User guide</a> ·
   <a href="PRIVACY.md">Privacy</a> ·
   <a href="ROADMAP.md">Roadmap</a>
 </p>
 
-## New in 0.9.4 · Update Manager
+## New in 0.9.5 · In-place updates
+
+Close .rejuice, run the **Setup** download and check the detected folder and version. Click **Update .rejuice** to keep using that folder. Existing workspaces and settings stay where they are. [How Setup finds your installation](docs/README.md#updating-an-installed-copy)
+
+## Update Manager
 
 Choose **Keep offline** or enable GitHub update notifications. Under **Updates**, check manually, pick a daily or weekly schedule and optionally download the matching Setup or Portable package. Installation is always manual. [Update guide](docs/README.md#update-manager)
 
-**Coming from 0.9.3?** Download 0.9.4 once from GitHub to get the new controls. Keep your existing workspace.
+**Coming from 0.9.3 or earlier?** Download Setup from GitHub. From 0.9.4 onward, you can also check for releases under **Updates**.
 
 ## Local game icons
 
@@ -68,7 +72,7 @@ The gear set definition stayed the same. Its linked four-piece talent, **Apex En
 3. **Choose Game Files → Estimate size → Start comparison.** Check folder coverage first. If you omitted audio on one side, those files can appear as additions or removals. Disable incremental mode for a fresh hash if files may have retained their size and timestamps.
 4. **Open a history entry.** Search for a file or inspect Analysis. Follow linked definitions and review the underlying evidence before sharing an interpretation.
 
-**Already using .rejuice?** Back up your workspace. Install into a new or empty folder. If your history appears empty, check **Workspace → Open existing Data folder** before rescanning. Keep portable Data folders separate from program updates. [Workspace guide](docs/README.md#keep-your-history-across-updates)
+**Already using .rejuice?** Back up your workspace. For an installed copy, use **Update .rejuice** in Setup. Extract Portable into a fresh folder. If your history appears empty, check **Workspace → Open existing Data folder** before rescanning. Keep portable Data folders separate from program updates. [Workspace guide](docs/README.md#keep-your-history-across-updates)
 
 ## What can I investigate?
 

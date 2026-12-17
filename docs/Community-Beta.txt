@@ -1,4 +1,4 @@
-.rejuice    /    0.9.4    COMMUNITY BETA
+.rejuice    /    0.9.5    COMMUNITY BETA
 Windows x64   |   Offline analysis   |   English
 
 Updates
@@ -6,12 +6,15 @@ Choose Keep offline or enable GitHub notifications. Use Updates for manual check
 daily or weekly checks and optional downloads to your Windows Downloads folder.
 Community Beta releases are included by default. Installation always requires your
 action. Back up your workspace before updating. See README.md for verification.
+Close .rejuice and start Setup. Check the detected folder and click Update .rejuice.
+If an older custom installation is missing, use Browse to select its existing
+program folder. Your databases, settings and workspace link remain in place.
 
 Start
 Extract the entire portable ZIP into a new writable local folder and open Rejuice.exe.
 Keep _rejuice beside the executable. The portable build includes the reader,
 .NET, Python, Tk, Pillow and drag-and-drop support. No account is needed.
-Setup suggests C:\Program Files\Rejuice. Type a path or use Browse to choose the exact
+For a first installation, Setup suggests C:\Program Files\Rejuice. Type a path or use Browse to choose the exact
 new or empty folder. Setup places Rejuice.exe directly there. Both shortcuts
 are selected by default. Windows may request administrator permission. The builds are unsigned.
 To remove the app, first back up your Data folder. Remove the app folder

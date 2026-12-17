@@ -142,7 +142,7 @@ def collect(db,raw,stop):
             finding=diff['summary'] if diff else '',evidence=evidence,evidenceCount=len(diff['changes']) if diff else 0,
             paths={s:r[s]['path'] for s in 'ab' if r[s]}))
     entries.sort(key=lambda e:(PRIORITY.index(e['priority']),not e['isKey'],e['name'].casefold()))
-    return dict(version='0.9.4',run=meta['id'],labels=meta['labels'],created=meta['created'],
+    return dict(version='0.9.5',run=meta['id'],labels=meta['labels'],created=meta['created'],
                 recurring=[list(v) for v in monitor.series(db)],counts=meta['stats']['counts'],reuse=meta['stats'].get('reuse',[]),entries=entries)
 
 

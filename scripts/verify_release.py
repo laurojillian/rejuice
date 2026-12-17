@@ -23,6 +23,46 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def verify_update(install, env, home, folder, files):
+    """Update an isolated installed copy with a linked workspace and private files."""
+    import sqlite3
+    from contextlib import closing
+
+    def stage(target, success):
+        result = subprocess.run([install, '--stage-installed', target], env=env, timeout=150)
+        require(result.returncode == (0 if success else 1), 'Unexpected update result')
+        require(not list(target.glob('.rejuice-update-*')), 'Update did not finish cleanup')
+
+    state = home / 'Local' / 'Rejuice'
+    linked = home / 'Custom data'
+    dbs = [state/'Data'/'echo.sqlite3', linked/'echo.sqlite3', linked/'Versions.sqlite3',
+           linked/'Watchlist.sqlite3', linked/'example'/'Index.sqlite3', folder/'Data'/'echo.sqlite3']
+    for db in dbs:
+        db.parent.mkdir(exist_ok=True, parents=True)
+        with closing(sqlite3.connect(db)) as conn, conn:
+            conn.execute('CREATE TABLE saved (name TEXT)')
+            conn.execute('INSERT INTO saved VALUES (?)', (db.name,))
+    settings = {state/'library.json':json.dumps({'library':str(linked)}),
+                state/'updates.json':'{"enabled":false}', folder/'custom.txt':'keep',
+                folder/'_rejuice'/'my-private-note.txt':'user file'}
+    for path, value in settings.items():
+        path.write_text(value, 'utf8')
+    preserved = {f:digest(f) for f in dbs+list(settings)+[folder/'installed.flag']}
+
+    # Force a sharing violation after the first replacement, then retry.
+    first, locked = folder/'Community-Beta.txt', folder/'README.md'
+    first.write_bytes(b'old release')
+    locked.write_bytes(b'previous guide')
+    with locked.open('rb'):
+        stage(folder, False)
+    require(first.read_bytes() == b'old release' and locked.read_bytes() == b'previous guide',
+            'Rollback did not restore old files')
+    stage(folder, True)
+    require(all(digest(folder/name)==sha for name,sha in files.items()), 'Incomplete in-place repair')
+    require(all(digest(f)==sha for f,sha in preserved.items()), 'Workspace or user file changed')
+    print('In-place repair, rollback, private files and',len(dbs),'SQLite databases verified')
+
+
 def verify():
     install = OUT / (PREFIX + '-Setup-Win64.exe')
     portable = OUT / (PREFIX + '-Portable-Win64.zip')
@@ -75,6 +115,12 @@ def verify():
                     and 'Local schematic icons' in report['checks'] and 'Offline update manager' in report['checks']
                     and len(report['checks']) >= 10, str(report))
             require(not (state / 'Data').exists(), 'Smoke test created a real workspace')
+            if installed:
+                verify_update(install, env, home, folder, files)
+            else:
+                refused = subprocess.run([install, '--stage-installed', folder], env=env, timeout=90)
+                require(refused.returncode == 1 and not (folder/'installed.flag').exists(),
+                        'Setup attempted to update a portable folder')
             print(mode, len(actual), 'verified files,', len(report['checks']), 'offline checks passed')
 
 

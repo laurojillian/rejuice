@@ -17,6 +17,7 @@ The state folder stores update preferences, the skipped tag and timing informati
 - Installed workspaces default to `%LOCALAPPDATA%\Rejuice\Data`. Portable workspaces default to `Data` beside the executable. Source runs use `src/Data`. A linked workspace takes precedence. The link lives in `library.json` in the corresponding state folder.
 - Preferences, search history saved by you, profiles, paths, comparison records, reports, indexes and recovery checkpoints live locally. Browsers can store local report preferences. Exports and backups may be outside the workspace.
 - The self-test creates synthetic inputs in a temporary directory. The diagnostic JSON may include paths if a check fails.
+- After a successful interactive install or update, Setup remembers only the program folder in HKCU\Software\Rejuice under InstallDir. Detection also checks local running copies, standard program folders and matching shortcuts. The updater never sends that location to GitHub.
 
 ## Before sharing
 

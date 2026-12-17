@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.5 · In-place updates
+
+- Detect installed copies from the app, the saved path, shortcuts and standard folders. Show both versions before confirmation.
+- Stage the verified package, replace changed program files in place and roll back replacements on errors. Preserve workspaces, database files and preferences.
+- Refresh matching shortcuts without adding another version number. Block downgrades and avoid updating a running copy or a portable folder.
+
 ## 0.9.4 · Update Manager
 
 - Choose offline mode or opt in to daily or weekly GitHub checks. Check on demand, view the release, skip a version or snooze for a day.

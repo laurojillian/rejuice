@@ -1,5 +1,9 @@
 # Roadmap
 
+## 0.9.5 · In-place updates
+
+Automatic installation discovery, version checks, staged updates, rollback tests and workspace preservation.
+
 ## 0.9.4 · Update Manager
 
 Optional notifications and downloads from GitHub. All 0.x packages remain Community Beta prereleases. Starting with v1.0.0, ordinary version tags publish regular releases.

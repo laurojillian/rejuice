@@ -30,7 +30,7 @@ def local_icons(home,dirs):
 
 
 def run(window):
-    report={'version':'0.9.4','ok':False,'checks':[]}
+    report={'version':'0.9.5','ok':False,'checks':[]}
     def passed(label,success):
         if not success:raise ValueError(label)
         report['checks'].append(label)
@@ -56,8 +56,8 @@ def run(window):
                 newer = dict(tag_name='v1.0.0', draft=False, prerelease=False)
                 beta = dict(tag_name='v1.0.1', draft=False, prerelease=True)
                 passed('Offline update manager', not first and not prefs['enabled'] and not prefs['download']
-                       and updates.latest([beta,newer],False,'0.9.4') == newer
-                       and updates.latest([beta,newer],True,'0.9.4') == beta
+                       and updates.latest([beta,newer],False,'0.9.5') == newer
+                       and updates.latest([beta,newer],True,'0.9.5') == beta
                        and updates.VERSION == report['version'])
                 passed('Desktop and drop targets',app.drop and app.drop_paths(dirs,0)=='copy')
                 app.labels[0].set('Alpha');app.labels[1].set('Beta')

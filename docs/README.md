@@ -1,14 +1,23 @@
-# .rejuice 0.9.4
+# .rejuice 0.9.5
 **Game Files Inspector for The Division 2 · Windows x64 · Community Beta**
 
 Compare two extracted builds, trace a changed value to its source and review its likely effect on players. The app runs offline. It needs no account, service or game client. It never writes to the selected source folders.
 
 ## Choose a Windows build
 
-- **Setup** — Run `Rejuice-0.9.4-Setup-Win64.exe`. The suggested program folder is `C:\Program Files\Rejuice`. Type a different local path or click **Browse** to select the exact folder. Use a new or empty folder. Windows may ask for administrator approval to install program files. For installation without elevation, choose a writable folder outside Program Files. Setup places `Rejuice.exe` directly inside it. The Start menu and desktop shortcuts are both selected by default. Clear either option if you prefer, then click **Install .rejuice**. Changing the program location leaves your existing workspace in place.
+- **Setup** — Run `Rejuice-0.9.5-Setup-Win64.exe`. For a first installation the suggested program folder is `C:\Program Files\Rejuice`. Type a different local path or click **Browse** to select the exact folder. Use a new or empty folder for a first installation. Windows may ask for administrator approval to install program files. For installation without elevation, choose a writable folder outside Program Files. Setup places `Rejuice.exe` directly inside it. The Start menu and desktop shortcuts are both selected by default. Clear either option if you prefer, then click **Install .rejuice**. Changing the program location leaves your existing workspace in place.
 - **Portable** — Extract the entire ZIP into a new writable local folder and open `Rejuice.exe`. Keep the `_rejuice` folder next to it. Copying the executable alone will not work.
 
 Both editions include the runtimes and reader. Neither includes game files, personal indexes or saved comparisons. The executables are unsigned. Compare the SHA-256 digest with the supplied checksum list before installing.
+
+## Updating an installed copy
+
+1. Finish any active work, back up your workspace and close .rejuice. Start Setup. Check the displayed version and program folder, especially if you have several installations.
+2. Setup checks the folder passed by the app, running copies, the last saved location, Start menu and desktop shortcuts, and common Program Files locations. The installer recognizes both Rejuice and .rejuice folders. If a custom installation predates saved locations and has no shortcut, click **Browse** and choose its existing program folder once.
+3. Click **Update .rejuice**. Approve Windows permission requests for protected folders. Existing shortcut choices are respected. **Repair .rejuice** restores the same version. Installing over a newer version is blocked.
+4. Setup verifies and stages the package, replaces changed program files and publishes the executable last. Files outside the package remain untouched. If a file is locked, close the app and retry. Setup attempts to restore replaced files on failure. If Windows interrupts the process, rerun the same installer. Keep any recovery folder mentioned in an error.
+
+A valid installed copy needs its original Rejuice.exe, installed.flag and bundled reader. Portable folders and unrelated nonempty folders are excluded. Your installed workspace, linked workspace selection, settings and databases remain in place.
 
 ## Update Manager
 
@@ -16,9 +25,9 @@ Both editions include the runtimes and reader. Neither includes game files, pers
 2. Set daily or weekly checks while the app is running. **Include Community Beta releases** defaults on in 0.x. Turn it off to wait for regular releases starting with 1.0. Both channels receive regular releases. **Skip this version** suppresses automatic notifications for one tag. Manual checks still show it. **Remind me later** postpones the next automatic check for a day.
 3. **Download Setup** or **Download Portable** saves the matching package to Windows Downloads. Automatic downloading is a separate opt-in for scheduled checks. Manual checks always wait for your download click. Downloads require a local folder that supports the Windows Internet security marker. Use **View on GitHub** if unavailable.
 4. The app checks the GitHub asset size and SHA-256, then checks the saved file. It also matches the public GitHub attestation record to the file, repository, tag and release workflow. This metadata check relies on GitHub over HTTPS. For independent cryptographic verification use **Verify signature** with an authenticated GitHub CLI installed under Program Files, or [verify from the command line](../BUILD.md#verify-a-download).
-5. Back up your workspace. **Open Downloads** lets you start Setup yourself or extract Portable into a fresh folder. After a successful CLI signature check the installed edition can also start Setup with your confirmation. Installation never starts automatically. If the standard folder already contains Rejuice.exe, Setup suggests a versioned folder. Keep the previous folder until you confirm your history is present.
+5. Back up your workspace. **Open Downloads** lets you start Setup yourself or extract Portable into a fresh folder. After a successful CLI signature check the installed edition can also start Setup with your confirmation. Installation never starts automatically. Close .rejuice before clicking **Update .rejuice**. See [Updating an installed copy](#updating-an-installed-copy).
 
-Opening Updates makes no request by itself. Offline analysis continues if GitHub is unreachable. The previous version 0.9.3 needs a manual download to upgrade. See [privacy](../PRIVACY.md) for request details.
+Opening Updates makes no request by itself. Offline analysis continues if GitHub is unreachable. Versions before 0.9.4 need a manual download to upgrade. See [privacy](../PRIVACY.md) for request details.
 
 ## Keep your history across updates
 

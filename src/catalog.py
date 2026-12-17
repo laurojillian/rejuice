@@ -6,7 +6,7 @@ from datetime import datetime
 from engine import check,Cancelled,APP,DATA,STATES
 from contextlib import closing
 
-VERSION="0.9.4"
+VERSION="0.9.5"
 PROFILE="Game Files"
 HEADER=struct.Struct('<iiqqc32s')
 READER=APP/'bin'/'RejuiceReader.dll'

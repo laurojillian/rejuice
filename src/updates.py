@@ -14,7 +14,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, Request
 import engine
 from page_export import downloads
 
-VERSION = '0.9.4'
+VERSION = '0.9.5'
 REPO = 'laurojillian/rejuice'
 WEB = 'https://github.com/' + REPO
 API = 'https://api.github.com/repos/' + REPO
@@ -313,6 +313,7 @@ def launch(row, path, verified):
     try:
         if not matches(path, size, expected):
             raise UpdateError('Installer changed after verification.')
-        os.startfile(str(path), cwd=os.environ['SystemRoot'])
+        os.startfile(str(path), arguments='--from-install "' + str(engine.HOME) + '"',
+                     cwd=os.environ['SystemRoot'])
     finally:
         kernel.CloseHandle(ct.c_void_p(lock))

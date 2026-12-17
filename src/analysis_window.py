@@ -67,7 +67,7 @@ class Analysis:
         self.rendering=False
         self.root=w=tk.Toplevel(parent)
         branding.window_icon(w)
-        w.title('.rejuice 0.9.4   /   Analysis')
+        w.title('.rejuice 0.9.5   /   Analysis')
         w.configure(bg=BG)
         sw,sh=w.winfo_screenwidth(),w.winfo_screenheight()
         w.geometry(f'{min(1480,sw-66)}x{min(920,sh-85)}')
@@ -142,7 +142,7 @@ class Analysis:
         self.meta=insights.metadata(self.raw)
         self.sources=[Path(json.loads(self.raw.execute('select val from meta where key=?',(s,)).fetchone()[0])[0]) for s in 'ab']
         self.summary=json.loads(self.db.execute('select summary from about').fetchone()[0])
-        self.root.title('.rejuice 0.9.4   /   Analysis   ·   '+' → '.join(self.meta['labels']))
+        self.root.title('.rejuice 0.9.5   /   Analysis   ·   '+' → '.join(self.meta['labels']))
         top=panel(self.body,BG)
         top.pack(fill='x',pady=(0,12))
         branding.logo(top)
