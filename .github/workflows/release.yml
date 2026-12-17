@@ -35,7 +35,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          case "$GITHUB_REF_NAME" in
+            v0.*) channel=--prerelease ;;
+            *)    channel=--latest ;;
+          esac
           gh release create "$GITHUB_REF_NAME" Release/*.exe Release/*.zip Release/SHA256.txt \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
-            --title ".rejuice $GITHUB_REF_NAME · Local Game Icons" \
-            --notes "Windows x64 community beta. Schematics and Export Studio now load icons from your local exports. Keep the images folder beside raw_files and regenerate existing reports to refresh icons. Choose **Setup** or extract the entire **Portable** ZIP. Back up your workspace before updating. Bring your own extracted folders. No game files or saved comparisons are included. Both builds are unsigned. [Verify your download](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/BUILD.md) · [Changes](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md) · [Privacy](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/PRIVACY.md)"
+            --repo "$GITHUB_REPOSITORY" --verify-tag "$channel" \
+            --title ".rejuice $GITHUB_REF_NAME · Update Manager" \
+            --notes "Optional update notifications and downloads for Setup and Portable. Choose Keep offline or enable GitHub checks. Installation always requires your action. Upgrade from 0.9.3 manually. Choose **Setup** or extract the entire **Portable** ZIP. Back up your workspace before updating. Bring your own extracted folders. No game files or saved comparisons are included. Both builds are unsigned. [Verify your download](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/BUILD.md) · [Changes](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/CHANGELOG.md) · [Privacy](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/PRIVACY.md)"

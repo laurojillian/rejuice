@@ -1,5 +1,11 @@
-.rejuice    /    0.9.3    COMMUNITY BETA
-Windows x64   |   Offline   |   English
+.rejuice    /    0.9.4    COMMUNITY BETA
+Windows x64   |   Offline analysis   |   English
+
+Updates
+Choose Keep offline or enable GitHub notifications. Use Updates for manual checks,
+daily or weekly checks and optional downloads to your Windows Downloads folder.
+Community Beta releases are included by default. Installation always requires your
+action. Back up your workspace before updating. See README.md for verification.
 
 Start
 Extract the entire portable ZIP into a new writable local folder and open Rejuice.exe.

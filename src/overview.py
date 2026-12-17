@@ -14,7 +14,7 @@ def write_summary(folder,m):
     cells=lambda row: '<tr>'+''.join('<td>'+html.escape(num(v) if type(v)==int else v)+'</td>' for v in row)+'</tr>'
     hits=st.get('reuse',[])
     reuse=f"{sum(x['files'] for x in hits):,} files reused by path, size and modification time · {sum(x['bytes'] for x in hits)/1e9:.2f} GB reused" if hits else ''
-    summary=['# .rejuice 0.9.3 · Export comparison','',literal(title),'',m['created'],'',reuse,'' ,
+    summary=['# .rejuice 0.9.4 · Export comparison','',literal(title),'',m['created'],'',reuse,'' ,
              'Only the selected folders were compared. A path on one side alone cannot verify an in-game release or removal.','',
              '| File status | Paths |','| --- | ---: |',*[f'| {k} | {num(n)} |' for k,n in zip(m['states'],st['counts'])],
              '','| Coverage | A | B |','| --- | ---: | ---: |']
@@ -36,7 +36,7 @@ h2{font-size:19px;margin:0 0 15px}.note{border-left:3px solid #ffab65;padding-le
 input{width:100%;font:inherit;padding:10px;color:#eef8ff;border:1px solid #314459;border-radius:5px;background:#0b1118}
 .scroll{height:365px;overflow:auto;scrollbar-color:#415166 #111c26}footer{margin-top:16px;color:#a6bacf;font-size:13px}
 @media(max-width:800px){.grid{grid-template-columns:100%}td{font-size:12px}section,article{padding:12px}}
-</style><main><header><!--REJUICE-MARK-->.rejuice　 /　 GAME FILES　 0.9.3</header>"""
+</style><main><header><!--REJUICE-MARK-->.rejuice　 /　 GAME FILES　 0.9.4</header>"""
     code+=f"""<h1>{html.escape(title)}</h1><p>{num(sum(st['counts']))} unique paths · {sum(m['bytes'])/1e9:.2f} GB checked · {num(st['docs'])} unique text documents</p><p>{reuse}</p>
 <div class="cards">{badges}</div>
 <div class="grid"><section><h2>Export coverage</h2><table><tr><th>Content type</th><th>A · Before</th><th>B · After</th></tr>

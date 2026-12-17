@@ -11,6 +11,7 @@ function Invoke-CheckedProgram {
 Invoke-CheckedProgram dotnet @('build','src/Reader/RejuiceReader.csproj','-c','Release','-o','src/bin','--nologo')
 Invoke-CheckedProgram python @('-m','unittest','discover','-s','tests','-v')
 Invoke-CheckedProgram python @('tests/test_beta_ui.py')
+Invoke-CheckedProgram python @('tests/test_update_ui.py')
 Invoke-CheckedProgram node @('tests/test_patch_notes.cjs')
 Invoke-CheckedProgram node @('tests/test_timeline.cjs')
 Invoke-CheckedProgram node @('tests/test_studio.cjs')

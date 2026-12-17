@@ -1,6 +1,14 @@
 # Privacy and data flow
 
-.rejuice runs on Windows without a login or a network service. The application does not send telemetry, upload comparisons or check for updates. Build tools download dependencies during setup. Opening a public citation or following a link in your browser may contact an external site.
+.rejuice runs on Windows without a login or a network service. The application does not send telemetry or upload comparisons. GitHub update checks are optional. Build tools download dependencies during setup. Opening a public citation or following a link in your browser may contact an external site.
+
+## Optional update requests
+
+Choose **Keep offline** to disable automatic checks. An explicit manual check or enabled schedule requests public release information from api.github.com. Downloads use the public GitHub attestations API, github.com and GitHub release storage. GitHub can see normal request data including your IP address, the updater user agent and requested assets. The app sends no local paths, index content, comparison data or device ID. Release selection happens locally.
+
+The optional **Verify signature** action runs the installed GitHub CLI only after confirmation. The CLI uses its own credentials and verification services. Opening a release page uses your browser. The updater does not run as a background service.
+
+The state folder stores update preferences, the skipped tag and timing information in updates.json. Packages go to the local Windows Downloads folder. Delete them there when no longer needed.
 
 ## What stays on disk
 

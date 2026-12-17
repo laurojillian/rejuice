@@ -12,10 +12,10 @@ using System.ComponentModel;
 using System.Drawing;
 [assembly: AssemblyTitle(".rejuice Setup")]
 [assembly: AssemblyProduct(".rejuice")]
-[assembly: AssemblyVersion("0.9.3.0")]
-[assembly: AssemblyFileVersion("0.9.3.0")]
+[assembly: AssemblyVersion("0.9.4.0")]
+[assembly: AssemblyFileVersion("0.9.4.0")]
 class RejuiceSetup {
-    const string Name=".rejuice 0.9.3";
+    const string Name=".rejuice 0.9.4";
     static void Extract(string target,bool installed) {
         target=Destination(target);
         bool empty=Directory.Exists(target);
@@ -120,7 +120,7 @@ class RejuiceSetup {
         WriteShortcut(dir,folder);
     }
     static void WriteShortcut(string dir,string folder){
-        string path=Path.Combine(folder,"Rejuice 0.9.3.lnk");
+        string path=Path.Combine(folder,"Rejuice 0.9.4.lnk");
         string target=Path.Combine(dir,"Rejuice.exe");
         dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
         dynamic link=shell.CreateShortcut(path);
@@ -157,10 +157,10 @@ class RejuiceSetup {
             using(var src=Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png"))
             using(var img=Image.FromStream(src)){
                 var brand=new PictureBox{Left=22,Top=16,Width=194,Height=50,SizeMode=PictureBoxSizeMode.Zoom,Image=img};
-                var badge=new Label{Text="OFFLINE    /    WINDOWS x64    /    0.9.3",ForeColor=mint,Left=240,Top=30,Width=338,Height=26,TextAlign=ContentAlignment.MiddleRight,Font=new Font("Segoe UI",9,FontStyle.Bold)};
+                var badge=new Label{Text="OFFLINE    /    WINDOWS x64    /    0.9.4",ForeColor=mint,Left=240,Top=30,Width=338,Height=26,TextAlign=ContentAlignment.MiddleRight,Font=new Font("Segoe UI",9,FontStyle.Bold)};
                 var title=new Label{Text="Choose where to install .rejuice",Left=24,Top=86,Width=550,Height=32,Font=new Font("Segoe UI",15,FontStyle.Bold)};
                 var info=new Label{Text="Program folder   /   Choose a new or empty folder on a local drive.",Left=24,Top=122,Width=562,Height=30,ForeColor=fg};
-                var dest=new TextBox{Left=26,Top=159,Width=440,Text=Location,AccessibleName="Program folder",BackColor=field,ForeColor=Color.White,BorderStyle=BorderStyle.FixedSingle};
+                var dest=new TextBox{Left=26,Top=159,Width=440,Text=File.Exists(Path.Combine(Location,"Rejuice.exe")) ? Location+" 0.9.4" : Location,AccessibleName="Program folder",BackColor=field,ForeColor=Color.White,BorderStyle=BorderStyle.FixedSingle};
                 var browse=new Button{Text="Browse",Left=477,Top=155,Width=101,Height=32,BackColor=field,ForeColor=Color.White,FlatStyle=FlatStyle.Flat};
                 browse.FlatAppearance.BorderSize=0;
                 browse.Click+=delegate {

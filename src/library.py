@@ -159,7 +159,7 @@ def restore(archive,parent,stop,progress):
     return folder
 
 def diagnostics(data):
-    return dict(version='0.9.3',windows=platform.release(),architecture=platform.machine(),
+    return dict(version='0.9.4',windows=platform.release(),architecture=platform.machine(),
                 sqlite=sqlite3.sqlite_version,python=platform.python_version(),cores=os.cpu_count(),
                 bundled=bool(getattr(sys,'frozen',False)),reader=performance.READER.is_file(),
                 comparisons=len(engine.history(data)),checkpoints=sum(1 for _ in performance.jobs(data)))

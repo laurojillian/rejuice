@@ -2,13 +2,13 @@
 
 ## Verify a download
 
-Download one Windows file and SHA256.txt from the [same GitHub release](https://github.com/laurojillian/rejuice/releases/tag/v0.9.3). Run the following in that folder with PowerShell. Change the filename for the portable edition.
+Download one Windows file and SHA256.txt from the [same GitHub release](https://github.com/laurojillian/rejuice/releases/tag/v0.9.4). Run the following in that folder with PowerShell. Change the filename for the portable edition.
 
 ```powershell
-$file = 'Rejuice-0.9.3-Setup-Win64.exe'
+$file = 'Rejuice-0.9.4-Setup-Win64.exe'
 $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
 if ((Get-Content -LiteralPath SHA256.txt) -cnotcontains "$hash  $file") { throw 'Checksum mismatch' }
-gh attestation verify $file --repo laurojillian/rejuice --source-ref refs/tags/v0.9.3
+gh attestation verify $file --repo laurojillian/rejuice --source-ref refs/tags/v0.9.4
 ```
 
 The first check detects a damaged or mismatched download. The second requires [GitHub CLI](https://cli.github.com/) with GitHub access. It checks the [GitHub build attestation](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) for this repository and tag. Stop if either check fails. Files you build locally have different timestamps and may have different hashes. They have no GitHub attestation. The Windows executables are unsigned.
@@ -20,7 +20,7 @@ For an offline functional check run `Rejuice.exe --self-test` and inspect Rejuic
 Use a Windows x64 desktop with PowerShell, Git, Python 3.14.6 x64 including Tcl/Tk, .NET SDK 10.0.404 x64 (runtime 10.0.15), .NET Framework 4.x with Framework64 v4.0.30319 csc.exe, Node.js 24.16.0 and Google Chrome. The Node and browser requirements apply only to testing. No game installation, account, live data or local server is needed. Initial tool and dependency downloads need network access.
 
 ```powershell
-git clone --branch v0.9.3 https://github.com/laurojillian/rejuice.git
+git clone --branch v0.9.4 https://github.com/laurojillian/rejuice.git
 Set-Location rejuice
 python -m venv .venv
 $env:Path = "$PWD\.venv\Scripts;" + $env:Path
@@ -42,6 +42,6 @@ Outputs in `Release/` include the portable ZIP, setup EXE and SHA256.txt. The in
 
 ## Release automation
 
-Pull requests and main pushes run Windows tests. The manual Windows packages workflow builds and verifies a temporary artifact. A version tag such as v0.9.3 runs the reusable build with a version check. Only the release job receives the permissions to attest the downloaded artifact and publish a GitHub prerelease. It verifies the checksums again before publishing.
+Pull requests and main pushes run Windows tests. The manual Windows packages workflow builds and verifies a temporary artifact. A version tag such as v0.9.4 runs the reusable build with a version check. Only the release job receives the permissions to attest the downloaded artifact and publish a GitHub release. Tags in the v0.x.y series use --prerelease. Numeric tags starting at v1.0.0 use --latest. Publish regular versions in ascending order. It verifies the checksums again before publishing.
 
 Use a new version and tag for each public build. Keep the release and its corresponding source together. Do not upload a developer's working folder or reuse tagged release filenames for a different build.

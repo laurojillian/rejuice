@@ -7,16 +7,22 @@
 
 <h1 align="center">Game Files Inspector for The Division 2</h1>
 <p align="center">Compare two extracted builds, follow the evidence and share the changes.</p>
-<p align="center"><b>Windows x64 · 0.9.3 Community Beta · Offline · GPL-3.0-only</b></p>
+<p align="center"><b>Windows x64 · 0.9.4 Community Beta · Offline analysis · GPL-3.0-only</b></p>
 <p align="center">
-  <a href="https://github.com/laurojillian/rejuice/releases/tag/v0.9.3">Download</a> ·
+  <a href="https://github.com/laurojillian/rejuice/releases/tag/v0.9.4">Download</a> ·
   <a href="BUILD.md">Verify or build</a> ·
   <a href="docs/README.md">User guide</a> ·
   <a href="PRIVACY.md">Privacy</a> ·
   <a href="ROADMAP.md">Roadmap</a>
 </p>
 
-## New in 0.9.3 · Local game icons
+## New in 0.9.4 · Update Manager
+
+Choose **Keep offline** or enable GitHub update notifications. Under **Updates**, check manually, pick a daily or weekly schedule and optionally download the matching Setup or Portable package. Installation is always manual. [Update guide](docs/README.md#update-manager)
+
+**Coming from 0.9.3?** Download 0.9.4 once from GitHub to get the new controls. Keep your existing workspace.
+
+## Local game icons
 
 The **Schematics** and **Item folder** reports now show the icon referenced by each layout. A changed image can be compared side by side. Export Studio also includes unchanged schematics under **All definitions**. Keep the matching `images` directory beside each `raw_files` directory. [How icon lookup works](docs/README.md#local-game-icons)
 

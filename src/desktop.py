@@ -10,6 +10,8 @@ import tkinter as tk
 import branding
 from tkinter import ttk, messagebox
 import engine,library,performance,dashboard
+from update_ui import UpdateManager
+from updates import VERSION
 
 BG='#0b1118'
 PANEL='#141f2b'
@@ -68,8 +70,9 @@ class Window(dashboard.Dashboard):
         head=panel(outer,BG)
         head.pack(fill='x',pady=(0,10))
         branding.lockup(head)
-        heading(head,' /   Community Beta',11,DIM).pack(side='left')
-        heading(head,'●   OFFLINE   /   0.9.3',9,MINT,True).pack(side='left',padx=20)
+        heading(head,' /   '+('Community Beta' if VERSION.startswith('0.') else 'Release'),11,DIM).pack(side='left')
+        heading(head,'●   LOCAL   /   '+VERSION,9,MINT,True).pack(side='left',padx=14)
+        self.updates=UpdateManager(root,head,self.opener,engine.STATE if opener is None else data.parent)
         self.ridge=branding.Ridge(outer)
         self.ridge.pack(fill='x',pady=(0,9))
         card=panel(outer,padx=16,pady=9)
@@ -425,6 +428,7 @@ class Window(dashboard.Dashboard):
             self.status.set('Cancellation requested …')
 
     def close(self):
+        self.updates.shutdown()
         for inspector in self.inspectors:
             if not inspector.closed:inspector.close()
         if self.active:
@@ -457,6 +461,7 @@ def main():
             workspace=library.activate(path)
             root.deiconify()
         ui=Window(root,data=workspace)
+        ui.updates.start()
         if '--versions' in sys.argv:root.after(100,ui.open_versions)
         elif '--search' in sys.argv or '--analysis' in sys.argv:
             rid=next((k for k,v in ui.records.items() if v['profile']==engine.PROFILES[2]),None)

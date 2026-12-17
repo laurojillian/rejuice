@@ -8,4 +8,6 @@ Include the app version, Windows version, edition, expected behavior, observed r
 
 Treat third-party workspaces, HTML reports, extracted content, ZIP files and builds as untrusted. Only restore trusted backups. Use a standard Windows account. The installer requests elevation for protected program folders. The application does not require elevation to run.
 
+The updater compares the package with GitHub’s asset digest and public provenance record. For independent signature verification use the optional GitHub CLI check. The app requires explicit confirmation after CLI verification before opening Setup.
+
 Verify the release provenance and hashes as described in BUILD.md. File hashes alone cannot establish who built the file. The executables do not have a Windows Authenticode signature.

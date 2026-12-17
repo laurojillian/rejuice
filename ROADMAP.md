@@ -1,5 +1,9 @@
 # Roadmap
 
+## 0.9.4 · Update Manager
+
+Optional notifications and downloads from GitHub. All 0.x packages remain Community Beta prereleases. Starting with v1.0.0, ordinary version tags publish regular releases.
+
 ## 0.9.3 · Local Game Icons
 
 Per-export sprite lookup, self-contained schematic reports, before and after image previews, and thumbnails in Research & Export Studio.

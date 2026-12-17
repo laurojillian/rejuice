@@ -1,6 +1,6 @@
 # Distribution notices
 
-Copyright 2026 .rejuice contributors. The original source, build scripts, tests, documentation and artwork in this project are distributed under GNU GPL version 3 only. See LICENSE at the source root or Licenses/GPL-3.0.txt in the Windows package. There is no warranty. Source for this release is at https://github.com/laurojillian/rejuice/tree/v0.9.3.
+Copyright 2026 .rejuice contributors. The original source, build scripts, tests, documentation and artwork in this project are distributed under GNU GPL version 3 only. See LICENSE at the source root or Licenses/GPL-3.0.txt in the Windows package. There is no warranty. Source for this release is at https://github.com/laurojillian/rejuice/tree/v0.9.4.
 
 ## Runtime components
 

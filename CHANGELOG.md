@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.4 · Update Manager
+
+- Choose offline mode or opt in to daily or weekly GitHub checks. Check on demand, view the release, skip a version or snooze for a day.
+- Select regular releases only or include Community Betas. Both channels receive regular releases starting with 1.0.
+- Optionally download the matching Windows package. Validate its size, GitHub SHA-256 digest and public build record, with additional signature verification available via GitHub CLI.
+- Preserve existing files and require explicit action to install. Setup suggests a versioned folder when the default already contains Rejuice.exe.
+
 ## 0.9.3 · Local Game Icons
 
 - Resolve schematic images from each export's own icon references and sprite coordinates. Embed unique PNGs in the offline Schematics and Item folder reports and show differing previews side by side.
