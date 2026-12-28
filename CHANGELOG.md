@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.6 · Portable snapshots
+
+- Export one side of a saved Game Files comparison as a standalone .rjuice file in Community, Standard, Research or Full Text edition.
+- Import trusted builds in a fresh workspace, browse offline, compare values and hashes, inspect dependencies, follow structured rewards and search indexed text.
+- Validate bounded blocks, counts and checksums. Stage imports in isolated caches, preserve existing data and remove individual imports on demand.
+
 ## 0.9.5 · In-place updates
 
 - Detect installed copies from the app, the saved path, shortcuts and standard folders. Show both versions before confirmation.

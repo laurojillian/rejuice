@@ -1,5 +1,12 @@
-.rejuice    /    0.9.5    COMMUNITY BETA
+.rejuice    /    0.9.6    COMMUNITY BETA
 Windows x64   |   Offline analysis   |   English
+
+Portable snapshots
+Open Snapshots to import a trusted .rjuice file or compare two saved builds.
+Export build saves one side of a Game Files comparison. Choose Community,
+Standard, Research or Full Text. Review paths, labels and content before sharing.
+Keep your .rjuice files separately. Workspace backups exclude imported caches.
+See README.md for the differences between editions.
 
 Updates
 Choose Keep offline or enable GitHub notifications. Use Updates for manual checks,

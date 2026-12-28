@@ -78,7 +78,7 @@ def verify():
             parts = name.lower().split('/')
             require(name not in files and not set(parts) & {'', '..', 'data', 'private', 'raw_files', 'installed.flag'},
                     'Unexpected file ' + name)
-            require(not name.lower().endswith(('.db', '.sqlite3', '.pem', '.env', '.sdf', '.pdb', '.py', '.lnk')), name)
+            require(not name.lower().endswith(('.rjuice', '.db', '.sqlite3', '.pem', '.env', '.sdf', '.pdb', '.py', '.lnk')), name)
             content = package.read(name)
             if name.startswith(('_rejuice/bin/', 'Rejuice.exe')) or name.endswith(('.md', '.html', '.js')):
                 for encoding in ('utf8', 'utf-16le'):
@@ -113,7 +113,7 @@ def verify():
             report = json.loads((state / 'Rejuice-Self-Test.json').read_text('utf8'))
             require(result.returncode == 0 and report['ok'] and report['version'] == VERSION
                     and 'Local schematic icons' in report['checks'] and 'Offline update manager' in report['checks']
-                    and len(report['checks']) >= 10, str(report))
+                    and 'Portable snapshots' in report['checks'] and len(report['checks']) >= 11, str(report))
             require(not (state / 'Data').exists(), 'Smoke test created a real workspace')
             if installed:
                 verify_update(install, env, home, folder, files)

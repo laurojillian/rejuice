@@ -14,7 +14,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, Request
 import engine
 from page_export import downloads
 
-VERSION = '0.9.5'
+VERSION = '0.9.6'
 REPO = 'laurojillian/rejuice'
 WEB = 'https://github.com/' + REPO
 API = 'https://api.github.com/repos/' + REPO

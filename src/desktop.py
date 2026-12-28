@@ -150,6 +150,9 @@ class Window(dashboard.Dashboard):
         self.versions_button=button(line,'Versions & storage',self.open_versions,True)
         self.versions_button.pack(side='right',padx=5)
         self.controls.append(self.versions_button)
+        self.snapshots_button=button(line,'Snapshots',self.open_snapshots,True)
+        self.snapshots_button.pack(side='right',padx=3)
+        self.controls.append(self.snapshots_button)
         self.history_tools(outer)
         area=panel(outer)
         area.pack(fill='both',expand=True)
@@ -269,6 +272,16 @@ class Window(dashboard.Dashboard):
             for v,value in zip(vars,json.loads(record[key])):v.set(value)
         self.profile.set(record['profile'])
         self.tail()
+
+    def open_snapshots(self):
+        if self.active:return
+        if hasattr(self,'snapshots') and not self.snapshots.closed:
+            self.snapshots.root.deiconify()
+            self.snapshots.root.lift()
+            return
+        from snapshot_ui import Snapshots
+        self.snapshots=Snapshots(self)
+        self.inspectors=[i for i in self.inspectors if not i.closed]+[self.snapshots]
 
     def open_versions(self):
         if self.active:return

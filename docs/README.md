@@ -1,11 +1,36 @@
-# .rejuice 0.9.5
+# .rejuice 0.9.6
 **Game Files Inspector for The Division 2 · Windows x64 · Community Beta**
 
 Compare two extracted builds, trace a changed value to its source and review its likely effect on players. The app runs offline. It needs no account, service or game client. It never writes to the selected source folders.
 
+## Portable snapshots
+
+Open **Snapshots** beside the History controls, even in an empty workspace. A snapshot holds one build. The library works offline with no local game installation or extracted files.
+
+| Edition | What you can inspect |
+| --- | --- |
+| Community | Analyzed definitions, selected numeric fields, IDs, dependency links, resolved loot and blueprints |
+| Standard | Everything in Community plus every indexed relative path, byte size, file type and available SHA-256 |
+| Research | Everything in Standard plus timestamps, technical fields, icon and sprite references and indexed text for analyzed definitions |
+| Full Text | Everything in Research plus the remaining indexed text, including large documents stored in sections |
+
+**Create a file.** Choose **Export build** and select a saved Game Files comparison. Restore archived indexes under **Versions & storage** first. The first export can build the analysis cache. Choose A or B, edit the shared label, pick the edition and click **Save .rjuice**. Use a new filename. Repeat for the other side if needed. The snapshot reflects the saved scan, including any gaps or reused hashes. It never needs a fresh scan of the original folders.
+
+**Open or compare.** Click **Import .rjuice** and review the build label, edition and size. Import only trusted files. Select A alone to browse or select B to compare. Click **Search** to list results. Select a row for **Overview**, **Links**, **Loot & rewards** or **Source** where available. Use **Swap** to reverse the comparison. The A and B selectors show the first seven characters of each package checksum to distinguish builds.
+
+- **Definitions** searches names, categories, IDs and paths. Numeric changes use selected single-root gameplay definitions and skip ambiguous fields. PP means percentage points. Values describe configuration. Confirm live behavior separately.
+- **Files** compares paths by file content hash. A missing hash appears as Unknown for matching paths. A move can appear as A only and B only. Compare similar extraction coverage to avoid mistaking skipped folders for changes.
+- **Loot & rewards** compares the structured reward data for each path, including resolved links. This can change when a referenced file changes. Search for a set name, blueprint, shared list or reward field. Check the original file status under Definitions.
+- **Indexed text** searches for a literal phrase inside individual indexed sections. It can take longer on large packages. Source shows a first match and the section number. Type a section number starting at 1 and click **Go** to inspect another block. Use the arrows in the detail pane to page within longer results.
+- Mixed editions use shared search capabilities. For example, Community plus Research supports definitions and rewards. Research plus Full Text searches the text of analyzed definitions. A standalone snapshot has its own browser. It does not activate the original scan, timeline, interactive Analysis or Export Studio.
+
+**Storage and sharing.** Keep the original .rjuice files separately. The app builds disposable local SQLite caches under Data/PortableSnapshots. Allow several times the package size and extra temporary space. **Remove A** deletes only the selected cache after confirmation. Identical packages reuse the same cache. Workspace backups exclude these caches.
+
+The binary format has a versioned header, bounded compressed blocks, record counts and a SHA-256 checksum. The checksum detects damage. It cannot establish authorship. Packages contain no original media, workspace configuration, absolute scan roots, personal notes or comparison history. Your label, relative paths and fields can identify private content. Research and Full Text carry game text and may include sensitive strings from indexed sources. Packages are unencrypted. Review content and permissions before sharing.
+
 ## Choose a Windows build
 
-- **Setup** — Run `Rejuice-0.9.5-Setup-Win64.exe`. For a first installation the suggested program folder is `C:\Program Files\Rejuice`. Type a different local path or click **Browse** to select the exact folder. Use a new or empty folder for a first installation. Windows may ask for administrator approval to install program files. For installation without elevation, choose a writable folder outside Program Files. Setup places `Rejuice.exe` directly inside it. The Start menu and desktop shortcuts are both selected by default. Clear either option if you prefer, then click **Install .rejuice**. Changing the program location leaves your existing workspace in place.
+- **Setup** — Run `Rejuice-0.9.6-Setup-Win64.exe`. For a first installation the suggested program folder is `C:\Program Files\Rejuice`. Type a different local path or click **Browse** to select the exact folder. Use a new or empty folder for a first installation. Windows may ask for administrator approval to install program files. For installation without elevation, choose a writable folder outside Program Files. Setup places `Rejuice.exe` directly inside it. The Start menu and desktop shortcuts are both selected by default. Clear either option if you prefer, then click **Install .rejuice**. Changing the program location leaves your existing workspace in place.
 - **Portable** — Extract the entire ZIP into a new writable local folder and open `Rejuice.exe`. Keep the `_rejuice` folder next to it. Copying the executable alone will not work.
 
 Both editions include the runtimes and reader. Neither includes game files, personal indexes or saved comparisons. The executables are unsigned. Compare the SHA-256 digest with the supplied checksum list before installing.

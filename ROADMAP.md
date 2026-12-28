@@ -1,5 +1,9 @@
 # Roadmap
 
+## 0.9.6 · Portable snapshots
+
+Four single-build editions with offline import, export, independent browsing, cross-edition comparisons and local cache management.
+
 ## 0.9.5 · In-place updates
 
 Automatic installation discovery, version checks, staged updates, rollback tests and workspace preservation.

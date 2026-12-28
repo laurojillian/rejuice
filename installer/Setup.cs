@@ -15,11 +15,11 @@ using System.ComponentModel;
 using System.Drawing;
 [assembly: AssemblyTitle(".rejuice Setup")]
 [assembly: AssemblyProduct(".rejuice")]
-[assembly: AssemblyVersion("0.9.5.0")]
-[assembly: AssemblyFileVersion("0.9.5.0")]
+[assembly: AssemblyVersion("0.9.6.0")]
+[assembly: AssemblyFileVersion("0.9.6.0")]
 class RejuiceSetup {
-    const string Name=".rejuice 0.9.5";
-    static readonly Version Current=new Version("0.9.5");
+    const string Name=".rejuice 0.9.6";
+    static readonly Version Current=new Version("0.9.6");
     const string RegistryKey=@"Software\Rejuice";
     const string Flag="Use the per-user workspace.";
     static bool Same(string a,string b) {
@@ -374,7 +374,7 @@ class RejuiceSetup {
             using(var src=Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png"))
             using(var img=Image.FromStream(src)){
                 var brand=new PictureBox{Left=22,Top=16,Width=194,Height=50,SizeMode=PictureBoxSizeMode.Zoom,Image=img};
-                var badge=new Label{Text="OFFLINE    /    WINDOWS x64    /    0.9.5",ForeColor=mint,Left=240,Top=30,Width=338,Height=26,TextAlign=ContentAlignment.MiddleRight,Font=new Font("Segoe UI",9,FontStyle.Bold)};
+                var badge=new Label{Text="OFFLINE    /    WINDOWS x64    /    0.9.6",ForeColor=mint,Left=240,Top=30,Width=338,Height=26,TextAlign=ContentAlignment.MiddleRight,Font=new Font("Segoe UI",9,FontStyle.Bold)};
                 var title=new Label{Text="Choose where to install .rejuice",Left=24,Top=86,Width=550,Height=32,Font=new Font("Segoe UI",15,FontStyle.Bold)};
                 var info=new Label{Text="Program folder   /   Choose a new or empty folder on a local drive.",Left=24,Top=122,Width=562,Height=30,ForeColor=fg};
                 var dest=new TextBox{Left=26,Top=159,Width=440,Text=suggested,AccessibleName="Program folder",BackColor=field,ForeColor=Color.White,BorderStyle=BorderStyle.FixedSingle};

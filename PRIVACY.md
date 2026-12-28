@@ -19,6 +19,12 @@ The state folder stores update preferences, the skipped tag and timing informati
 - The self-test creates synthetic inputs in a temporary directory. The diagnostic JSON may include paths if a check fails.
 - After a successful interactive install or update, Setup remembers only the program folder in HKCU\Software\Rejuice under InstallDir. Detection also checks local running copies, standard program folders and matching shortcuts. The updater never sends that location to GitHub.
 
+## Portable snapshots
+
+Export saves one build as a local .rjuice file. Each edition contains a label, relative paths, hashes and structured data. Standard and higher editions expose the full scanned file inventory. Research and Full Text also include technical metadata, timestamps and indexed source text. Even without original media or workspace settings, labels, paths, references and source content may disclose private information. Treat snapshots as unencrypted exports and check your permission to share them. No upload is performed.
+
+Import validates the format, block sizes, counts and package checksum while building a new local cache. A checksum cannot identify the sender. Choose trusted sources only. Caches live in Data/PortableSnapshots and can be removed individually in the Snapshots window. Removing a cache leaves the original package untouched. Keep packages separately from workspace backups.
+
 ## Before sharing
 
 Do not publish your workspace, original files, backup ZIPs or diagnostics. Inspect exported content, filenames, screenshots and embedded report data. The local database and exports are not encrypted by .rejuice. Use appropriate Windows permissions and storage protection.

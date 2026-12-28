@@ -8,7 +8,7 @@ DEST=ROOT.parent/'Release'
 DEST.mkdir(exist_ok=True)
 OUT=WORK/'dist'/'Rejuice'
 DOTNET=Path(shutil.which('dotnet')).resolve().parent
-RELEASE='Rejuice-0.9.5'
+RELEASE='Rejuice-0.9.6'
 ARCHIVE=DEST/(RELEASE+'-Portable-Win64.zip')
 INSTALLER=DEST/(RELEASE+'-Setup-Win64.exe')
 os.chdir(ROOT)
@@ -69,7 +69,7 @@ def package():
         for f in sorted(files):
             if f.is_symlink() or f.is_junction():raise ValueError(f)
             parts=f.relative_to(OUT).parts
-            if any(k.lower() in ('private','data','raw_files','.git') for k in parts) or f.name.lower().startswith('.env') or parts[0] not in ('Rejuice.exe','_rejuice','Licenses','README.md','Overview.md','Community-Beta.txt') or f.suffix in ('.sqlite3','.db','.pdb','.py','.lnk','.key','.pem','.pfx','.sdf'):
+            if any(k.lower() in ('private','data','raw_files','.git') for k in parts) or f.name.lower().startswith('.env') or parts[0] not in ('Rejuice.exe','_rejuice','Licenses','README.md','Overview.md','Community-Beta.txt') or f.suffix.lower() in ('.rjuice','.sqlite3','.db','.pdb','.py','.lnk','.key','.pem','.pfx','.sdf'):
                 raise ValueError(f)
             z.write(f,f.relative_to(OUT))
     with zipfile.ZipFile(WORK/'portable.zip') as z:assert z.testzip() is None

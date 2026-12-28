@@ -1,6 +1,10 @@
 # .rejuice – The Division 2 Game Data Analysis Suite
 
-**Current Version: 0.9.5 – Community Beta**
+**Current Version: 0.9.6 – Community Beta**
+
+### Portable snapshots
+
+Open **Snapshots** to import one build or compare two .rjuice files without the original export folders. Export each side of a saved Game Files comparison separately. Community contains structured definitions, links and rewards. Standard adds the file inventory, Research adds definition text and technical fields, and Full Text includes every indexed text section. See the [user guide](README.md#portable-snapshots) for coverage, storage and sharing limits.
 
 ### Local game icons
 
@@ -640,7 +644,7 @@ Simply extract the ZIP archive and launch `Rejuice.exe`.
 
 **Installer Edition**
 
-Run Rejuice-0.9.5-Setup-Win64.exe to install for your Windows account. To update an installed copy, close .rejuice, confirm the detected folder and click Update .rejuice. For new installations, Setup suggests C:\Program Files\Rejuice. Enter a different path or use Browse to choose the exact new or empty program folder. Windows may request permission to install there. The Start menu and desktop shortcuts are both selected by default. Your saved comparisons stay in place. The installed app stores its data in %LOCALAPPDATA%\Rejuice\Data, outside the program folder. You can reopen a previous Data folder from Workspace. The portable app uses its own Data folder unless you link one.
+Run Rejuice-0.9.6-Setup-Win64.exe to install for your Windows account. To update an installed copy, close .rejuice, confirm the detected folder and click Update .rejuice. For new installations, Setup suggests C:\Program Files\Rejuice. Enter a different path or use Browse to choose the exact new or empty program folder. Windows may request permission to install there. The Start menu and desktop shortcuts are both selected by default. Your saved comparisons stay in place. The installed app stores its data in %LOCALAPPDATA%\Rejuice\Data, outside the program folder. You can reopen a previous Data folder from Workspace. The portable app uses its own Data folder unless you link one.
 
 The application includes its required runtimes and dependencies.
 
@@ -671,7 +675,7 @@ The `raw_files` directory is the most important one for gameplay analysis. The `
 
 ## 16. Current Development Status
 
-**.rejuice 0.9.5 – Community Beta**
+**.rejuice 0.9.6 – Community Beta**
 
 The application is already functional and has been tested against real Division 2 exports containing millions of files.
 
@@ -744,4 +748,4 @@ If you're interested, I can send you the current Community Beta so you can test 
 I'd particularly appreciate feedback on features you would find useful, anything that's currently missing, and whether .rejuice could simplify your existing data mining workflow.
 
 **.rejuice – The Division 2 Game Data Analysis Suite**
-*Community Beta 0.9.5 | Windows x64 | Local analysis | Optional updates | English*
+*Community Beta 0.9.6 | Windows x64 | Local analysis | Optional updates | English*

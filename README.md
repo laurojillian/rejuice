@@ -7,16 +7,22 @@
 
 <h1 align="center">Game Files Inspector for The Division 2</h1>
 <p align="center">Compare two extracted builds, follow the evidence and share the changes.</p>
-<p align="center"><b>Windows x64 · 0.9.5 Community Beta · Offline analysis · GPL-3.0-only</b></p>
+<p align="center"><b>Windows x64 · 0.9.6 Community Beta · Offline analysis · GPL-3.0-only</b></p>
 <p align="center">
-  <a href="https://github.com/laurojillian/rejuice/releases/tag/v0.9.5">Download</a> ·
+  <a href="https://github.com/laurojillian/rejuice/releases/tag/v0.9.6">Download</a> ·
   <a href="BUILD.md">Verify or build</a> ·
   <a href="docs/README.md">User guide</a> ·
   <a href="PRIVACY.md">Privacy</a> ·
   <a href="ROADMAP.md">Roadmap</a>
 </p>
 
-## New in 0.9.5 · In-place updates
+## New in 0.9.6 · Portable snapshots
+
+Open **Snapshots** to inspect a single build or compare two .rjuice files offline, even on a fresh PC. **Export build** saves one side of a Game Files comparison. Choose **Community** for definitions and rewards, **Standard** for file comparisons, **Research** for definition text or **Full Text** for all indexed text.
+
+[Snapshot guide](docs/README.md#portable-snapshots) · [Binary format](docs/Snapshot-Format.md) · [Check what you share](PRIVACY.md#portable-snapshots)
+
+## In-place updates
 
 Close .rejuice, run the **Setup** download and check the detected folder and version. Click **Update .rejuice** to keep using that folder. Existing workspaces and settings stay where they are. [How Setup finds your installation](docs/README.md#updating-an-installed-copy)
 
